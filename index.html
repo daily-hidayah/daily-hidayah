@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Daily Hidayah — free Islamic web app in English and Urdu: prayer times, Quran tilawat of all 114 surahs, tasbih, duas, wudu and salah guide, adhkar and 99 Names of Allah." />
+<meta name="description" content="Daily Hidayah — free Islamic web app in English and Urdu: prayer times, Quran tilawat of all 114 surahs with ayah-by-ayah translation in 35 languages, tasbih, duas, wudu and salah guide, adhkar and 99 Names of Allah." />
 <link rel="icon" href="data:," />
 <title>Daily Hidayah</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -236,6 +236,75 @@
     font-weight:700;font-size:14px;cursor:pointer}
   .auto-next input{width:20px;height:20px;accent-color:var(--emerald2);flex:0 0 auto}
   .popular-title{margin:20px 0 0;font-size:15px}
+  /* ---------- translation (tarjuma) mode ---------- */
+  .translation-card{margin-top:14px;background:linear-gradient(150deg,var(--card),var(--gold-soft));
+    border:1px solid var(--gold);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+  .translation-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+  .translation-head h3{margin:0;font-size:18px}
+  .translation-head p{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:560px}
+  html[dir="rtl"] .translation-head p{line-height:1.95}
+  .switch-wrap{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14.5px;cursor:pointer;
+    min-height:48px;padding:6px 4px}
+  .switch{display:inline-flex;align-items:center;gap:8px}
+  .switch input{appearance:none;-webkit-appearance:none;flex:0 0 auto;
+    width:58px;height:34px;border-radius:999px;background:var(--line);
+    border:1px solid var(--gold);position:relative;cursor:pointer;
+    transition:background .2s;margin:0;padding:0}
+  .switch input::after{content:"";position:absolute;top:3px;left:3px;
+    width:26px;height:26px;border-radius:50%;background:#fff;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s}
+  .switch input:checked{background:linear-gradient(145deg,var(--emerald2),var(--emerald))}
+  .switch input:checked::after{transform:translateX(24px)}
+  .switch input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .switch-state{font-size:13px;font-weight:800;color:var(--muted);min-width:34px}
+  .translation-lang-field{margin-top:12px;max-width:420px}
+  .translation-lang-field select{width:100%}
+  .translation-note{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+  html[dir="rtl"] .translation-note{line-height:1.95}
+  .ayah-panel{margin-top:16px}
+  .ayah-panel[hidden]{display:none}
+  .ayah-panel-head{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;
+    align-items:center;justify-content:space-between;color:var(--emerald-ink);
+    background:linear-gradient(150deg,#0e6b4f 0%,#0b4f3a 60%,#083c2d 100%);
+    border:1px solid rgba(230,200,119,.55);border-radius:20px;padding:12px 16px;box-shadow:var(--shadow)}
+  .ayah-panel-title{min-width:0}
+  .ayah-panel-title strong{display:block;color:#fff;font-size:16px}
+  .ayah-panel-title span{display:block;font-size:13px;color:#d9efe0;line-height:1.7}
+  .ayah-controls{display:flex;gap:8px;align-items:center}
+  .ayah-ctrl{width:44px;height:44px;border-radius:50%;border:1px solid rgba(230,200,119,.5);
+    background:rgba(255,255,255,.12);color:#fff;font-size:16px;display:grid;place-items:center;padding:0}
+  .ayah-ctrl.main{width:52px;height:52px;background:linear-gradient(145deg,#e6c877,#c49a3f);
+    color:#2c2103;font-size:20px;border-color:transparent}
+  .ayah-ctrl:active{transform:scale(.96)}
+  .ayah-ctrl:disabled{opacity:.4;cursor:default}
+  .ayah-status{display:none;align-items:center;gap:10px;margin-top:14px;padding:14px 16px;
+    border-radius:16px;background:var(--card2);border:1px dashed var(--gold);font-size:14.5px}
+  .ayah-status.show{display:flex}
+  .ayah-list{display:grid;gap:12px;margin-top:14px}
+  .ayah-row{width:100%;text-align:start;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:16px 18px;box-shadow:var(--shadow);display:block}
+  .ayah-row:hover{border-color:var(--gold)}
+  .ayah-row.current{border-color:var(--gold);border-width:2px;
+    background:linear-gradient(150deg,var(--card),var(--gold-soft))}
+  .ayah-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .ayah-badge{flex:0 0 auto;min-width:34px;height:34px;padding:0 8px;display:grid;place-items:center;
+    font-weight:800;font-size:13.5px;color:var(--emerald);background:var(--gold-soft);
+    border:1px solid var(--gold);border-radius:999px;direction:ltr;unicode-bidi:isolate}
+  body[data-theme="dark"] .ayah-badge{color:var(--gold2)}
+  .ayah-row.current .ayah-badge{background:var(--gold);color:#2c2103}
+  .ayah-phase{font-size:12.5px;font-weight:800;color:var(--gold);display:none}
+  .ayah-row.current .ayah-phase{display:inline}
+  .ayah-arabic{font-family:"Amiri",serif;direction:rtl;text-align:right;
+    font-size:clamp(26px,6vw,34px);line-height:2;color:var(--ink)}
+  .ayah-translation{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+    font-size:16.5px;line-height:1.65;color:var(--ink)}
+  .ayah-translation.rtl{direction:rtl;text-align:right;font-size:19px;line-height:2.1}
+  .ayah-translation.nastaliq{font-family:"Noto Nastaliq Urdu",serif;line-height:2.3;font-size:18px}
+  .ayah-translation.arabic-script{font-family:"Amiri",serif;font-size:21px}
+  .ayah-list[data-phase="translation"] .ayah-row.current .ayah-translation{
+    background:var(--gold-soft);border-radius:12px;padding:10px 12px}
+  .ayah-hint{margin-top:12px;font-size:13.5px}
+  .player-seek input[type="range"]:disabled{opacity:.35}
   .surah-list{display:grid;gap:10px;margin-top:16px}
   @media(min-width:760px){.surah-list{grid-template-columns:1fr 1fr}}
   .surah-row{width:100%;text-align:start;display:flex;align-items:center;gap:13px;
@@ -459,6 +528,47 @@
         <input type="checkbox" id="autoNextToggle" checked>
         <span data-i18n="autoNext">Play next surah automatically</span>
       </label>
+    </div>
+
+    <div class="translation-card" id="translationCard">
+      <div class="translation-head">
+        <div>
+          <h3 data-i18n="translationTitle">🌍 Translation with Tilawat</h3>
+          <p data-i18n="translationHelp">Turn it ON and pick your language, then tap any surah: every ayah is recited in Arabic first, then its translation is played — so anyone, in any country, can listen and understand.</p>
+        </div>
+        <label class="switch-wrap" for="translationToggle">
+          <span data-i18n="translationToggle">Listen with translation (tarjuma)</span>
+          <span class="switch">
+            <input type="checkbox" id="translationToggle" data-i18n-aria="translationToggle" aria-label="Listen with translation (tarjuma)">
+            <span class="switch-state" id="translationState">OFF</span>
+          </span>
+        </label>
+      </div>
+      <div class="field translation-lang-field">
+        <label for="translationLangSelect" data-i18n="translationLangLabel">Translation language</label>
+        <select id="translationLangSelect"></select>
+      </div>
+      <p class="translation-note" id="translationNote" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="ayah-panel" id="ayahPanel" hidden>
+      <div class="ayah-panel-head">
+        <div class="ayah-panel-title">
+          <strong id="ayahPanelSurah">—</strong>
+          <span id="ayahPanelMeta"></span>
+        </div>
+        <div class="ayah-controls">
+          <button class="ayah-ctrl" id="ayahPrevBtn" aria-label="Previous ayah">⏮</button>
+          <button class="ayah-ctrl main" id="ayahPlayBtn" aria-label="Play">▶</button>
+          <button class="ayah-ctrl" id="ayahNextBtn" aria-label="Next ayah">⏭</button>
+        </div>
+      </div>
+      <div class="ayah-status" id="ayahStatus" role="status" aria-live="polite">
+        <span id="ayahStatusText"></span>
+        <button class="small-btn" id="ayahRetryBtn" style="display:none">↺ Retry</button>
+      </div>
+      <div class="ayah-list" id="ayahList" data-phase="idle"></div>
+      <p class="muted ayah-hint" id="ayahHint" data-i18n="tapAyahHint">Tap any ayah to play from there. The playing ayah is highlighted and scrolls into view.</p>
     </div>
 
     <h3 class="popular-title" data-i18n="popularTitle">⭐ Popular Surahs</h3>
@@ -696,11 +806,28 @@ en:{
   nameSearchPh:"🔍 Search a name… (e.g. Rahman, Provider)", nameSearchAria:"Search 99 names",
   nameNo:"No. {n}",
   footerText:"Free for everyone, worldwide 🌍 — no login, no payment.<br>Always verify prayer times with your local masjid.",
-  qQuran:"Quran Tilawat", qQuranSub:"Listen to all 114 surahs",
+  qQuran:"Quran Tilawat", qQuranSub:"114 surahs • translation in 35 languages",
   quranTitle:"🎧 Quran Tilawat",
-  quranSub:"All 114 surahs — choose a reciter (qari) and listen. Audio streams online, nothing to download.",
+  quranSub:"All 114 surahs — choose a reciter (qari) and listen, or turn ON translation to hear every ayah with its meaning in 35 languages. Audio streams online, nothing to download.",
   reciterLabel:"Choose Reciter (Qari)",
   autoNext:"Play next surah automatically",
+  translationTitle:"🌍 Translation with Tilawat",
+  translationHelp:"Turn it ON and pick your language, then tap any surah: every ayah is recited in Arabic first, then its translation is played — so anyone, in any country, can listen and understand.",
+  translationToggle:"Listen with translation (tarjuma)",
+  translationLangLabel:"Translation language",
+  translationOn:"ON", translationOff:"OFF",
+  translationAlafasyNote:"In translation mode the Arabic tilawat is by Mishary Rashid Alafasy, ayah by ayah.",
+  translationHumanNote:"{lang} translation voice: recorded human audio.",
+  translationTtsNote:"{lang} translation voice: your device's voice reads the translation aloud.",
+  translationTtsUnavailable:"No {lang} voice was found on this device, so the translation is shown on screen with a short pause instead of voice. You can install the {lang} voice in your phone settings, or pick another language.",
+  translationPickSurah:"Translation is ON — now tap any surah below to start, ayah by ayah.",
+  loadingTranslation:"Loading ayahs and translation…",
+  translationError:"Ayahs and translation could not load. Check your internet and try again.",
+  ayahLabel:"Ayah {n} of {total}",
+  phaseArabic:"Arabic tilawat", phaseTranslation:"Translation",
+  prevAyah:"Previous ayah", nextAyah:"Next ayah",
+  playFromAyah:"Play from ayah {n}",
+  tapAyahHint:"Tap any ayah to play from there. The playing ayah is highlighted and scrolls into view.",
   popularTitle:"⭐ Popular Surahs",
   surahSearchPh:"🔍 Search a surah… (name or number, e.g. Kahf, 36)",
   surahSearchAria:"Search surahs",
@@ -791,11 +918,28 @@ ur:{
   nameSearchPh:"🔍 نام تلاش کریں… (مثلاً رحمن، رازق)", nameSearchAria:"99 نام تلاش کریں",
   nameNo:"نمبر {n}",
   footerText:"سب کے لیے مفت، پوری دنیا میں 🌍 — نہ لاگ اِن، نہ ادائیگی۔<br>نماز کے اوقات اپنی مقامی مسجد سے ضرور تصدیق کریں۔",
-  qQuran:"قرآن کی تلاوت", qQuranSub:"تمام 114 سورتیں سنیں",
+  qQuran:"قرآن کی تلاوت", qQuranSub:"114 سورتیں • 35 زبانوں میں ترجمہ",
   quranTitle:"🎧 قرآن کی تلاوت",
-  quranSub:"تمام 114 سورتیں — قاری منتخب کریں اور تلاوت سنیں۔ آڈیو آن لائن چلتا ہے، ڈاؤن لوڈ کی ضرورت نہیں۔",
+  quranSub:"تمام 114 سورتیں — قاری منتخب کریں اور تلاوت سنیں، یا ترجمہ آن کر کے ہر آیت اس کے مفہوم کے ساتھ 35 زبانوں میں سنیں۔ آڈیو آن لائن چلتا ہے، ڈاؤن لوڈ کی ضرورت نہیں۔",
   reciterLabel:"قاری منتخب کریں",
   autoNext:"اگلی سورت خود چلے",
+  translationTitle:"🌍 تلاوت کے ساتھ ترجمہ",
+  translationHelp:"اسے آن کریں اور اپنی زبان منتخب کریں، پھر کوئی بھی سورت دبائیں: ہر آیت پہلے عربی میں تلاوت ہوگی، پھر اس کا ترجمہ سنایا جائے گا — تاکہ کسی بھی ملک کا انسان سمجھ کر سن سکے۔",
+  translationToggle:"ترجمے کے ساتھ سنیں",
+  translationLangLabel:"ترجمے کی زبان",
+  translationOn:"آن", translationOff:"بند",
+  translationAlafasyNote:"ترجمے والے موڈ میں عربی تلاوت مشاری راشد العفاسی کی ہے، آیت بہ آیت۔",
+  translationHumanNote:"{lang} ترجمے کی آواز: ریکارڈ شدہ انسانی آواز۔",
+  translationTtsNote:"{lang} ترجمے کی آواز: آپ کے فون کی آواز ترجمہ پڑھ کر سنائے گی۔",
+  translationTtsUnavailable:"اس فون میں {lang} کی آواز نہیں ملی، اس لیے ترجمہ آواز کے بجائے اسکرین پر دکھایا جائے گا اور تھوڑا وقفہ ہوگا۔ فون کی سیٹنگز میں {lang} کی آواز انسٹال کر سکتے ہیں، یا کوئی اور زبان منتخب کر لیں۔",
+  translationPickSurah:"ترجمہ آن ہے — اب نیچے کوئی بھی سورت دبائیں، آیت بہ آیت شروع ہو جائے گی۔",
+  loadingTranslation:"آیات اور ترجمہ لوڈ ہو رہے ہیں…",
+  translationError:"آیات اور ترجمہ لوڈ نہیں ہو سکے۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",
+  ayahLabel:"آیت {n} / {total}",
+  phaseArabic:"عربی تلاوت", phaseTranslation:"ترجمہ",
+  prevAyah:"پچھلی آیت", nextAyah:"اگلی آیت",
+  playFromAyah:"آیت {n} سے چلائیں",
+  tapAyahHint:"کسی بھی آیت پر ٹیپ کریں، وہیں سے چلے گی۔ چلنے والی آیت نمایاں ہوگی اور خود اسکرین پر آ جائے گی۔",
   popularTitle:"⭐ مشہور سورتیں",
   surahSearchPh:"🔍 سورت تلاش کریں… (نام یا نمبر، مثلاً کہف، 36)",
   surahSearchAria:"سورتیں تلاش کریں",
@@ -1631,6 +1775,51 @@ var RECITERS=[
  {id:"ar.abdulbasitmurattal",en:"Abdul Basit Abdul Samad (Murattal)",ur:"عبد الباسط عبد الصمد (مرتل)"},
  {id:"ar.abdullahbasfar",en:"Abdullah Basfar",ur:"عبد اللہ بصفر"}
 ];
+/* Translation (tarjuma) languages. Text editions are AlQuran Cloud
+   editions (api.alquran.cloud/v1/surah/{surah}/{edition}); Arabic text is
+   quran-uthmani and Arabic ayah audio is ar.alafasy on the Islamic Network
+   CDN (quran/audio/128/ar.alafasy/{globalAyah}.mp3).
+   Languages with `audio` have verified recorded human translation audio on
+   the same CDN (quran/audio/{bitrate}/{edition}/{globalAyah}.mp3); the rest
+   are read aloud by the device voice (speechSynthesis, `bcp` lang code),
+   with an on-screen pause fallback when no matching voice is installed. */
+var TRANSLATIONS=[
+ {id:"en",edition:"en.sahih",label:"English",ur:"انگریزی",bcp:"en-US",dir:"ltr",audio:{bitrate:192,edition:"en.walk"}},
+ {id:"ur",edition:"ur.jalandhry",label:"اردو (Urdu)",ur:"اردو",bcp:"ur-PK",dir:"rtl",script:"nastaliq",audio:{bitrate:64,edition:"ur.khan"}},
+ {id:"hi",edition:"hi.hindi",label:"हिन्दी (Hindi)",ur:"ہندی",bcp:"hi-IN",dir:"ltr"},
+ {id:"bn",edition:"bn.bengali",label:"বাংলা (Bengali)",ur:"بنگالی",bcp:"bn-BD",dir:"ltr"},
+ {id:"tr",edition:"tr.diyanet",label:"Türkçe (Turkish)",ur:"ترکی",bcp:"tr-TR",dir:"ltr",audio:{bitrate:128,edition:"tr.vakfi-audio"}},
+ {id:"id",edition:"id.indonesian",label:"Bahasa Indonesia (Indonesian)",ur:"انڈونیشیائی",bcp:"id-ID",dir:"ltr"},
+ {id:"ms",edition:"ms.basmeih",label:"Bahasa Melayu (Malay)",ur:"مالے",bcp:"ms-MY",dir:"ltr"},
+ {id:"fr",edition:"fr.hamidullah",label:"Français (French)",ur:"فرانسیسی",bcp:"fr-FR",dir:"ltr",audio:{bitrate:128,edition:"fr.leclerc"}},
+ {id:"es",edition:"es.cortes",label:"Español (Spanish)",ur:"ہسپانوی",bcp:"es-ES",dir:"ltr"},
+ {id:"de",edition:"de.bubenheim",label:"Deutsch (German)",ur:"جرمن",bcp:"de-DE",dir:"ltr"},
+ {id:"ru",edition:"ru.kuliev",label:"Русский (Russian)",ur:"روسی",bcp:"ru-RU",dir:"ltr",audio:{bitrate:128,edition:"ru.kuliev-audio"}},
+ {id:"zh",edition:"zh.jian",label:"中文 (Chinese)",ur:"چینی",bcp:"zh-CN",dir:"ltr",audio:{bitrate:128,edition:"zh.chinese"}},
+ {id:"fa",edition:"fa.fooladvand",label:"فارسی (Persian)",ur:"فارسی",bcp:"fa-IR",dir:"rtl",script:"arabic-script"},
+ {id:"ps",edition:"ps.abdulwali",label:"پښتو (Pashto)",ur:"پشتو",bcp:"ps-AF",dir:"rtl",script:"arabic-script"},
+ {id:"ta",edition:"ta.tamil",label:"தமிழ் (Tamil)",ur:"تامل",bcp:"ta-IN",dir:"ltr"},
+ {id:"ml",edition:"ml.abdulhameed",label:"മലയാളം (Malayalam)",ur:"ملیالم",bcp:"ml-IN",dir:"ltr"},
+ {id:"th",edition:"th.thai",label:"ไทย (Thai)",ur:"تھائی",bcp:"th-TH",dir:"ltr"},
+ {id:"ja",edition:"ja.japanese",label:"日本語 (Japanese)",ur:"جاپانی",bcp:"ja-JP",dir:"ltr"},
+ {id:"ko",edition:"ko.korean",label:"한국어 (Korean)",ur:"کوریائی",bcp:"ko-KR",dir:"ltr"},
+ {id:"it",edition:"it.piccardo",label:"Italiano (Italian)",ur:"اطالوی",bcp:"it-IT",dir:"ltr"},
+ {id:"nl",edition:"nl.siregar",label:"Nederlands (Dutch)",ur:"ڈچ",bcp:"nl-NL",dir:"ltr"},
+ {id:"pt",edition:"pt.elhayek",label:"Português (Portuguese)",ur:"پرتگالی",bcp:"pt-PT",dir:"ltr"},
+ {id:"sw",edition:"sw.barwani",label:"Kiswahili (Swahili)",ur:"سواحلی",bcp:"sw-KE",dir:"ltr"},
+ {id:"ha",edition:"ha.gumi",label:"Hausa",ur:"ہاؤسا",bcp:"ha-NG",dir:"ltr"},
+ {id:"so",edition:"so.abduh",label:"Soomaali (Somali)",ur:"صومالی",bcp:"so-SO",dir:"ltr"},
+ {id:"sq",edition:"sq.ahmeti",label:"Shqip (Albanian)",ur:"البانوی",bcp:"sq-AL",dir:"ltr"},
+ {id:"bs",edition:"bs.mlivo",label:"Bosanski (Bosnian)",ur:"بوسنیائی",bcp:"bs-BA",dir:"ltr"},
+ {id:"az",edition:"az.mammadaliyev",label:"Azərbaycan (Azerbaijani)",ur:"آذربائیجانی",bcp:"az-AZ",dir:"ltr"},
+ {id:"uz",edition:"uz.sodik",label:"Oʻzbek (Uzbek)",ur:"ازبک",bcp:"uz-UZ",dir:"ltr",audio:{bitrate:128,edition:"uz.sodik-audio"}},
+ {id:"tg",edition:"tg.ayati",label:"Тоҷикӣ (Tajik)",ur:"تاجک",bcp:"tg-TJ",dir:"ltr"},
+ {id:"ku",edition:"ku.asan",label:"کوردی (Kurdish)",ur:"کردی",bcp:"ckb",dir:"rtl",script:"arabic-script"},
+ {id:"sd",edition:"sd.amroti",label:"سنڌي (Sindhi)",ur:"سندھی",bcp:"sd-PK",dir:"rtl",script:"arabic-script"},
+ {id:"si",edition:"si.naseemismail",label:"සිංහල (Sinhala)",ur:"سنہالا",bcp:"si-LK",dir:"ltr"},
+ {id:"my",edition:"my.ghazi",label:"မြန်မာ (Burmese)",ur:"برمی",bcp:"my-MM",dir:"ltr"},
+ {id:"ug",edition:"ug.saleh",label:"ئۇيغۇرچە (Uyghur)",ur:"ایغور",bcp:"ug-CN",dir:"rtl",script:"arabic-script"}
+];
 /* [number, English name, Arabic name, ayahs, revelation, meaning] */
 var SURAHS=[
 [1, "Al-Faatiha", "سُورَةُ ٱلْفَاتِحَةِ", 7, "Meccan", "The Opening"],
@@ -1749,14 +1938,31 @@ var SURAHS=[
 [114, "An-Naas", "سُورَةُ النَّاسِ", 6, "Meccan", "Mankind"]
 ];
 var POPULAR_SURAHS=[1,18,36,55,67,112];
-var quran={reciter:"ar.alafasy",surah:null,autoNext:true};
+var quran={reciter:"ar.alafasy",surah:null,autoNext:true,
+  translationOn:false,
+  translationLang:(lang==="ur"?"ur":"en"),
+  translationLangExplicit:false};
 try{
   var savedReciter=window.localStorage.getItem("dh-reciter");
   if(savedReciter&&RECITERS.some(function(r){return r.id===savedReciter;}))
     quran.reciter=savedReciter;
   var savedAuto=window.localStorage.getItem("dh-auto-next");
   if(savedAuto==="0")quran.autoNext=false;
+  if(window.localStorage.getItem("dh-translation-on")==="1")
+    quran.translationOn=true;
+  var savedTrLang=window.localStorage.getItem("dh-translation-lang");
+  if(savedTrLang&&TRANSLATIONS.some(function(x){return x.id===savedTrLang;})){
+    quran.translationLang=savedTrLang;
+    quran.translationLangExplicit=true;
+  }
 }catch(e){}
+/* ayah-by-ayah translation playback state */
+var tr={surah:null,ayahs:[],index:0,phase:"idle",via:null,playing:false,
+  loading:false,error:false,loadToken:0,playToken:0,timer:null,
+  chunks:[],chunkIndex:0,ttsUnavailable:false,audioFallback:false,
+  switching:false,loadedEdition:null};
+var trCache={};
+var playerDismissed=false;
 var audio=$("quranAudio");
 var playerStatusKind="none"; /* none | loading | error */
 var seekDragging=false;
@@ -1769,6 +1975,414 @@ function surahObj(n){return SURAHS[n-1]||null;}
 function audioUrl(n){
   return "https://cdn.islamic.network/quran/audio-surah/128/"+
     quran.reciter+"/"+n+".mp3";
+}
+function translationObj(){
+  for(var i=0;i<TRANSLATIONS.length;i++)
+    if(TRANSLATIONS[i].id===quran.translationLang)return TRANSLATIONS[i];
+  return TRANSLATIONS[0];
+}
+function translationName(obj){
+  return lang==="ur"?obj.ur:obj.label.replace(/\s*\(.*\)$/,"");
+}
+function isPlayingNow(){
+  return quran.translationOn?tr.playing:!audio.paused;
+}
+function ttsVoiceFor(obj){
+  if(!("speechSynthesis" in window))return null;
+  var voices=[];
+  try{voices=window.speechSynthesis.getVoices()||[];}catch(e){return null;}
+  var want=obj.bcp.toLowerCase(),primary=want.split("-")[0],fallback=null;
+  for(var i=0;i<voices.length;i++){
+    var vl=(voices[i].lang||"").toLowerCase().replace("_","-");
+    if(vl===want)return voices[i];
+    if(!fallback&&vl.split("-")[0]===primary)fallback=voices[i];
+  }
+  return fallback;
+}
+function ttsKnownUnavailable(obj){
+  if(obj.audio)return false;
+  if(!("speechSynthesis" in window))return true;
+  var voices=[];
+  try{voices=window.speechSynthesis.getVoices()||[];}catch(e){return true;}
+  if(!voices.length)return false; /* voices may still be loading */
+  return !ttsVoiceFor(obj);
+}
+function cleanText(s){
+  return String(s||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+}
+function renderTranslationControls(){
+  var obj=translationObj();
+  var toggle=$("translationToggle");
+  toggle.checked=quran.translationOn;
+  $("translationState").textContent=
+    t(quran.translationOn?"translationOn":"translationOff");
+  var sel=$("translationLangSelect");
+  if(sel.options.length!==TRANSLATIONS.length){
+    sel.textContent="";
+    TRANSLATIONS.forEach(function(x){
+      var o=document.createElement("option");o.value=x.id;
+      o.textContent=x.label;sel.appendChild(o);
+    });
+  }
+  sel.value=quran.translationLang;
+  var note=$("translationNote");
+  if(!quran.translationOn){
+    note.textContent="";
+  }else{
+    var voiceNote;
+    if(obj.audio&&!tr.audioFallback)
+      voiceNote=t("translationHumanNote",{lang:translationName(obj)});
+    else if(tr.ttsUnavailable||ttsKnownUnavailable(obj))
+      voiceNote=t("translationTtsUnavailable",{lang:translationName(obj)});
+    else
+      voiceNote=t("translationTtsNote",{lang:translationName(obj)});
+    note.textContent=t("translationAlafasyNote")+" "+voiceNote;
+  }
+  $("ayahPanel").hidden=!quran.translationOn;
+}
+function renderAyahHeader(){
+  var su=tr.surah?surahObj(tr.surah):null;
+  var obj=translationObj();
+  $("ayahPanelSurah").textContent=su?
+    t("surahLabel",{n:su[0]})+" • "+su[1]+" — "+su[2]:"—";
+  var meta="";
+  if(tr.loading)meta=t("loadingTranslation");
+  else if(tr.error)meta=t("translationError");
+  else if(su&&tr.ayahs.length){
+    meta=t("ayahLabel",{n:tr.index+1,total:tr.ayahs.length})+" • "+
+      translationName(obj)+" • "+
+      (tr.phase==="translation"?t("phaseTranslation"):t("phaseArabic"))+
+      " • "+(tr.playing?t("nowPlaying"):t("nowPaused"));
+  }else if(quran.translationOn)meta=t("translationPickSurah");
+  $("ayahPanelMeta").textContent=meta;
+  var playBtn=$("ayahPlayBtn");
+  playBtn.textContent=tr.playing?"⏸":"▶";
+  playBtn.setAttribute("aria-label",t(tr.playing?"playerPause":"playerPlay"));
+  playBtn.disabled=!su||tr.loading;
+  $("ayahPrevBtn").setAttribute("aria-label",t("prevAyah"));
+  $("ayahNextBtn").setAttribute("aria-label",t("nextAyah"));
+  $("ayahPrevBtn").disabled=!su||tr.loading||tr.index<=0;
+  $("ayahNextBtn").disabled=!su||tr.loading||
+    tr.index>=tr.ayahs.length-1;
+  var status=$("ayahStatus"),statusText=$("ayahStatusText"),
+      retry=$("ayahRetryBtn");
+  if(tr.loading){
+    status.classList.add("show");
+    statusText.textContent="⏳ "+t("loadingTranslation");
+    retry.style.display="none";
+  }else if(tr.error){
+    status.classList.add("show");
+    statusText.textContent="❌ "+t("translationError");
+    retry.style.display="";retry.textContent=t("retry");
+  }else if(quran.translationOn&&!su){
+    status.classList.add("show");
+    statusText.textContent="🌍 "+t("translationPickSurah");
+    retry.style.display="none";
+  }else{
+    status.classList.remove("show");
+  }
+  $("ayahHint").style.display=(su&&tr.ayahs.length)?"":"none";
+  $("ayahList").setAttribute("data-phase",tr.phase);
+}
+function renderAyahList(){
+  var list=$("ayahList");list.textContent="";
+  var obj=translationObj();
+  tr.ayahs.forEach(function(ay,i){
+    var row=document.createElement("button");
+    row.className="ayah-row"+(i===tr.index?" current":"");
+    row.setAttribute("data-ayah-index",i);
+    if(i===tr.index)row.setAttribute("aria-current","true");
+    row.setAttribute("aria-label",t("playFromAyah",{n:ay.inSurah}));
+    var top=document.createElement("span");top.className="ayah-top";
+    var badge=document.createElement("span");badge.className="ayah-badge";
+    badge.textContent=ay.inSurah;
+    var phase=document.createElement("span");phase.className="ayah-phase";
+    phase.textContent=(tr.playing?t("nowPlaying"):t("nowPaused"))+" • "+
+      (tr.phase==="translation"?t("phaseTranslation"):t("phaseArabic"));
+    top.appendChild(badge);top.appendChild(phase);
+    var ar=document.createElement("span");ar.className="ayah-arabic";
+    ar.setAttribute("dir","rtl");ar.setAttribute("lang","ar");
+    ar.textContent=ay.arabic;
+    var trans=document.createElement("span");
+    trans.className="ayah-translation"+
+      (obj.dir==="rtl"?" rtl":"")+(obj.script?" "+obj.script:"");
+    trans.setAttribute("dir",obj.dir);
+    trans.setAttribute("lang",obj.bcp);
+    trans.textContent=ay.translation;
+    row.appendChild(top);row.appendChild(ar);row.appendChild(trans);
+    row.addEventListener("click",function(){startAyah(i);});
+    list.appendChild(row);
+  });
+  renderAyahHeader();
+}
+function updateAyahHighlight(scroll){
+  var rows=$("ayahList").querySelectorAll(".ayah-row");
+  rows.forEach(function(row,i){
+    var current=i===tr.index;
+    row.classList.toggle("current",current);
+    if(current)row.setAttribute("aria-current","true");
+    else row.removeAttribute("aria-current");
+    var phase=row.querySelector(".ayah-phase");
+    if(phase)phase.textContent=
+      (tr.playing?t("nowPlaying"):t("nowPaused"))+" • "+
+      (tr.phase==="translation"?t("phaseTranslation"):t("phaseArabic"));
+  });
+  renderAyahHeader();
+  if(scroll&&rows[tr.index]){
+    var page=$("page-quran");
+    if(page&&page.classList.contains("active")){
+      var reduce=false;
+      try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+      rows[tr.index].scrollIntoView(
+        {block:"center",behavior:reduce?"auto":"smooth"});
+    }
+  }
+}
+function renderTranslationUI(scroll){
+  renderTranslationControls();
+  updateAyahHighlight(!!scroll);
+}
+function trStopAudio(){
+  tr.switching=false;
+  try{audio.pause();}catch(e){}
+  audio.removeAttribute("src");
+  try{audio.load();}catch(e){}
+}
+function trCancelVoice(){
+  tr.playToken++;
+  if(tr.timer){clearTimeout(tr.timer);tr.timer=null;}
+  if("speechSynthesis" in window){
+    try{window.speechSynthesis.cancel();}catch(e){}
+  }
+}
+function chunkText(text){
+  var sentences=text.match(/[^.!?؟۔\n]+[.!?؟۔]?\s*/g)||[text];
+  var chunks=[],cur="";
+  sentences.forEach(function(s){
+    s=s.trim();if(!s)return;
+    while(s.length>180){
+      var cut=s.lastIndexOf(" ",180);
+      if(cut<60)cut=180;
+      if(cur){chunks.push(cur);cur="";}
+      chunks.push(s.slice(0,cut).trim());
+      s=s.slice(cut).trim();
+    }
+    if((cur+" "+s).trim().length>180){
+      if(cur)chunks.push(cur);
+      cur=s;
+    }else{
+      cur=(cur+" "+s).trim();
+    }
+  });
+  if(cur)chunks.push(cur);
+  return chunks.length?chunks:[text];
+}
+function advanceAfterAyah(){
+  if(!quran.translationOn||tr.surah===null)return;
+  if(tr.index<tr.ayahs.length-1){
+    startAyah(tr.index+1);
+  }else if(quran.autoNext&&tr.surah<114){
+    playSurah(tr.surah+1);
+  }else{
+    tr.playing=false;tr.phase="idle";tr.via=null;
+    playerStatusKind="none";
+    renderPlayer();updateSurahRows();renderTranslationUI(false);
+  }
+}
+function scheduleAdvance(ms){
+  var token=tr.playToken;
+  if(tr.timer)clearTimeout(tr.timer);
+  tr.timer=setTimeout(function(){
+    tr.timer=null;
+    if(token===tr.playToken&&tr.playing&&quran.translationOn)
+      advanceAfterAyah();
+  },ms);
+}
+function speakNextChunk(token){
+  if(token!==tr.playToken||!tr.playing||!quran.translationOn)return;
+  if(tr.chunkIndex>=tr.chunks.length){advanceAfterAyah();return;}
+  var obj=translationObj();
+  var utter=new SpeechSynthesisUtterance(tr.chunks[tr.chunkIndex]);
+  utter.lang=obj.bcp;
+  var voice=ttsVoiceFor(obj);
+  if(voice)utter.voice=voice;
+  utter.rate=0.95;
+  utter.onend=function(){
+    if(token!==tr.playToken)return;
+    tr.chunkIndex++;
+    speakNextChunk(token);
+  };
+  utter.onerror=function(ev){
+    if(token!==tr.playToken)return;
+    if(ev&&(ev.error==="canceled"||ev.error==="interrupted"))return;
+    /* device voice failed: show the text briefly, then move on */
+    tr.ttsUnavailable=true;
+    renderTranslationControls();
+    scheduleAdvance(1600);
+  };
+  window.speechSynthesis.speak(utter);
+}
+function speakTranslation(resume){
+  var obj=translationObj();
+  var ay=tr.ayahs[tr.index];
+  tr.phase="translation";tr.playing=true;
+  var voice=ttsVoiceFor(obj);
+  if(!("speechSynthesis" in window)||!voice){
+    tr.via="pause";tr.ttsUnavailable=true;
+    renderTranslationUI(false);renderPlayer();updateSurahRows();
+    scheduleAdvance(3000);
+    return;
+  }
+  tr.via="tts";tr.ttsUnavailable=false;
+  if(!resume||!tr.chunks.length){
+    tr.chunks=chunkText(ay.translation);
+    tr.chunkIndex=0;
+  }
+  renderTranslationUI(false);renderPlayer();updateSurahRows();
+  speakNextChunk(tr.playToken);
+}
+function playTranslationSegment(){
+  var obj=translationObj();
+  var ay=tr.ayahs[tr.index];
+  if(!ay)return;
+  tr.phase="translation";tr.playing=true;
+  tr.chunks=[];tr.chunkIndex=0;
+  if(obj.audio&&!tr.audioFallback){
+    tr.via="audio";
+    tr.switching=true;
+    playerStatusKind="loading";
+    audio.src="https://cdn.islamic.network/quran/audio/"+
+      obj.audio.bitrate+"/"+obj.audio.edition+"/"+ay.global+".mp3";
+    audio.load();
+    renderTranslationUI(false);renderPlayer();updateSurahRows();
+    startPlayback();
+  }else{
+    trStopAudio();
+    speakTranslation(false);
+  }
+}
+function playArabicSegment(){
+  var ay=tr.ayahs[tr.index];
+  if(!ay)return;
+  tr.phase="arabic";tr.via="audio";tr.playing=true;
+  tr.chunks=[];tr.chunkIndex=0;
+  tr.switching=true;
+  playerStatusKind="loading";
+  audio.src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/"+
+    ay.global+".mp3";
+  audio.load();
+  renderTranslationUI(true);renderPlayer();updateSurahRows();
+  startPlayback();
+}
+function startAyah(i,autoplay){
+  if(!quran.translationOn||tr.surah===null||tr.loading)return;
+  if(i<0||i>=tr.ayahs.length)return;
+  trCancelVoice();
+  trStopAudio();
+  tr.index=i;tr.error=false;tr.audioFallback=false;
+  playerDismissed=false;
+  playerStatusKind="none";
+  if(autoplay===false){
+    tr.phase="idle";tr.via=null;tr.playing=false;
+    renderTranslationUI(true);renderPlayer();updateSurahRows();
+  }else{
+    playArabicSegment();
+  }
+}
+function pauseTranslation(){
+  trCancelVoice();
+  tr.playing=false;
+  if(tr.via==="audio")audio.pause();
+  if(playerStatusKind==="loading")playerStatusKind="none";
+  renderTranslationUI(false);renderPlayer();updateSurahRows();
+}
+function resumeTranslation(){
+  if(tr.surah===null||tr.loading)return;
+  if(tr.error||playerStatusKind==="error"||!tr.ayahs.length){
+    loadTranslationSurah(tr.surah,tr.index,true);
+    return;
+  }
+  playerDismissed=false;
+  if(tr.phase==="arabic"||(tr.phase==="translation"&&tr.via==="audio")){
+    tr.playing=true;tr.switching=true;
+    playerStatusKind="loading";
+    renderTranslationUI(false);renderPlayer();updateSurahRows();
+    startPlayback();
+  }else if(tr.phase==="translation"){
+    tr.playing=true;
+    speakTranslation(true);
+  }else{
+    startAyah(tr.index);
+  }
+}
+function fetchJson(url){
+  return fetch(url).then(function(res){
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    return res.json();
+  });
+}
+function loadTranslationSurah(n,startIndex,autoplay){
+  var su=surahObj(n);if(!su)return;
+  var obj=translationObj();
+  trCancelVoice();
+  trStopAudio();
+  quran.surah=n;tr.surah=n;
+  tr.index=startIndex||0;
+  tr.phase="idle";tr.via=null;tr.playing=false;tr.error=false;
+  tr.audioFallback=false;tr.ttsUnavailable=false;
+  tr.chunks=[];tr.chunkIndex=0;
+  playerDismissed=false;
+  setMediaSession(su);
+  var key=n+":"+obj.edition;
+  if(trCache[key]){
+    tr.ayahs=trCache[key];
+    tr.loading=false;tr.loadedEdition=obj.edition;
+    if(tr.index>=tr.ayahs.length)tr.index=0;
+    playerStatusKind="none";
+    renderAyahList();
+    renderTranslationControls();renderPlayer();updateSurahRows();
+    if(autoplay)startAyah(tr.index);
+    else updateAyahHighlight(true);
+    return;
+  }
+  tr.ayahs=[];tr.loading=true;
+  playerStatusKind="loading";
+  renderAyahList();
+  renderTranslationControls();renderPlayer();updateSurahRows();
+  var page=$("page-quran");
+  if(page&&page.classList.contains("active"))
+    $("ayahPanel").scrollIntoView({block:"start",behavior:"smooth"});
+  var token=++tr.loadToken;
+  Promise.all([
+    fetchJson("https://api.alquran.cloud/v1/surah/"+n+"/quran-uthmani"),
+    fetchJson("https://api.alquran.cloud/v1/surah/"+n+"/"+obj.edition)
+  ]).then(function(results){
+    if(token!==tr.loadToken||!quran.translationOn||tr.surah!==n)return;
+    var arAyahs=results[0]&&results[0].data&&results[0].data.ayahs;
+    var trAyahs=results[1]&&results[1].data&&results[1].data.ayahs;
+    if(!arAyahs||!trAyahs||!arAyahs.length||
+       arAyahs.length!==trAyahs.length)
+      throw new Error("Unexpected API response");
+    tr.ayahs=arAyahs.map(function(a,i){
+      return {global:a.number,inSurah:a.numberInSurah,
+        arabic:cleanText(a.text),
+        translation:cleanText(trAyahs[i].text)};
+    });
+    trCache[key]=tr.ayahs;
+    tr.loading=false;tr.loadedEdition=obj.edition;
+    if(tr.index>=tr.ayahs.length)tr.index=0;
+    playerStatusKind="none";
+    renderAyahList();
+    renderTranslationControls();renderPlayer();updateSurahRows();
+    if(autoplay)startAyah(tr.index);
+    else updateAyahHighlight(true);
+  }).catch(function(){
+    if(token!==tr.loadToken||!quran.translationOn||tr.surah!==n)return;
+    tr.loading=false;tr.error=true;tr.playing=false;
+    playerStatusKind="error";
+    renderAyahList();
+    renderTranslationControls();renderPlayer();updateSurahRows();
+  });
 }
 function fmtAudioTime(sec){
   if(!isFinite(sec)||sec<0)sec=0;
@@ -1813,7 +2427,7 @@ function renderSurahs(){
     }
     shown++;
     var isCurrent=quran.surah===n;
-    var isPlaying=isCurrent&&!audio.paused;
+    var isPlaying=isCurrent&&isPlayingNow();
     var row=document.createElement("button");
     row.className="surah-row"+(isCurrent?" playing":"");
     row.setAttribute("data-surah",n);
@@ -1841,7 +2455,7 @@ function updateSurahRows(){
   document.querySelectorAll(".surah-row").forEach(function(row){
     var n=parseInt(row.getAttribute("data-surah"),10);
     var isCurrent=quran.surah===n;
-    var isPlaying=isCurrent&&!audio.paused;
+    var isPlaying=isCurrent&&isPlayingNow();
     row.classList.toggle("playing",isCurrent);
     row.setAttribute("aria-label",
       t(isPlaying?"pauseSurah":"playSurah",{name:surahObj(n)[1]}));
@@ -1851,40 +2465,73 @@ function updateSurahRows(){
   renderPopular();
 }
 function renderPlayer(){
-  var has=quran.surah!==null;
+  var has=quran.surah!==null&&!playerDismissed;
   $("player").classList.toggle("show",has);
   document.body.classList.toggle("has-player",has);
   if(!has)return;
   var su=surahObj(quran.surah);
-  var state=audio.paused?t("nowPaused"):t("nowPlaying");
+  var playing=isPlayingNow();
+  var state=playing?t("nowPlaying"):t("nowPaused");
+  var inTranslation=quran.translationOn&&tr.surah!==null;
   $("playerSurah").textContent=t("surahLabel",{n:su[0]})+" • "+su[1]+" — "+su[2];
-  $("playerReciter").textContent=loc(reciterObj().en,reciterObj().ur)+" • "+state;
-  $("playBtn").textContent=audio.paused?"▶":"⏸";
-  $("playBtn").setAttribute("aria-label",t(audio.paused?"playerPlay":"playerPause"));
-  $("prevBtn").setAttribute("aria-label",t("prevSurah"));
-  $("nextBtn").setAttribute("aria-label",t("nextSurah"));
+  if(inTranslation){
+    var obj=translationObj();
+    var info;
+    if(tr.loading)info=t("loadingTranslation");
+    else if(tr.error)info=t("translationError");
+    else if(tr.ayahs.length)
+      info=t("ayahLabel",{n:tr.index+1,total:tr.ayahs.length})+" • "+
+        (tr.phase==="translation"?
+          translationName(obj)+" "+t("phaseTranslation"):t("phaseArabic"))+
+        " • "+state;
+    else info=state;
+    $("playerReciter").textContent=info;
+  }else{
+    $("playerReciter").textContent=loc(reciterObj().en,reciterObj().ur)+" • "+state;
+  }
+  $("playBtn").textContent=playing?"⏸":"▶";
+  $("playBtn").setAttribute("aria-label",t(playing?"playerPause":"playerPlay"));
+  $("prevBtn").setAttribute("aria-label",t(inTranslation?"prevAyah":"prevSurah"));
+  $("nextBtn").setAttribute("aria-label",t(inTranslation?"nextAyah":"nextSurah"));
   $("closePlayerBtn").setAttribute("aria-label",t("closePlayer"));
   $("seekBar").setAttribute("aria-label",t("seekAria"));
-  $("prevBtn").disabled=quran.surah<=1;
-  $("nextBtn").disabled=quran.surah>=114;
+  if(inTranslation){
+    $("prevBtn").disabled=tr.loading||tr.index<=0;
+    $("nextBtn").disabled=tr.loading||tr.index>=tr.ayahs.length-1;
+  }else{
+    $("prevBtn").disabled=quran.surah<=1;
+    $("nextBtn").disabled=quran.surah>=114;
+  }
+  var seekable=!inTranslation||tr.via==="audio";
+  $("seekBar").disabled=!seekable||tr.loading;
   var st=$("playerStatus");
   if(playerStatusKind==="loading"){
     st.classList.add("show");
-    $("playerStatusText").textContent="⏳ "+t("loadingAudio");
+    $("playerStatusText").textContent="⏳ "+
+      t(inTranslation&&tr.loading?"loadingTranslation":"loadingAudio");
     $("retryAudioBtn").style.display="none";
   }else if(playerStatusKind==="error"){
     st.classList.add("show");
-    $("playerStatusText").textContent="❌ "+t("audioError");
+    $("playerStatusText").textContent="❌ "+
+      t(inTranslation&&tr.error?"translationError":"audioError");
     $("retryAudioBtn").style.display="";
     $("retryAudioBtn").textContent=t("retry");
   }else{
     st.classList.remove("show");
   }
   if(!seekDragging){
-    $("timeCurrent").textContent=fmtAudioTime(audio.currentTime);
-    $("timeTotal").textContent=fmtAudioTime(audio.duration);
-    $("seekBar").value=audio.duration?
-      Math.round(audio.currentTime/audio.duration*1000):0;
+    if(seekable){
+      $("timeCurrent").textContent=fmtAudioTime(audio.currentTime);
+      $("timeTotal").textContent=fmtAudioTime(audio.duration);
+      $("seekBar").value=audio.duration?
+        Math.round(audio.currentTime/audio.duration*1000):0;
+    }else{
+      /* device-voice / pause segment: bar shows ayah progress */
+      $("timeCurrent").textContent=tr.ayahs.length?String(tr.index+1):"0:00";
+      $("timeTotal").textContent=tr.ayahs.length?String(tr.ayahs.length):"0:00";
+      $("seekBar").value=tr.ayahs.length?
+        Math.round((tr.index+1)/tr.ayahs.length*1000):0;
+    }
   }
 }
 function setMediaSession(su){
@@ -1892,7 +2539,10 @@ function setMediaSession(su){
     if("mediaSession" in navigator&&window.MediaMetadata){
       navigator.mediaSession.metadata=new MediaMetadata({
         title:su[1]+" ("+su[2]+")",
-        artist:loc(reciterObj().en,reciterObj().ur),
+        artist:quran.translationOn?
+          loc("Mishary Rashid Alafasy","مشاری راشد العفاسی")+" • "+
+            translationName(translationObj())+" "+t("phaseTranslation"):
+          loc(reciterObj().en,reciterObj().ur),
         album:t("brand")+" — "+t("qQuran")
       });
     }
@@ -1902,13 +2552,24 @@ function startPlayback(){
   var pr=audio.play();
   if(pr&&pr.catch)pr.catch(function(err){
     /* Autoplay policy / interrupted load: stay paused, not an error. */
-    if(err&&err.name!=="AbortError")playerStatusKind="none";
+    if(err&&err.name!=="AbortError"){
+      playerStatusKind="none";
+      if(quran.translationOn)tr.playing=false;
+    }
     renderPlayer();updateSurahRows();
+    if(quran.translationOn)renderTranslationUI(false);
   });
 }
 function playSurah(n,opts){
   opts=opts||{};
   var su=surahObj(n);if(!su)return;
+  if(quran.translationOn){
+    loadTranslationSurah(n,
+      tr.surah===n?tr.index:0,
+      opts.autoplay!==false);
+    return;
+  }
+  playerDismissed=false;
   quran.surah=n;
   playerStatusKind="loading";
   audio.src=audioUrl(n);
@@ -1927,6 +2588,12 @@ function playSurah(n,opts){
   else{playerStatusKind="none";renderPlayer();}
 }
 function togglePlay(){
+  if(quran.translationOn){
+    if(tr.surah===null||tr.loading)return;
+    if(tr.playing)pauseTranslation();
+    else resumeTranslation();
+    return;
+  }
   if(quran.surah===null)return;
   if(audio.paused){
     if(playerStatusKind==="error"){playSurah(quran.surah);return;}
@@ -1937,21 +2604,51 @@ function togglePlay(){
   }
 }
 $("playBtn").addEventListener("click",togglePlay);
-$("prevBtn").addEventListener("click",function(){
-  if(quran.surah&&quran.surah>1)playSurah(quran.surah-1);});
-$("nextBtn").addEventListener("click",function(){
-  if(quran.surah&&quran.surah<114)playSurah(quran.surah+1);});
+function prevStep(){
+  if(quran.translationOn){
+    if(tr.index>0)startAyah(tr.index-1);
+  }else if(quran.surah&&quran.surah>1)playSurah(quran.surah-1);
+}
+function nextStep(){
+  if(quran.translationOn){
+    if(tr.index<tr.ayahs.length-1)startAyah(tr.index+1);
+  }else if(quran.surah&&quran.surah<114)playSurah(quran.surah+1);
+}
+$("prevBtn").addEventListener("click",prevStep);
+$("nextBtn").addEventListener("click",nextStep);
+$("ayahPrevBtn").addEventListener("click",prevStep);
+$("ayahNextBtn").addEventListener("click",nextStep);
+$("ayahPlayBtn").addEventListener("click",togglePlay);
+$("ayahRetryBtn").addEventListener("click",function(){
+  if(tr.surah!==null)loadTranslationSurah(tr.surah,tr.index,true);});
 $("closePlayerBtn").addEventListener("click",function(){
+  if(quran.translationOn){
+    trCancelVoice();
+    trStopAudio();
+    tr.playing=false;tr.phase="idle";tr.via=null;
+    playerStatusKind="none";playerDismissed=true;
+    renderPlayer();updateSurahRows();renderTranslationUI(false);
+    return;
+  }
   audio.pause();audio.removeAttribute("src");audio.load();
   quran.surah=null;playerStatusKind="none";
   renderPlayer();updateSurahRows();
 });
 $("retryAudioBtn").addEventListener("click",function(){
-  if(quran.surah!==null)playSurah(quran.surah);});
+  if(quran.translationOn){
+    if(tr.surah!==null){
+      if(tr.error)loadTranslationSurah(tr.surah,tr.index,true);
+      else startAyah(tr.index);
+    }
+  }else if(quran.surah!==null)playSurah(quran.surah);});
 $("reciterSelect").addEventListener("change",function(){
   quran.reciter=this.value;
   try{window.localStorage.setItem("dh-reciter",quran.reciter);}catch(e){}
-  if(quran.surah!==null){
+  if(quran.translationOn){
+    /* translation mode always uses Alafasy ayah-by-ayah; the chosen
+       reciter applies again when translation is turned OFF */
+    renderPlayer();
+  }else if(quran.surah!==null){
     playSurah(quran.surah,{
       preserveTime:audio.currentTime,
       autoplay:!audio.paused
@@ -1960,11 +2657,57 @@ $("reciterSelect").addEventListener("change",function(){
     renderPlayer();
   }
 });
+$("translationToggle").addEventListener("change",function(){
+  quran.translationOn=this.checked;
+  try{window.localStorage.setItem("dh-translation-on",
+    quran.translationOn?"1":"0");}catch(e){}
+  if(quran.translationOn){
+    if(quran.surah!==null){
+      loadTranslationSurah(quran.surah,0,!audio.paused);
+    }else{
+      renderTranslationUI(false);renderPlayer();updateSurahRows();
+    }
+  }else{
+    var wasPlaying=tr.playing;
+    trCancelVoice();
+    trStopAudio();
+    tr.surah=null;tr.ayahs=[];tr.index=0;tr.phase="idle";tr.via=null;
+    tr.playing=false;tr.loading=false;tr.error=false;
+    tr.loadedEdition=null;
+    playerDismissed=false;playerStatusKind="none";
+    $("ayahList").textContent="";
+    renderTranslationControls();
+    if(quran.surah!==null){
+      playSurah(quran.surah,{autoplay:wasPlaying});
+    }else{
+      renderPlayer();updateSurahRows();
+    }
+  }
+});
+$("translationLangSelect").addEventListener("change",function(){
+  quran.translationLang=this.value;
+  quran.translationLangExplicit=true;
+  tr.ttsUnavailable=false;tr.audioFallback=false;
+  try{window.localStorage.setItem("dh-translation-lang",
+    quran.translationLang);}catch(e){}
+  if(quran.translationOn&&tr.surah!==null){
+    loadTranslationSurah(tr.surah,tr.index,tr.playing);
+  }else{
+    renderTranslationControls();renderPlayer();
+  }
+});
+if("speechSynthesis" in window&&
+   window.speechSynthesis.addEventListener){
+  window.speechSynthesis.addEventListener("voiceschanged",function(){
+    renderTranslationControls();
+  });
+}
 var autoNextToggle=$("autoNextToggle");
 autoNextToggle.checked=quran.autoNext;
 autoNextToggle.addEventListener("change",function(){
   quran.autoNext=this.checked;
   try{window.localStorage.setItem("dh-auto-next",quran.autoNext?"1":"0");}catch(e){}
+  renderPlayer();
 });
 $("surahSearch").addEventListener("input",renderSurahs);
 $("seekBar").addEventListener("input",function(){
@@ -1984,20 +2727,52 @@ audio.addEventListener("timeupdate",function(){
 audio.addEventListener("loadedmetadata",renderPlayer);
 audio.addEventListener("durationchange",renderPlayer);
 audio.addEventListener("playing",function(){
-  playerStatusKind="none";renderPlayer();updateSurahRows();});
+  playerStatusKind="none";
+  if(quran.translationOn&&tr.via==="audio"){
+    tr.playing=true;tr.switching=false;
+    renderTranslationUI(false);
+  }
+  renderPlayer();updateSurahRows();});
 audio.addEventListener("pause",function(){
   if(playerStatusKind==="loading")playerStatusKind="none";
+  if(quran.translationOn&&tr.via==="audio"&&!tr.switching&&!audio.ended){
+    tr.playing=false;
+    renderTranslationUI(false);
+  }
   renderPlayer();updateSurahRows();});
 audio.addEventListener("waiting",function(){
-  if(quran.surah!==null&&!audio.paused){
+  if(quran.surah!==null&&!audio.paused&&isPlayingNow()){
     playerStatusKind="loading";renderPlayer();}});
 audio.addEventListener("canplay",function(){
   if(playerStatusKind==="loading"&&!audio.paused)playerStatusKind="none";
   renderPlayer();});
 audio.addEventListener("error",function(){
-  if(quran.surah!==null&&audio.getAttribute("src")){
-    playerStatusKind="error";renderPlayer();updateSurahRows();}});
+  if(quran.surah===null||!audio.getAttribute("src")||playerDismissed)return;
+  if(quran.translationOn&&tr.surah!==null){
+    if(tr.phase==="translation"&&tr.via==="audio"){
+      /* recorded translation voice failed: fall back to device voice */
+      tr.audioFallback=true;
+      playerStatusKind="none";
+      trStopAudio();
+      renderTranslationControls();
+      speakTranslation(false);
+      return;
+    }
+    tr.playing=false;tr.switching=false;
+    playerStatusKind="error";
+    renderPlayer();updateSurahRows();renderTranslationUI(false);
+    return;
+  }
+  playerStatusKind="error";renderPlayer();updateSurahRows();});
 audio.addEventListener("ended",function(){
+  if(quran.translationOn&&tr.surah!==null){
+    if(tr.phase==="arabic"){
+      playTranslationSegment();
+    }else if(tr.phase==="translation"&&tr.via==="audio"){
+      advanceAfterAyah();
+    }
+    return;
+  }
   if(quran.autoNext&&quran.surah!==null&&quran.surah<114){
     playSurah(quran.surah+1);
   }else{
@@ -2005,9 +2780,19 @@ audio.addEventListener("ended",function(){
   }
 });
 function renderQuranLang(){
+  if(!quran.translationLangExplicit)
+    quran.translationLang=(lang==="ur"?"ur":"en");
   renderReciterSelect();
   renderPopular();
   renderSurahs();
+  renderTranslationControls();
+  if(quran.translationOn&&tr.surah!==null&&!tr.loading&&
+     tr.loadedEdition&&tr.loadedEdition!==translationObj().edition){
+    loadTranslationSurah(tr.surah,tr.index,tr.playing);
+  }else{
+    if(tr.ayahs.length)renderAyahList();
+    else renderAyahHeader();
+  }
   renderPlayer();
 }
 
