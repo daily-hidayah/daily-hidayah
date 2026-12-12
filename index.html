@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Daily Hidayah — free Islamic web app in English and Urdu: prayer times, Quran tilawat of all 114 surahs with ayah-by-ayah translation in 35 languages, tasbih, duas, wudu and salah guide, adhkar and 99 Names of Allah." />
+<meta name="description" content="Daily Hidayah — free Islamic web app in English and Urdu: prayer times, Quran tilawat of all 114 surahs with translation in 35 languages, Qibla compass, namaz tracker, zakat calculator, mood help, Aaj ka Amal, share cards, 40 Hadith, kids section, Ramadan mode, tasbih, duas and namaz guide." />
 <link rel="icon" id="favicon" type="image/jpeg" href="data:," />
 <link rel="apple-touch-icon" id="appleTouchIcon" />
 <title>Daily Hidayah</title>
@@ -294,15 +294,19 @@
   .ayah-row.current .ayah-badge{background:var(--gold);color:#2c2103}
   .ayah-phase{font-size:12.5px;font-weight:800;color:var(--gold);display:none}
   .ayah-row.current .ayah-phase{display:inline}
-  .ayah-arabic{font-family:"Amiri",serif;direction:rtl;text-align:right;
+  .ayah-arabic{display:block;font-family:"Amiri",serif;direction:rtl;text-align:right;
     font-size:clamp(26px,6vw,34px);line-height:2;color:var(--ink)}
-  .ayah-translation{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+  .ayah-translation{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
     font-size:16.5px;line-height:1.65;color:var(--ink)}
+  /* current ayah: translation line visible from the moment tilawat starts */
+  .ayah-row.current .ayah-translation{
+    background:var(--gold-soft);border:1px solid var(--gold);
+    border-radius:12px;padding:10px 12px;margin-top:12px}
   .ayah-translation.rtl{direction:rtl;text-align:right;font-size:19px;line-height:2.1}
   .ayah-translation.nastaliq{font-family:"Noto Nastaliq Urdu",serif;line-height:2.3;font-size:18px}
   .ayah-translation.arabic-script{font-family:"Amiri",serif;font-size:21px}
   .ayah-list[data-phase="translation"] .ayah-row.current .ayah-translation{
-    background:var(--gold-soft);border-radius:12px;padding:10px 12px}
+    border-width:2px}
   .ayah-hint{margin-top:12px;font-size:13.5px}
   .player-seek input[type="range"]:disabled{opacity:.35}
   .surah-list{display:grid;gap:10px;margin-top:16px}
@@ -387,6 +391,97 @@
     .brand h1{font-size:17px}.brand-logo{width:42px;height:42px}
     .lang-toggle button{padding:8px 10px}
   }
+  /* ---------- more tools ---------- */
+  .tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+  @media(min-width:760px){.tool-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1020px){.tool-grid{grid-template-columns:repeat(4,1fr)}}
+  .tool-grid button{text-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:16px;min-height:104px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+  .tool-grid button:hover{border-color:var(--gold)}
+  .tool-grid .q-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+    background:var(--gold-soft);color:var(--emerald)}
+  body[data-theme="dark"] .tool-grid .q-ic{color:var(--gold2)}
+  .tool-grid strong{font-size:15.5px}
+  .tool-grid span{font-size:12.5px;color:var(--muted);line-height:1.5}
+  html[dir="rtl"] .tool-grid span{line-height:1.9}
+  .back-btn{margin-top:16px}
+  .tool-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-top:14px}
+  .tool-card h3{margin:0 0 8px}
+  .big-num{font-size:44px;font-weight:800;color:var(--emerald);line-height:1.2;direction:ltr;unicode-bidi:isolate}
+  body[data-theme="dark"] .big-num{color:var(--gold2)}
+  .stat-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .stat{flex:1 1 120px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:center}
+  .stat b{display:block;font-size:24px;color:var(--emerald);direction:ltr;unicode-bidi:isolate}
+  body[data-theme="dark"] .stat b{color:var(--gold2)}
+  .stat span{font-size:12.5px;color:var(--muted);font-weight:700}
+  .check-row{width:100%;text-align:start;display:flex;align-items:center;gap:14px;background:var(--card);
+    border:1px solid var(--line);border-radius:18px;padding:14px 17px;box-shadow:var(--shadow);min-height:62px;margin-top:10px}
+  .check-row .box{flex:0 0 auto;width:32px;height:32px;border-radius:10px;border:2px solid var(--gold);
+    display:grid;place-items:center;color:#fff;font-weight:800}
+  .check-row.done .box{background:var(--emerald2);border-color:var(--emerald2)}
+  .check-row.done .c-title{color:var(--muted)}
+  .check-row .c-title{font-weight:800;font-size:16px}
+  .check-row .c-sub{font-size:13px;color:var(--muted)}
+  .week-row{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+  .week-day{text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 2px}
+  .week-day b{display:block;font-size:15px;direction:ltr;unicode-bidi:isolate}
+  .week-day span{font-size:10.5px;color:var(--muted);font-weight:700}
+  .week-day.full{border-color:var(--gold);background:var(--gold-soft)}
+  .qaza-row{display:flex;align-items:center;gap:10px;margin-top:10px;background:var(--card2);
+    border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+  .qaza-row .q-name{flex:1;font-weight:800}
+  .qaza-row .q-count{min-width:44px;text-align:center;font-weight:800;font-size:18px;direction:ltr;unicode-bidi:isolate}
+  .mini-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+    font-size:19px;font-weight:800;display:grid;place-items:center}
+  .compass-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:8px}
+  .compass{position:relative;width:min(280px,80vw);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 50% 38%,var(--card2),var(--card));
+    border:2px solid var(--gold);box-shadow:var(--shadow)}
+  .compass .cardinal{position:absolute;font-weight:800;color:var(--muted);font-size:15px}
+  .compass .c-n{top:10px;left:50%;transform:translateX(-50%);color:#c0392b}
+  .compass .c-s{bottom:10px;left:50%;transform:translateX(-50%)}
+  .compass .c-e{right:14px;top:50%;transform:translateY(-50%)}
+  .compass .c-w{left:14px;top:50%;transform:translateY(-50%)}
+  .needle{position:absolute;inset:0;transition:transform .35s ease}
+  .needle::before{content:"🕋";position:absolute;top:26px;left:50%;transform:translateX(-50%);font-size:34px}
+  .needle::after{content:"";position:absolute;left:50%;top:74px;transform:translateX(-50%);
+    border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:56px solid var(--gold)}
+  .compass-dot{position:absolute;left:50%;top:50%;width:16px;height:16px;border-radius:50%;
+    background:var(--emerald);transform:translate(-50%,-50%);border:2px solid var(--gold2)}
+  .event-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);
+    border:1px solid var(--line);border-radius:18px;padding:14px 17px;box-shadow:var(--shadow);margin-top:10px}
+  .event-row .e-name{font-weight:800}
+  .event-row .e-date{font-size:13px;color:var(--muted)}
+  .event-row .e-days{font-weight:800;color:var(--emerald);white-space:nowrap;text-align:end}
+  body[data-theme="dark"] .event-row .e-days{color:var(--gold2)}
+  .zakat-grid{display:grid;gap:12px;margin-top:6px}
+  @media(min-width:640px){.zakat-grid{grid-template-columns:1fr 1fr}}
+  .result-box{margin-top:16px;border-radius:20px;padding:18px;color:var(--emerald-ink);
+    background:linear-gradient(150deg,#0e6b4f,#083c2d);border:1px solid rgba(230,200,119,.5)}
+  .result-box .r-label{font-size:13px;font-weight:800;letter-spacing:.6px;color:var(--gold2);text-transform:uppercase}
+  html[dir="rtl"] .result-box .r-label{letter-spacing:0;text-transform:none}
+  .result-box .r-amount{font-size:38px;font-weight:800;color:#fff;line-height:1.3;direction:ltr;unicode-bidi:isolate;text-align:start}
+  .result-box p{margin:6px 0;color:#d9efe0;font-size:14px}
+  .progress-track{height:14px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--line);overflow:hidden;margin-top:10px}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--emerald2),var(--gold));border-radius:999px;transition:width .3s}
+  .day-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+  @media(min-width:640px){.day-grid{grid-template-columns:repeat(10,1fr)}}
+  .day-cell{min-height:48px;border-radius:13px;border:1px solid var(--line);background:var(--card2);
+    font-weight:800;font-size:14px;direction:ltr;unicode-bidi:isolate}
+  .day-cell.done{background:linear-gradient(145deg,var(--emerald2),var(--emerald));color:#fff;border-color:transparent}
+  .day-cell.today{outline:3px solid var(--gold);outline-offset:1px}
+  details.acc{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+    padding:4px 18px;margin-top:10px}
+  details.acc summary{cursor:pointer;font-weight:800;padding:13px 0;font-size:15.5px}
+  details.acc .acc-body{padding:0 0 16px;color:var(--ink)}
+  details.acc .acc-body p{margin:6px 0}
+  .share-preview{width:min(340px,86vw);aspect-ratio:4/5;border-radius:20px;box-shadow:var(--shadow);
+    border:1px solid var(--line);display:block;margin:14px auto 0;background:var(--card2)}
+  .mood-result{margin-top:14px}
+  .gentle-note{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--gold-soft);
+    border:1px solid var(--gold);font-size:14.5px}
+  .continue-card{margin-top:14px;display:none}
+  .continue-card.show{display:block}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="dcb41db2-6cd4-4e77-a52b-ee60a3bf18b5"></script>
 </head>
@@ -454,7 +549,35 @@
       <button data-go="tasbih"><span class="q-ic">📿</span><strong data-i18n="qTasbih">Tasbih</strong><span data-i18n="qTasbihSub">Digital counter — SubhanAllah, Alhamdulillah…</span></button>
       <button data-go="duas"><span class="q-ic">🤲</span><strong data-i18n="qDuas">Duas</strong><span data-i18n="qDuasSub">Morning, evening, rizq, hardship and many more duas</span></button>
       <button data-go="guide"><span class="q-ic">📖</span><strong data-i18n="qGuide">Namaz Guide</strong><span data-i18n="qGuideSub">How to perform wudu and salah, step by step</span></button>
+      <button data-go="more"><span class="q-ic">🧭</span><strong data-i18n="qMore">More Tools</strong><span data-i18n="qMoreSub">Qibla, tracker, zakat, mood help, share card &amp; more</span></button>
     </div>
+
+    <div class="grid cols2">
+      <article class="card">
+        <p class="eyebrow" data-i18n="homeAmalTitle">🌱 Aaj ka Amal</p>
+        <p id="homeAmalText" style="font-weight:700;margin:6px 0"></p>
+        <p class="source" id="homeAmalState"></p>
+        <div class="dua-actions">
+          <button class="small-btn" data-tool="amal" data-i18n="homeAmalBtn">Open today's deed →</button>
+        </div>
+      </article>
+      <article class="card">
+        <p class="eyebrow" data-i18n="homeMoodTitle">💚 How is your heart?</p>
+        <p style="margin:6px 0" data-i18n="homeMoodText">Pareshan, udaas, gussa, dar… get an ayah, dua and zikr for your state.</p>
+        <div class="dua-actions">
+          <button class="small-btn" data-tool="mood" data-i18n="homeMoodBtn">Mood help →</button>
+          <button class="small-btn" data-tool="share" data-i18n="homeShareBtn">🖼️ Share card</button>
+        </div>
+      </article>
+    </div>
+
+    <article class="card continue-card" id="continueCard">
+      <p class="eyebrow" data-i18n="continueTitle">🎧 Continue Listening</p>
+      <p id="continueText" style="font-weight:700;margin:6px 0"></p>
+      <div class="dua-actions">
+        <button class="small-btn" id="continueBtn" data-i18n="continueBtn">▶ Continue</button>
+      </div>
+    </article>
 
     <div class="install pattern">
       <h2 data-i18n="installTitle">📱 Use it like an app — completely free</h2>
@@ -682,6 +805,25 @@
     </div>
   </section>
 
+  <!-- ================= MORE ================= -->
+  <section class="page" id="page-more" aria-label="More tools">
+    <div class="sec-head">
+      <h2 data-i18n="moreTitle">🧭 More Tools</h2>
+      <p data-i18n="moreSub">Qibla compass, namaz tracker, zakat, mood help, share cards, 40 Hadith, kids section, Ramadan mode and more — all free.</p>
+    </div>
+    <div class="tool-grid" id="moreGrid"></div>
+  </section>
+
+  <!-- ================= TOOL DETAIL ================= -->
+  <section class="page" id="page-tool" aria-label="Tool">
+    <button class="btn back-btn" id="toolBackBtn" data-i18n="backMore">← Back to More Tools</button>
+    <div class="sec-head">
+      <h2 id="toolTitle"></h2>
+      <p id="toolSub"></p>
+    </div>
+    <div id="toolBody"></div>
+  </section>
+
   <footer>
     <div class="f-brand" data-i18n="brand">Daily Hidayah</div>
     <p data-i18n-html="footerText">Free for everyone, worldwide 🌍 — no login, no payment.<br>Always verify prayer times with your local masjid.</p>
@@ -694,7 +836,7 @@
   <button data-go="quran"><span class="n-ic">🎧</span><span data-i18n="navQuran">Quran</span></button>
   <button data-go="tasbih"><span class="n-ic">📿</span><span data-i18n="navTasbih">Tasbih</span></button>
   <button data-go="duas"><span class="n-ic">🤲</span><span data-i18n="navDuas">Duas</span></button>
-  <button data-go="guide"><span class="n-ic">📖</span><span data-i18n="navGuide">Guide</span></button>
+  <button data-go="more"><span class="n-ic">🧭</span><span data-i18n="navMore">More</span></button>
 </nav>
 
 <div class="player" id="player" role="region" aria-label="Quran audio player">
@@ -845,7 +987,16 @@ en:{
   loadingAudio:"Loading tilawat…",
   audioError:"Tilawat could not load. Check your internet and try again.",
   nowPlaying:"▶ Playing", nowPaused:"⏸ Paused",
-  navHome:"Home", navPrayer:"Prayer", navQuran:"Quran", navTasbih:"Tasbih", navDuas:"Duas", navGuide:"Guide"
+  navHome:"Home", navPrayer:"Prayer", navQuran:"Quran", navTasbih:"Tasbih", navDuas:"Duas", navGuide:"Guide", navMore:"More",
+  qMore:"More Tools", qMoreSub:"Qibla, tracker, zakat, mood help, share card & more",
+  moreTitle:"🧭 More Tools",
+  moreSub:"Qibla compass, namaz tracker, zakat, mood help, share cards, 40 Hadith, kids section, Ramadan mode and more — all free.",
+  backMore:"← Back to More Tools",
+  homeAmalTitle:"🌱 Aaj ka Amal", homeAmalBtn:"Open today's deed →",
+  homeMoodTitle:"💚 How is your heart?",
+  homeMoodText:"Pareshan, udaas, gussa, dar… get an ayah, dua and zikr for your state.",
+  homeMoodBtn:"Mood help →", homeShareBtn:"🖼️ Share card",
+  continueTitle:"🎧 Continue Listening", continueBtn:"▶ Continue"
 },
 ur:{
   brand:"ڈیلی ہدایہ", tagline:"سب کے لیے مفت اسلامی یاد دہانیاں",
@@ -957,7 +1108,16 @@ ur:{
   loadingAudio:"تلاوت لوڈ ہو رہی ہے…",
   audioError:"تلاوت لوڈ نہیں ہو سکی۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",
   nowPlaying:"▶ چل رہی ہے", nowPaused:"⏸ رکی ہوئی ہے",
-  navHome:"ہوم", navPrayer:"نماز", navQuran:"قرآن", navTasbih:"تسبیح", navDuas:"دعائیں", navGuide:"گائیڈ"
+  navHome:"ہوم", navPrayer:"نماز", navQuran:"قرآن", navTasbih:"تسبیح", navDuas:"دعائیں", navGuide:"گائیڈ", navMore:"مزید",
+  qMore:"مزید ٹولز", qMoreSub:"قبلہ، ٹریکر، زکاۃ، دل کی مدد، شیئر کارڈ اور بہت کچھ",
+  moreTitle:"🧭 مزید ٹولز",
+  moreSub:"قبلہ کمپاس، نماز ٹریکر، زکاۃ، دل کی مدد، شیئر کارڈ، 40 احادیث، بچوں کا سیکشن، رمضان موڈ اور بہت کچھ — سب مفت۔",
+  backMore:"→ مزید ٹولز پر واپس",
+  homeAmalTitle:"🌱 آج کا عمل", homeAmalBtn:"آج کا عمل کھولیں ←",
+  homeMoodTitle:"💚 آپ کے دل کی حالت؟",
+  homeMoodText:"پریشانی، اداسی، غصہ، ڈر… اپنی حالت کے لیے آیت، دعا اور ذکر حاصل کریں۔",
+  homeMoodBtn:"دل کی مدد ←", homeShareBtn:"🖼️ شیئر کارڈ",
+  continueTitle:"🎧 تلاوت جاری رکھیں", continueBtn:"▶ جاری رکھیں"
 }};
 var lang="en";
 try{var savedLang=window.localStorage.getItem("dh-lang");
@@ -991,7 +1151,7 @@ function go(page){
   document.querySelectorAll("section.page").forEach(function(s){
     s.classList.toggle("active",s.id==="page-"+page);});
   document.querySelectorAll(".bottom-nav button").forEach(function(b){
-    if(b.getAttribute("data-go")===page){b.setAttribute("aria-current","page");}
+    if(b.getAttribute("data-go")===page||(page==="tool"&&b.getAttribute("data-go")==="more")){b.setAttribute("aria-current","page");}
     else{b.removeAttribute("aria-current");}});
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -1308,6 +1468,8 @@ function applyPrayerData(labelEn,labelUr,json){
     tz:meta.timezone?t("statusTz",{tz:meta.timezone}):""
   });
   renderPrayers();updateCountdown();
+  schedulePrayerReminders();
+  if(activeTool==="ramadan"||activeTool==="tracker")renderTool();
 }
 function fetchPrayer(url,labelEn,labelUr){
   setStatus("statusLoading",{label:loc(labelEn,labelUr)},{spinner:true});
@@ -2239,11 +2401,53 @@ function speakTranslation(resume){
   }
   tr.via="tts";tr.ttsUnavailable=false;
   if(!resume||!tr.chunks.length){
-    tr.chunks=chunkText(ay.translation);
+    tr.chunks=(tr.preparedFor===ay.global&&tr.preparedChunks&&
+      tr.preparedChunks.length)?tr.preparedChunks:chunkText(ay.translation);
     tr.chunkIndex=0;
   }
   renderTranslationUI(false);renderPlayer();updateSurahRows();
+  preloadNextArabic();
   speakNextChunk(tr.playToken);
+}
+/* Preload the next segment while the current one plays, so the
+   translation starts immediately after the tilawat (and the next
+   ayah's tilawat immediately after the translation) with no gap. */
+var preloadAudio=null;
+try{preloadAudio=new Audio();preloadAudio.preload="auto";}catch(e){}
+function arabicAyahUrl(ay){
+  return "https://cdn.islamic.network/quran/audio/128/ar.alafasy/"+
+    ay.global+".mp3";
+}
+function translationAyahUrl(ay,obj){
+  return "https://cdn.islamic.network/quran/audio/"+
+    obj.audio.bitrate+"/"+obj.audio.edition+"/"+ay.global+".mp3";
+}
+function preloadUrl(url){
+  if(!preloadAudio||!url)return;
+  try{
+    if(preloadAudio.getAttribute("src")!==url){
+      preloadAudio.src=url;
+      preloadAudio.load();
+    }
+  }catch(e){}
+}
+function preloadTranslationFor(ay){
+  var obj=translationObj();
+  if(obj.audio&&!tr.audioFallback){
+    preloadUrl(translationAyahUrl(ay,obj));
+  }else{
+    /* TTS: chunk + pick the voice now so speech starts instantly */
+    tr.preparedChunks=chunkText(ay.translation);
+    tr.preparedFor=ay.global;
+    ttsVoiceFor(obj);
+    if("speechSynthesis" in window){
+      try{window.speechSynthesis.getVoices();}catch(e){}
+    }
+  }
+}
+function preloadNextArabic(){
+  var next=tr.ayahs[tr.index+1];
+  if(next)preloadUrl(arabicAyahUrl(next));
 }
 function playTranslationSegment(){
   var obj=translationObj();
@@ -2255,11 +2459,11 @@ function playTranslationSegment(){
     tr.via="audio";
     tr.switching=true;
     playerStatusKind="loading";
-    audio.src="https://cdn.islamic.network/quran/audio/"+
-      obj.audio.bitrate+"/"+obj.audio.edition+"/"+ay.global+".mp3";
+    audio.src=translationAyahUrl(ay,obj);
     audio.load();
     renderTranslationUI(false);renderPlayer();updateSurahRows();
     startPlayback();
+    preloadNextArabic();
   }else{
     trStopAudio();
     speakTranslation(false);
@@ -2272,11 +2476,12 @@ function playArabicSegment(){
   tr.chunks=[];tr.chunkIndex=0;
   tr.switching=true;
   playerStatusKind="loading";
-  audio.src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/"+
-    ay.global+".mp3";
+  audio.src=arabicAyahUrl(ay);
   audio.load();
   renderTranslationUI(true);renderPlayer();updateSurahRows();
   startPlayback();
+  /* buffer this ayah's translation NOW, while tilawat is playing */
+  preloadTranslationFor(ay);
 }
 function startAyah(i,autoplay){
   if(!quran.translationOn||tr.surah===null||tr.loading)return;
@@ -2567,6 +2772,7 @@ function startPlayback(){
 function playSurah(n,opts){
   opts=opts||{};
   var su=surahObj(n);if(!su)return;
+  saveBookmark(n);
   if(quran.translationOn){
     loadTranslationSurah(n,
       tr.surah===n?tr.index:0,
@@ -2859,6 +3065,9 @@ function applyLang(){
   renderAdhkar();
   renderNames();
   renderQuranLang();
+  renderMore();
+  renderHomeExtras();
+  if(activeTool)renderTool();
 }
 function setLang(next){
   lang=next;
@@ -2867,6 +3076,1917 @@ function setLang(next){
 }
 $("langEn").addEventListener("click",function(){setLang("en");});
 $("langUr").addEventListener("click",function(){setLang("ur");});
+
+
+/* ================= MORE TOOLS ================= */
+function lsGet(key,fallback){
+  try{var v=window.localStorage.getItem(key);
+    return v===null?fallback:JSON.parse(v);}catch(e){return fallback;}
+}
+function lsSet(key,val){
+  try{window.localStorage.setItem(key,JSON.stringify(val));}catch(e){}
+}
+function dateKey(d){
+  function p(n){return(n<10?"0":"")+n;}
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function el(tag,cls,text){
+  var e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(text!==undefined&&text!==null)e.textContent=text;
+  return e;
+}
+function streakFrom(doneSet){
+  var streak=0,d=new Date();
+  if(!doneSet[dateKey(d)])d=addDays(d,-1);
+  while(doneSet[dateKey(d)]){streak++;d=addDays(d,-1);}
+  return streak;
+}
+
+var TOOLS=[
+ {id:"mood",ic:"💚",en:"Mood Help",ur:"دل کی مدد",
+  subEn:"Pareshan, udaas, gussa… ayah + dua + zikr for your heart",
+  subUr:"پریشانی، اداسی، غصہ… دل کے لیے آیت، دعا اور ذکر"},
+ {id:"amal",ic:"🌱",en:"Aaj ka Amal",ur:"آج کا عمل",
+  subEn:"One small good deed every day, with streak",
+  subUr:"روز ایک چھوٹا سا نیک عمل، تسلسل کے ساتھ"},
+ {id:"qibla",ic:"🧭",en:"Qibla Compass",ur:"قبلہ کمپاس",
+  subEn:"Find the direction of the Kaaba from anywhere",
+  subUr:"کہیں سے بھی کعبہ کی سمت معلوم کریں"},
+ {id:"tracker",ic:"✅",en:"Namaz Tracker",ur:"نماز ٹریکر",
+  subEn:"Tick 5 daily prayers, streak and qaza count",
+  subUr:"روزانہ 5 نمازیں نشان لگائیں، تسلسل اور قضا گنتی"},
+ {id:"reminder",ic:"🔔",en:"Prayer Reminder",ur:"نماز یاد دہانی",
+  subEn:"Browser notification at prayer time",
+  subUr:"نماز کے وقت براؤزر اطلاع"},
+ {id:"hijri",ic:"🌙",en:"Hijri Calendar",ur:"ہجری کیلنڈر",
+  subEn:"Ramadan, Eid, Ashura countdown",
+  subUr:"رمضان، عید، عاشورہ کی الٹی گنتی"},
+ {id:"zakat",ic:"💰",en:"Zakat Calculator",ur:"زکاۃ کیلکولیٹر",
+  subEn:"Cash, gold, silver — 2.5% zakat hisab",
+  subUr:"نقد، سونا، چاندی — 2.5٪ زکاۃ کا حساب"},
+ {id:"share",ic:"🖼️",en:"Share Card",ur:"شیئر کارڈ",
+  subEn:"Beautiful reminder image with Daily Hidayah logo",
+  subUr:"ڈیلی ہدایہ لوگو کے ساتھ خوبصورت یاد دہانی تصویر"},
+ {id:"khatam",ic:"📗",en:"Quran Khatam Plan",ur:"قرآن ختم پلان",
+  subEn:"30/60/90-day plan + continue listening bookmark",
+  subUr:"30/60/90 دن کا پلان + تلاوت بک مارک"},
+ {id:"hadith",ic:"📜",en:"40 Hadith",ur:"40 احادیث",
+  subEn:"Imam Nawawi's 40 Hadith with meaning",
+  subUr:"امام نووی کی 40 احادیث مفہوم کے ساتھ"},
+ {id:"kids",ic:"🧒",en:"Kids Section",ur:"بچوں کا سیکشن",
+  subEn:"6 Kalmas, daily duas, prophet stories, manners",
+  subUr:"6 کلمے، روز کی دعائیں، انبیاء کے قصے، آداب"},
+ {id:"ramadan",ic:"🌙",en:"Ramadan Mode",ur:"رمضان موڈ",
+  subEn:"Sehri/iftar countdown, roza tracker, Qadr dua",
+  subUr:"سحری/افطار الٹی گنتی، روزہ ٹریکر، شب قدر کی دعا"},
+ {id:"newmuslim",ic:"🤍",en:"New Muslim Guide",ur:"نئے مسلمان کی رہنمائی",
+  subEn:"Shahada, first steps and common questions",
+  subUr:"شہادت، پہلے قدم اور عام سوالات"},
+ {id:"guide",ic:"📖",en:"Namaz Guide",ur:"نماز گائیڈ",
+  subEn:"Wudu, salah, adhkar and 99 Names",
+  subUr:"وضو، نماز، اذکار اور 99 نام"}
+];
+function toolObj(id){
+  for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===id)return TOOLS[i];
+  return null;
+}
+var activeTool=null;
+function renderMore(){
+  var grid=$("moreGrid");if(!grid)return;
+  grid.textContent="";
+  TOOLS.forEach(function(tool){
+    var b=el("button");b.type="button";
+    var ic=el("span","q-ic",tool.ic);
+    var strong=el("strong",null,loc(tool.en,tool.ur));
+    var sub=el("span",null,loc(tool.subEn,tool.subUr));
+    b.appendChild(ic);b.appendChild(strong);b.appendChild(sub);
+    b.addEventListener("click",function(){
+      if(tool.id==="guide"){activeTool=null;go("guide");}
+      else goTool(tool.id);
+    });
+    grid.appendChild(b);
+  });
+}
+function goTool(id){
+  activeTool=id;
+  go("tool");
+  renderTool();
+}
+function renderTool(){
+  if(!activeTool)return;
+  var tool=toolObj(activeTool);if(!tool)return;
+  $("toolTitle").textContent=tool.ic+" "+loc(tool.en,tool.ur);
+  $("toolSub").textContent=loc(tool.subEn,tool.subUr);
+  var body=$("toolBody");body.textContent="";
+  var renderers={qibla:renderQibla,tracker:renderTracker,reminder:renderReminderTool,
+    hijri:renderHijri,zakat:renderZakat,amal:renderAmal,mood:renderMood,
+    share:renderShare,khatam:renderKhatam,hadith:renderHadith,kids:renderKids,
+    ramadan:renderRamadan,newmuslim:renderNewMuslim};
+  if(renderers[activeTool])renderers[activeTool](body);
+}
+$("toolBackBtn").addEventListener("click",function(){activeTool=null;go("more");});
+document.querySelectorAll("[data-tool]").forEach(function(b){
+  b.addEventListener("click",function(){goTool(b.getAttribute("data-tool"));});
+});
+
+/* ---------- home extras: amal, mood, continue ---------- */
+function renderHomeExtras(){
+  var amal=todayAmal();
+  var done=lsGet("dh-amal-done",{});
+  $("homeAmalText").textContent=loc(amal.en,amal.ur);
+  $("homeAmalState").textContent=done[dateKey(new Date())]
+    ?loc("✅ Done today — MashAllah!","✅ آج مکمل — ماشاء اللہ!")
+    :loc("Tap to open today's deed","آج کا عمل کھولنے کے لیے دبائیں");
+  var bm=lsGet("dh-bookmark",null);
+  var card=$("continueCard");
+  if(bm&&bm.surah&&surahObj(bm.surah)){
+    var su=surahObj(bm.surah);
+    card.classList.add("show");
+    $("continueText").textContent=loc(
+      "Continue listening: Surah "+su[1]+" ("+su[2]+") — surah "+bm.surah+" of 114",
+      "تلاوت جاری رکھیں: سورۃ "+su[2]+" — سورت نمبر "+bm.surah+" / 114");
+  }else{
+    card.classList.remove("show");
+  }
+}
+$("continueBtn").addEventListener("click",function(){
+  var bm=lsGet("dh-bookmark",null);
+  if(bm&&bm.surah){go("quran");playSurah(bm.surah);}
+});
+function saveBookmark(n){
+  lsSet("dh-bookmark",{surah:n,at:Date.now()});
+  renderHomeExtras();
+}
+
+/* ---------- 1. Qibla compass ---------- */
+var QIBLA_CITIES=[
+ {en:"Karachi, Pakistan",ur:"کراچی، پاکستان",lat:24.8608,lon:67.0011},
+ {en:"Lahore, Pakistan",ur:"لاہور، پاکستان",lat:31.5497,lon:74.3436},
+ {en:"Islamabad, Pakistan",ur:"اسلام آباد، پاکستان",lat:33.7294,lon:73.0931},
+ {en:"Delhi, India",ur:"دہلی، بھارت",lat:28.6139,lon:77.2090},
+ {en:"Dhaka, Bangladesh",ur:"ڈھاکہ، بنگلہ دیش",lat:23.8103,lon:90.4125},
+ {en:"Dubai, UAE",ur:"دبئی، متحدہ عرب امارات",lat:25.2048,lon:55.2708},
+ {en:"Istanbul, Turkey",ur:"استنبول، ترکی",lat:41.0082,lon:28.9784},
+ {en:"Kuala Lumpur, Malaysia",ur:"کوالالمپور، ملائیشیا",lat:3.1390,lon:101.6869},
+ {en:"Jakarta, Indonesia",ur:"جکارتہ، انڈونیشیا",lat:-6.2088,lon:106.8456},
+ {en:"London, UK",ur:"لندن، برطانیہ",lat:51.5074,lon:-0.1278},
+ {en:"New York, USA",ur:"نیویارک، امریکہ",lat:40.7128,lon:-74.0060},
+ {en:"Toronto, Canada",ur:"ٹورنٹو، کینیڈا",lat:43.6532,lon:-79.3832}
+];
+var qiblaState={lat:24.8608,lon:67.0011,labelEn:"Karachi, Pakistan",
+  labelUr:"کراچی، پاکستان",heading:null,compassOn:false};
+function qiblaBearing(lat,lon){
+  var kaabaLat=21.4225*Math.PI/180,kaabaLon=39.8262*Math.PI/180;
+  var phi=lat*Math.PI/180,dLon=kaabaLon-lon*Math.PI/180;
+  var y=Math.sin(dLon);
+  var x=Math.cos(phi)*Math.tan(kaabaLat)-Math.sin(phi)*Math.cos(dLon);
+  return (Math.atan2(y,x)*180/Math.PI+360)%360;
+}
+function compassPoint(deg){
+  var ptsEn=["North","North-East","East","South-East","South","South-West","West","North-West"];
+  var ptsUr=["شمال","شمال مشرق","مشرق","جنوب مشرق","جنوب","جنوب مغرب","مغرب","شمال مغرب"];
+  return loc(ptsEn[Math.round(deg/45)%8],ptsUr[Math.round(deg/45)%8]);
+}
+function renderQibla(body){
+  var bearing=qiblaBearing(qiblaState.lat,qiblaState.lon);
+  var card=el("div","tool-card");
+  var wrap=el("div","compass-wrap");
+  var compass=el("div","compass");
+  compass.setAttribute("role","img");
+  compass.setAttribute("aria-label",loc("Qibla compass","قبلہ کمپاس"));
+  var cN=el("span","cardinal c-n","N"),cS=el("span","cardinal c-s","S"),
+      cE=el("span","cardinal c-e","E"),cW=el("span","cardinal c-w","W");
+  var needle=el("div","needle");needle.id="qiblaNeedle";
+  var dot=el("div","compass-dot");
+  compass.appendChild(cN);compass.appendChild(cS);
+  compass.appendChild(cE);compass.appendChild(cW);
+  compass.appendChild(needle);compass.appendChild(dot);
+  wrap.appendChild(compass);
+  var big=el("div","big-num",Math.round(bearing)+"°");
+  big.style.marginTop="14px";
+  wrap.appendChild(big);
+  wrap.appendChild(el("p",null,loc(
+    "Qibla direction from "+qiblaState.labelEn+": "+Math.round(bearing)+
+      "° from North ("+compassPoint(bearing)+"). Face the 🕋 needle.",
+    qiblaState.labelUr+" سے قبلہ کی سمت: شمال سے "+Math.round(bearing)+
+      "° ("+compassPoint(bearing)+")۔ 🕋 والی سوئی کی طرف رخ کریں۔")));
+  var status=el("p","muted",qiblaState.compassOn
+    ?loc("Live compass ON — turn slowly until the 🕋 points up.",
+         "لائیو کمپاس آن ہے — آہستہ گھومیں یہاں تک کہ 🕋 اوپر آ جائے۔")
+    :loc("The needle shows the Qibla bearing. Turn ON the live compass (phone) or hold your phone flat and compare with North.",
+         "سوئی قبلہ کی سمت دکھا رہی ہے۔ لائیو کمپاس آن کریں (فون) یا فون سیدھا رکھ کر شمال سے ملائیں۔"));
+  status.id="qiblaStatus";
+  wrap.appendChild(status);
+  card.appendChild(wrap);
+
+  var controls=el("div","controls");
+  var geoBtn=el("button","btn primary",loc("📍 Use My Location","📍 میری لوکیشن استعمال کریں"));
+  geoBtn.type="button";
+  geoBtn.addEventListener("click",function(){
+    if(!navigator.geolocation){
+      toast(loc("Location is not supported in this browser.",
+                "اس براؤزر میں لوکیشن سپورٹ نہیں۔"));return;
+    }
+    status.textContent=loc("Finding your location…","لوکیشن مل رہی ہے…");
+    navigator.geolocation.getCurrentPosition(function(pos){
+      qiblaState.lat=pos.coords.latitude;
+      qiblaState.lon=pos.coords.longitude;
+      qiblaState.labelEn="your location";
+      qiblaState.labelUr="آپ کی لوکیشن";
+      renderTool();
+    },function(){
+      status.textContent=loc(
+        "Location permission was not granted — pick your city below instead.",
+        "لوکیشن کی اجازت نہیں ملی — نیچے اپنا شہر منتخب کر لیں۔");
+    },{timeout:12000});
+  });
+  controls.appendChild(geoBtn);
+
+  var compassBtn=el("button","btn gold",loc("🧭 Turn ON Live Compass","🧭 لائیو کمپاس آن کریں"));
+  compassBtn.type="button";
+  compassBtn.addEventListener("click",function(){
+    function start(){
+      qiblaState.compassOn=true;
+      window.addEventListener("deviceorientation",onOrientation,true);
+      window.addEventListener("deviceorientationabsolute",onOrientation,true);
+      status.textContent=loc(
+        "Live compass ON — hold the phone flat and turn slowly until the 🕋 points up.",
+        "لائیو کمپاس آن ہے — فون سیدھا رکھیں اور آہستہ گھومیں یہاں تک کہ 🕋 اوپر آ جائے۔");
+    }
+    if(typeof DeviceOrientationEvent!=="undefined"&&
+       typeof DeviceOrientationEvent.requestPermission==="function"){
+      DeviceOrientationEvent.requestPermission().then(function(res){
+        if(res==="granted")start();
+        else status.textContent=loc(
+          "Compass permission was not granted. You can still use the bearing degrees above.",
+          "کمپاس کی اجازت نہیں ملی۔ اوپر دیے گئے درجے (degrees) پھر بھی استعمال کر سکتے ہیں۔");
+      }).catch(function(){
+        status.textContent=loc(
+          "Compass could not start on this device. Use the bearing degrees above.",
+          "اس فون پر کمپاس شروع نہیں ہو سکا۔ اوپر دیے گئے درجے استعمال کریں۔");
+      });
+    }else if("DeviceOrientationEvent" in window){
+      start();
+    }else{
+      status.textContent=loc(
+        "This device has no compass sensor. Use the bearing degrees above with any compass app.",
+        "اس ڈیوائس میں کمپاس سینسر نہیں۔ اوپر دیے گئے درجے کسی بھی کمپاس ایپ سے استعمال کریں۔");
+    }
+  });
+  controls.appendChild(compassBtn);
+  card.appendChild(controls);
+
+  var field=el("div","field");
+  field.style.marginTop="14px";
+  var label=el("label",null,loc("Or pick a city","یا شہر منتخب کریں"));
+  label.setAttribute("for","qiblaCity");
+  var select=el("select");select.id="qiblaCity";
+  QIBLA_CITIES.forEach(function(c,i){
+    var o=el("option",null,loc(c.en,c.ur));o.value=String(i);
+    if(Math.abs(c.lat-qiblaState.lat)<0.01&&Math.abs(c.lon-qiblaState.lon)<0.01)
+      o.selected=true;
+    select.appendChild(o);
+  });
+  select.addEventListener("change",function(){
+    var c=QIBLA_CITIES[parseInt(select.value,10)];
+    qiblaState.lat=c.lat;qiblaState.lon=c.lon;
+    qiblaState.labelEn=c.en;qiblaState.labelUr=c.ur;
+    renderTool();
+  });
+  field.appendChild(label);field.appendChild(select);
+  card.appendChild(field);
+
+  card.appendChild(el("p","muted",loc(
+    "Calibration tip: move your phone in a figure-8 a few times, keep it flat, and stay away from metal, magnets and speakers. Small differences of a few degrees are normal — confirm with your local masjid when you can.",
+    "درستگی کے لیے: فون کو چند بار 8 کی شکل میں گھمائیں، سیدھا رکھیں، اور لوہے، مقناطیس اور اسپیکر سے دور رہیں۔ چند درجے کا فرق معمول ہے — ممکن ہو تو مقامی مسجد سے تصدیق کر لیں۔")));
+  body.appendChild(card);
+  updateNeedle();
+}
+function onOrientation(ev){
+  var heading=null;
+  if(typeof ev.webkitCompassHeading==="number")heading=ev.webkitCompassHeading;
+  else if(ev.alpha!==null&&ev.alpha!==undefined)heading=(360-ev.alpha)%360;
+  if(heading===null)return;
+  qiblaState.heading=heading;
+  updateNeedle();
+}
+function updateNeedle(){
+  var needle=$("qiblaNeedle");
+  if(!needle)return;
+  var bearing=qiblaBearing(qiblaState.lat,qiblaState.lon);
+  var rot=qiblaState.heading===null?bearing:(bearing-qiblaState.heading+360)%360;
+  needle.style.transform="rotate("+rot+"deg)";
+}
+
+/* ---------- 2. Namaz tracker ---------- */
+var TRACK_PRAYERS=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+function renderTracker(body){
+  var today=dateKey(new Date());
+  var data=lsGet("dh-tracker",{});
+  var day=data[today]||{};
+  var card=el("div","tool-card");
+  card.appendChild(el("h3",null,loc("Today's Prayers","آج کی نمازیں")));
+  card.appendChild(el("p","muted",loc(
+    "Tap a prayer after you offer it. Your ticks are saved on this device.",
+    "نماز ادا کرنے کے بعد اس پر ٹیپ کریں۔ آپ کے نشان اسی ڈیوائس پر محفوظ رہتے ہیں۔")));
+  TRACK_PRAYERS.forEach(function(key){
+    var ar="";
+    PRAYERS.forEach(function(p){if(p.key===key)ar=p.ar;});
+    var row=el("button","check-row"+(day[key]?" done":""));
+    row.type="button";
+    row.setAttribute("aria-pressed",day[key]?"true":"false");
+    row.appendChild(el("span","box",day[key]?"✓":""));
+    var mid=el("span");
+    mid.appendChild(el("span","c-title",prayerName(key)));
+    var sub=el("div","c-sub",ar+(prayerData&&prayerData.times[key]
+      ?" • "+fmt12(prayerData.times[key]):""));
+    mid.appendChild(sub);
+    row.appendChild(mid);
+    row.addEventListener("click",function(){
+      var d2=lsGet("dh-tracker",{});
+      if(!d2[today])d2[today]={};
+      d2[today][key]=!d2[today][key];
+      lsSet("dh-tracker",d2);
+      if(navigator.vibrate)navigator.vibrate(15);
+      renderTool();renderHomeExtras();
+    });
+    card.appendChild(row);
+  });
+  var doneToday=TRACK_PRAYERS.filter(function(k){return day[k];}).length;
+  var fullDays={};
+  Object.keys(data).forEach(function(dk){
+    if(TRACK_PRAYERS.every(function(k){return data[dk]&&data[dk][k];}))
+      fullDays[dk]=true;
+  });
+  var stats=el("div","stat-row");
+  [[doneToday+"/5",loc("Prayers today","آج کی نمازیں")],
+   [String(streakFrom(fullDays)),loc("Day streak (all 5)","دن کا تسلسل (تمام 5)")],
+   [String(Object.keys(fullDays).length),loc("Full days total","مکمل دن کل")]
+  ].forEach(function(s){
+    var st=el("div","stat");
+    st.appendChild(el("b",null,s[0]));
+    st.appendChild(el("span",null,s[1]));
+    stats.appendChild(st);
+  });
+  card.appendChild(stats);
+  if(doneToday===5)
+    card.appendChild(el("p","gentle-note",loc(
+      "🎉 MashAllah! All 5 prayers done today. May Allah accept them. Ameen.",
+      "🎉 ماشاء اللہ! آج کی تمام 5 نمازیں مکمل۔ اللہ قبول فرمائے۔ آمین۔")));
+  body.appendChild(card);
+
+  var week=el("div","tool-card");
+  week.appendChild(el("h3",null,loc("Last 7 Days","پچھلے 7 دن")));
+  var row7=el("div","week-row");
+  for(var i=6;i>=0;i--){
+    var d=addDays(new Date(),-i),dk=dateKey(d),dd=data[dk]||{};
+    var count=TRACK_PRAYERS.filter(function(k){return dd[k];}).length;
+    var cell=el("div","week-day"+(count===5?" full":""));
+    cell.appendChild(el("b",null,count+"/5"));
+    var dayName;
+    try{dayName=d.toLocaleDateString(lang==="ur"?"ur-PK":"en-GB",{weekday:"short"});}
+    catch(e){dayName=dk.slice(5);}
+    cell.appendChild(el("span",null,i===0?loc("Today","آج"):dayName));
+    row7.appendChild(cell);
+  }
+  week.appendChild(row7);
+  body.appendChild(week);
+
+  var qazaCard=el("div","tool-card");
+  qazaCard.appendChild(el("h3",null,loc("Qaza Counter","قضا گنتی")));
+  qazaCard.appendChild(el("p","muted",loc(
+    "Keep count of missed (qaza) prayers still to make up. Use + when a prayer is missed, − when you offer its qaza.",
+    "چھوٹی ہوئی (قضا) نمازوں کی گنتی رکھیں۔ نماز چھوٹے تو + دبائیں، قضا ادا کریں تو − دبائیں۔")));
+  var qaza=lsGet("dh-qaza",{});
+  var totalQaza=0;
+  TRACK_PRAYERS.forEach(function(key){
+    totalQaza+=(qaza[key]||0);
+    var r=el("div","qaza-row");
+    r.appendChild(el("span","q-name",prayerName(key)));
+    var minus=el("button","mini-btn","−");minus.type="button";
+    minus.setAttribute("aria-label",loc("Decrease qaza ","قضا کم کریں ")+prayerName(key));
+    var cnt=el("span","q-count",String(qaza[key]||0));
+    var plus=el("button","mini-btn","+");plus.type="button";
+    plus.setAttribute("aria-label",loc("Increase qaza ","قضا بڑھائیں ")+prayerName(key));
+    minus.addEventListener("click",function(){
+      var q=lsGet("dh-qaza",{});
+      q[key]=Math.max(0,(q[key]||0)-1);lsSet("dh-qaza",q);renderTool();
+    });
+    plus.addEventListener("click",function(){
+      var q=lsGet("dh-qaza",{});
+      q[key]=(q[key]||0)+1;lsSet("dh-qaza",q);renderTool();
+    });
+    r.appendChild(minus);r.appendChild(cnt);r.appendChild(plus);
+    qazaCard.appendChild(r);
+  });
+  qazaCard.appendChild(el("p","muted",loc(
+    "Total qaza remaining: "+totalQaza+". One qaza with each daily prayer slowly clears the list, InshaAllah.",
+    "کل باقی قضا: "+totalQaza+"۔ ہر روز کی نماز کے ساتھ ایک قضا پڑھنے سے فہرست آہستہ آہستہ ختم ہو جائے گی، ان شاء اللہ۔")));
+  body.appendChild(qazaCard);
+}
+
+/* ---------- 3. Prayer reminder (web notifications) ---------- */
+var reminderTimers=[];
+function schedulePrayerReminders(){
+  reminderTimers.forEach(function(id){clearTimeout(id);});
+  reminderTimers=[];
+  if(!lsGet("dh-reminder-on",false))return;
+  if(!("Notification" in window)||Notification.permission!=="granted")return;
+  if(!prayerData)return;
+  var nowSec=nowInTz(prayerData.timezone);
+  TRACK_PRAYERS.forEach(function(key){
+    var parts=(prayerData.times[key]||"").split(":");
+    if(parts.length<2)return;
+    var sec=parseInt(parts[0],10)*3600+parseInt(parts[1],10)*60;
+    var delay=(sec-nowSec)*1000;
+    if(delay>0&&delay<12*3600*1000){
+      reminderTimers.push(setTimeout(function(){
+        try{
+          new Notification(loc("🕌 "+key+" time","🕌 "+prayerName(key)+" کا وقت"),{
+            body:loc("It is time for "+key+" prayer. — Daily Hidayah",
+                     prayerName(key)+" کی نماز کا وقت ہو گیا ہے۔ — ڈیلی ہدایہ"),
+            icon:$("brandLogo")?$("brandLogo").src:undefined
+          });
+        }catch(e){}
+      },delay));
+    }
+  });
+}
+function renderReminderTool(body){
+  var card=el("div","tool-card");
+  var on=lsGet("dh-reminder-on",false);
+  var supported=("Notification" in window);
+  card.appendChild(el("h3",null,loc("Prayer Time Notification","نماز کے وقت کی اطلاع")));
+  card.appendChild(el("p",null,loc(
+    "Turn this ON and Daily Hidayah will notify you at each prayer time for your selected city ("+
+      (prayerData?prayerLabel():loc("pick a city in the Prayer tab","نماز سیکشن میں شہر منتخب کریں"))+").",
+    "اسے آن کریں تو ڈیلی ہدایہ آپ کے منتخب شہر ("+
+      (prayerData?prayerLabel():loc("pick a city in the Prayer tab","نماز سیکشن میں شہر منتخب کریں"))+
+      ") کے ہر نماز کے وقت پر اطلاع دے گی۔")));
+  var label=el("label","switch-wrap");
+  label.appendChild(el("span",null,loc("Prayer notifications","نماز کی اطلاعات")));
+  var sw=el("span","switch");
+  var input=document.createElement("input");
+  input.type="checkbox";input.checked=!!on;
+  input.setAttribute("aria-label",loc("Prayer notifications","نماز کی اطلاعات"));
+  var state=el("span","switch-state",on?t("translationOn"):t("translationOff"));
+  sw.appendChild(input);sw.appendChild(state);
+  label.appendChild(sw);
+  card.appendChild(label);
+  var status=el("p","muted","");
+  card.appendChild(status);
+  function showStatus(){
+    if(!supported){
+      status.textContent=loc(
+        "❌ This browser does not support notifications.",
+        "❌ یہ براؤزر اطلاعات سپورٹ نہیں کرتا۔");
+    }else if(Notification.permission==="denied"){
+      status.textContent=loc(
+        "❌ Notifications are blocked for this site. Allow them in your browser site settings, then turn this ON again.",
+        "❌ اس سائٹ کے لیے اطلاعات بند ہیں۔ براؤزر کی سائٹ سیٹنگز میں اجازت دیں، پھر دوبارہ آن کریں۔");
+    }else if(lsGet("dh-reminder-on",false)&&Notification.permission==="granted"){
+      status.textContent=loc(
+        "✅ ON — today's remaining prayers are scheduled while this page stays open.",
+        "✅ آن ہے — آج کی باقی نمازیں مقرر ہیں، جب تک یہ صفحہ کھلا رہے۔");
+    }else{
+      status.textContent=loc("Currently OFF.","فی الحال بند ہے۔");
+    }
+  }
+  showStatus();
+  input.addEventListener("change",function(){
+    if(input.checked){
+      if(!supported){input.checked=false;showStatus();return;}
+      Notification.requestPermission().then(function(perm){
+        if(perm==="granted"){
+          lsSet("dh-reminder-on",true);
+          state.textContent=t("translationOn");
+          schedulePrayerReminders();
+          toast(loc("🔔 Prayer reminders ON","🔔 نماز یاد دہانی آن ہو گئی"));
+        }else{
+          input.checked=false;
+          lsSet("dh-reminder-on",false);
+          state.textContent=t("translationOff");
+        }
+        showStatus();
+      });
+    }else{
+      lsSet("dh-reminder-on",false);
+      state.textContent=t("translationOff");
+      schedulePrayerReminders();
+      showStatus();
+    }
+  });
+  var testBtn=el("button","btn",loc("Send a test notification","ٹیسٹ اطلاع بھیجیں"));
+  testBtn.type="button";
+  testBtn.addEventListener("click",function(){
+    if(!supported){showStatus();return;}
+    Notification.requestPermission().then(function(perm){
+      if(perm==="granted"){
+        try{
+          new Notification(loc("🕌 Daily Hidayah","🕌 ڈیلی ہدایہ"),{
+            body:loc("Test notification — reminders are working. Alhamdulillah!",
+                     "ٹیسٹ اطلاع — یاد دہانی کام کر رہی ہے۔ الحمد للہ!"),
+            icon:$("brandLogo")?$("brandLogo").src:undefined
+          });
+        }catch(e){toast(loc("Could not show notification","اطلاع نہیں دکھائی جا سکی"));}
+      }
+      showStatus();
+    });
+  });
+  var controls=el("div","controls");controls.appendChild(testBtn);
+  card.appendChild(controls);
+  card.appendChild(el("p","gentle-note",loc(
+    "Honest note: a web page can only notify while your browser allows it — if the tab/browser is fully closed, the reminder may not ring. For a reliable azan alarm, use the Daily Hidayah Android app. Keep this page open (or added to your home screen) for best results.",
+    "سچی بات: ویب صفحہ صرف تب اطلاع دے سکتا ہے جب براؤزر اجازت دے — اگر ٹیب/براؤزر مکمل بند ہو تو یاد دہانی شاید نہ بجے۔ پکی اذان الارم کے لیے ڈیلی ہدایہ اینڈرائیڈ ایپ استعمال کریں۔ بہتر نتیجے کے لیے یہ صفحہ کھلا رکھیں (یا ہوم اسکرین پر شامل کریں)۔")));
+  body.appendChild(card);
+}
+
+/* ---------- 4. Hijri calendar & events ---------- */
+var hijriFmt=null;
+try{
+  hijriFmt=new Intl.DateTimeFormat("en-u-ca-islamic",
+    {day:"numeric",month:"numeric",year:"numeric"});
+}catch(e){}
+function hijriParts(date){
+  if(!hijriFmt)return null;
+  try{
+    var o={};
+    hijriFmt.formatToParts(date).forEach(function(p){
+      if(p.type==="day"||p.type==="month"||p.type==="year")
+        o[p.type]=parseInt(p.value,10);
+    });
+    return o;
+  }catch(e){return null;}
+}
+function daysUntilHijri(month,day){
+  var base=new Date();base.setHours(12,0,0,0);
+  for(var i=0;i<400;i++){
+    var d=addDays(base,i),h=hijriParts(d);
+    if(h&&h.month===month&&h.day===day)return{days:i,date:d,hijri:h};
+  }
+  return null;
+}
+var HIJRI_EVENTS=[
+ {month:9,day:1,ic:"🌙",en:"Ramadan begins",ur:"رمضان کا آغاز",
+  hijriEn:"1 Ramadan",hijriUr:"1 رمضان"},
+ {month:10,day:1,ic:"🎉",en:"Eid al-Fitr",ur:"عید الفطر",
+  hijriEn:"1 Shawwal",hijriUr:"1 شوال"},
+ {month:12,day:10,ic:"🐑",en:"Eid al-Adha",ur:"عید الاضحیٰ",
+  hijriEn:"10 Dhul-Hijjah",hijriUr:"10 ذوالحجہ"},
+ {month:1,day:10,ic:"🤲",en:"Day of Ashura",ur:"یومِ عاشورہ",
+  hijriEn:"10 Muharram",hijriUr:"10 محرم"},
+ {month:3,day:12,ic:"💚",en:"Mawlid (12 Rabi al-Awwal)",ur:"میلاد (12 ربیع الاول)",
+  hijriEn:"12 Rabi al-Awwal",hijriUr:"12 ربیع الاول"}
+];
+function renderHijri(body){
+  var card=el("div","tool-card");
+  card.appendChild(el("h3",null,loc("Today","آج")));
+  var todayText="";
+  try{
+    todayText=new Intl.DateTimeFormat((lang==="ur"?"ur":"en")+"-u-ca-islamic",
+      {weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+  }catch(e){}
+  var bigDate=el("div","big-num",todayText||"—");
+  bigDate.style.fontSize="clamp(24px,6vw,38px)";
+  card.appendChild(bigDate);
+  var greg="";
+  try{
+    greg=new Date().toLocaleDateString(lang==="ur"?"ur-PK":"en-GB",
+      {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  }catch(e){}
+  card.appendChild(el("p","muted",greg));
+  body.appendChild(card);
+
+  var list=el("div");
+  HIJRI_EVENTS.forEach(function(ev){
+    var found=daysUntilHijri(ev.month,ev.day);
+    var row=el("div","event-row");
+    var left=el("div");
+    left.appendChild(el("div","e-name",ev.ic+" "+loc(ev.en,ev.ur)));
+    var dateText=loc(ev.hijriEn,ev.hijriUr);
+    if(found){
+      try{
+        dateText+=" • "+found.date.toLocaleDateString(
+          lang==="ur"?"ur-PK":"en-GB",{day:"numeric",month:"long",year:"numeric"});
+      }catch(e){}
+    }
+    left.appendChild(el("div","e-date",dateText));
+    row.appendChild(left);
+    var right=el("div","e-days");
+    if(found){
+      right.textContent=found.days===0
+        ?loc("Today! 🎉","آج ہے! 🎉")
+        :loc(found.days+" days",""+found.days+" دن");
+    }else right.textContent="—";
+    row.appendChild(right);
+    list.appendChild(row);
+  });
+  body.appendChild(list);
+  body.appendChild(el("p","gentle-note",loc(
+    "Note: Hijri dates here follow the calculated (Umm al-Qura) calendar and are approximate. Ramadan and Eid are confirmed by local moon sighting, so the actual day may differ by one day — follow your local masjid's announcement.",
+    "نوٹ: یہاں ہجری تاریخیں حسابی (ام القریٰ) کیلنڈر کے مطابق ہیں اور تقریبی ہیں۔ رمضان اور عید مقامی چاند نظر آنے سے ثابت ہوتے ہیں، اس لیے اصل دن ایک دن آگے پیچھے ہو سکتا ہے — اپنی مقامی مسجد کے اعلان پر عمل کریں۔")));
+}
+
+/* ---------- 5. Zakat calculator ---------- */
+function moneyFmt(n){
+  try{
+    return n.toLocaleString(lang==="ur"?"ur-PK":"en-US",
+      {maximumFractionDigits:2});
+  }catch(e){return String(Math.round(n*100)/100);}
+}
+function renderZakat(body){
+  var saved=lsGet("dh-zakat",{});
+  var fields=[
+   {key:"cash",en:"Cash & bank balance",ur:"نقد اور بینک بیلنس"},
+   {key:"goldGrams",en:"Gold you own (grams)",ur:"آپ کا سونا (گرام)"},
+   {key:"goldPrice",en:"Gold price per gram (today)",ur:"سونے کی قیمت فی گرام (آج)"},
+   {key:"silverGrams",en:"Silver you own (grams)",ur:"آپ کی چاندی (گرام)"},
+   {key:"silverPrice",en:"Silver price per gram (today)",ur:"چاندی کی قیمت فی گرام (آج)"},
+   {key:"business",en:"Business goods / trade stock value",ur:"کاروباری مال / تجارتی اسٹاک کی قیمت"},
+   {key:"debts",en:"Debts you owe (subtract)",ur:"آپ کے ذمے قرض (منفی کریں)"}
+  ];
+  var card=el("div","tool-card");
+  card.appendChild(el("p","muted",loc(
+    "Enter amounts in your own currency (rupees, dollars, etc.). Nisab: 87.48g gold or 612.36g silver. Zakat is 2.5% of your zakatable wealth held for one lunar year.",
+    "رقم اپنی کرنسی میں لکھیں (روپے، ڈالر وغیرہ)۔ نصاب: 87.48 گرام سونا یا 612.36 گرام چاندی۔ زکاۃ اس مال کا 2.5٪ ہے جو ایک قمری سال آپ کے پاس رہا ہو۔")));
+  var grid=el("div","zakat-grid");
+  var inputs={};
+  fields.forEach(function(f){
+    var field=el("div","field");
+    var label=el("label",null,loc(f.en,f.ur));
+    label.setAttribute("for","zakat-"+f.key);
+    var input=document.createElement("input");
+    input.type="number";input.min="0";input.step="any";input.inputMode="decimal";
+    input.id="zakat-"+f.key;
+    input.value=saved[f.key]!==undefined?saved[f.key]:"";
+    input.placeholder="0";
+    inputs[f.key]=input;
+    field.appendChild(label);field.appendChild(input);
+    grid.appendChild(field);
+  });
+  card.appendChild(grid);
+
+  var nisabField=el("div","field");
+  nisabField.style.marginTop="12px";
+  var nisabLabel=el("label",null,loc("Nisab standard","نصاب کا معیار"));
+  nisabLabel.setAttribute("for","zakatNisab");
+  var nisabSelect=el("select");nisabSelect.id="zakatNisab";
+  [["silver",loc("Silver nisab (612.36g) — more common for mixed wealth",
+                  "چاندی کا نصاب (612.36 گرام) — مخلوط مال کے لیے عام")],
+   ["gold",loc("Gold nisab (87.48g)","سونے کا نصاب (87.48 گرام)")]
+  ].forEach(function(o){
+    var opt=el("option",null,o[1]);opt.value=o[0];
+    if((saved.nisab||"silver")===o[0])opt.selected=true;
+    nisabSelect.appendChild(opt);
+  });
+  nisabField.appendChild(nisabLabel);nisabField.appendChild(nisabSelect);
+  card.appendChild(nisabField);
+
+  var result=el("div","result-box");
+  result.id="zakatResult";
+  card.appendChild(result);
+  card.appendChild(el("p","muted",loc(
+    "This is a simple calculator, not a fatwa. For jewellery in daily use, pensions, shares and other cases, please confirm with a trusted local scholar.",
+    "یہ ایک سادہ کیلکولیٹر ہے، فتویٰ نہیں۔ روزمرہ استعمال کے زیور، پنشن، شیئرز اور دیگر صورتوں میں کسی قابلِ اعتماد مقامی عالم سے تصدیق کر لیں۔")));
+  body.appendChild(card);
+
+  function num(key){
+    var v=parseFloat(inputs[key].value);
+    return isNaN(v)||v<0?0:v;
+  }
+  function calc(){
+    var store={nisab:nisabSelect.value};
+    fields.forEach(function(f){store[f.key]=inputs[f.key].value;});
+    lsSet("dh-zakat",store);
+    var goldValue=num("goldGrams")*num("goldPrice");
+    var silverValue=num("silverGrams")*num("silverPrice");
+    var assets=num("cash")+goldValue+silverValue+num("business");
+    var net=Math.max(0,assets-num("debts"));
+    var nisabValue=nisabSelect.value==="gold"
+      ?87.48*num("goldPrice"):612.36*num("silverPrice");
+    var priceMissing=nisabValue<=0;
+    var due=!priceMissing&&net>=nisabValue?net*0.025:0;
+    result.textContent="";
+    result.appendChild(el("div","r-label",loc("Your Zakat (2.5%)","آپ کی زکاۃ (2.5٪)")));
+    result.appendChild(el("div","r-amount",moneyFmt(due)));
+    result.appendChild(el("p",null,loc(
+      "Zakatable wealth: "+moneyFmt(net)+" (cash "+moneyFmt(num("cash"))+
+      " + gold "+moneyFmt(goldValue)+" + silver "+moneyFmt(silverValue)+
+      " + business "+moneyFmt(num("business"))+" − debts "+moneyFmt(num("debts"))+")",
+      "قابلِ زکاۃ مال: "+moneyFmt(net)+" (نقد "+moneyFmt(num("cash"))+
+      " + سونا "+moneyFmt(goldValue)+" + چاندی "+moneyFmt(silverValue)+
+      " + کاروبار "+moneyFmt(num("business"))+" − قرض "+moneyFmt(num("debts"))+")")));
+    if(priceMissing){
+      result.appendChild(el("p",null,loc(
+        "⚠️ Enter today's "+(nisabSelect.value==="gold"?"gold":"silver")+
+        " price per gram so the nisab can be checked.",
+        "⚠️ نصاب جانچنے کے لیے آج کی "+(nisabSelect.value==="gold"?"سونے":"چاندی")+
+        " کی قیمت فی گرام لکھیں۔")));
+    }else if(net>=nisabValue){
+      result.appendChild(el("p",null,loc(
+        "✅ Your wealth is above the nisab ("+moneyFmt(nisabValue)+"), so zakat is due if it stayed with you for one lunar year.",
+        "✅ آپ کا مال نصاب ("+moneyFmt(nisabValue)+") سے زیادہ ہے، لہٰذا اگر ایک قمری سال گزرا ہو تو زکاۃ واجب ہے۔")));
+    }else{
+      result.appendChild(el("p",null,loc(
+        "Your wealth is below the nisab ("+moneyFmt(nisabValue)+"), so zakat is not due on it. Giving sadaqah is still rewarded.",
+        "آپ کا مال نصاب ("+moneyFmt(nisabValue)+") سے کم ہے، اس پر زکاۃ واجب نہیں۔ صدقہ دینے کا ثواب پھر بھی ملتا ہے۔")));
+    }
+  }
+  fields.forEach(function(f){inputs[f.key].addEventListener("input",calc);});
+  nisabSelect.addEventListener("change",calc);
+  calc();
+}
+
+/* ---------- 6. Aaj ka Amal ---------- */
+var AMAL=[
+ {en:"Forgive someone today — let go of one grudge for Allah's sake.",
+  ur:"آج کسی کو معاف کر دیں — اللہ کے لیے ایک ناراضی دل سے نکال دیں۔"},
+ {en:"Say Astaghfirullah 100 times with a present heart.",
+  ur:"حاضر دل کے ساتھ 100 مرتبہ استغفر اللہ پڑھیں۔"},
+ {en:"Call or message your parents and ask how they are.",
+  ur:"والدین کو کال یا پیغام کریں اور خیریت پوچھیں۔"},
+ {en:"Give even a small sadaqah today — a coin, food, or a smile.",
+  ur:"آج چھوٹا سا صدقہ بھی دیں — سکہ، کھانا یا مسکراہٹ۔"},
+ {en:"Pray one prayer in the masjid (or on time at home).",
+  ur:"ایک نماز مسجد میں پڑھیں (یا گھر پر وقت پر پڑھیں)۔"},
+ {en:"Read 5 ayahs of the Quran with meaning.",
+  ur:"قرآن کی 5 آیات مفہوم کے ساتھ پڑھیں۔"},
+ {en:"Remove something harmful from the path — a stone, thorn or litter.",
+  ur:"راستے سے تکلیف دہ چیز ہٹا دیں — پتھر، کانٹا یا گندگی۔"},
+ {en:"Make dua for someone who is not present, by name.",
+  ur:"کسی غیر موجود شخص کے لیے نام لے کر دعا کریں۔"},
+ {en:"Say SubhanAllahi wa bihamdihi 100 times.",
+  ur:"100 مرتبہ سبحان اللہ وبحمدہ پڑھیں۔"},
+ {en:"Feed someone — share your food or buy a meal for a needy person.",
+  ur:"کسی کو کھانا کھلائیں — اپنا کھانا بانٹیں یا ضرورت مند کو کھانا خرید دیں۔"},
+ {en:"Speak only good today — guard your tongue from backbiting.",
+  ur:"آج صرف اچھی بات کہیں — زبان کو غیبت سے بچائیں۔"},
+ {en:"Pray 2 rak'ahs of Duha (chasht) prayer.",
+  ur:"چاشت کی 2 رکعت نماز پڑھیں۔"},
+ {en:"Thank Allah for 10 blessings — say Alhamdulillah for each.",
+  ur:"10 نعمتوں پر اللہ کا شکر ادا کریں — ہر ایک پر الحمد للہ کہیں۔"},
+ {en:"Visit or call a sick person and make dua for them.",
+  ur:"کسی بیمار کی عیادت یا کال کریں اور اس کے لیے دعا کریں۔"},
+ {en:"Send blessings (salawat) upon the Prophet ﷺ 100 times.",
+  ur:"نبی کریم ﷺ پر 100 مرتبہ درود بھیجیں۔"},
+ {en:"Help someone with a small task without being asked.",
+  ur:"بغیر کہے کسی کے چھوٹے سے کام میں مدد کریں۔"},
+ {en:"Pray Fajr on time and stay for morning adhkar.",
+  ur:"فجر وقت پر پڑھیں اور صبح کے اذکار کریں۔"},
+ {en:"Give water to a person, animal or plant.",
+  ur:"کسی انسان، جانور یا پودے کو پانی دیں۔"},
+ {en:"Learn one new dua and use it today.",
+  ur:"ایک نئی دعا سیکھیں اور آج اسے استعمال کریں۔"},
+ {en:"Keep a fast today if you are able (or intend one this week).",
+  ur:"اگر استطاعت ہو تو آج روزہ رکھیں (یا اس ہفتے کا ارادہ کریں)۔"},
+ {en:"Reconcile with someone — send the first kind message.",
+  ur:"کسی سے صلح کریں — پہلا اچھا پیغام آپ بھیجیں۔"},
+ {en:"Read Surah Al-Mulk before sleeping tonight.",
+  ur:"آج رات سونے سے پہلے سورۃ الملک پڑھیں۔"},
+ {en:"Lower your gaze and guard your eyes today.",
+  ur:"آج نگاہ نیچی رکھیں اور آنکھوں کی حفاظت کریں۔"},
+ {en:"Give a gift, however small, to a family member or neighbour.",
+  ur:"گھر والے یا پڑوسی کو چھوٹا سا تحفہ دیں۔"},
+ {en:"Say La ilaha illallah 100 times.",
+  ur:"100 مرتبہ لا الہ الا اللہ پڑھیں۔"},
+ {en:"Clean one corner of your home or masjid.",
+  ur:"گھر یا مسجد کا ایک کونا صاف کریں۔"},
+ {en:"Make dua for the whole Muslim ummah.",
+  ur:"پوری امتِ مسلمہ کے لیے دعا کریں۔"},
+ {en:"Memorise one short ayah or dua today.",
+  ur:"آج ایک چھوٹی آیت یا دعا یاد کریں۔"},
+ {en:"Be patient in one difficult moment — do not react in anger.",
+  ur:"ایک مشکل لمحے میں صبر کریں — غصے میں جواب نہ دیں۔"},
+ {en:"Share one Islamic reminder with a friend or family member.",
+  ur:"ایک اسلامی یاد دہانی دوست یا گھر والے کو بھیجیں۔"},
+ {en:"Pray Tahajjud — even 2 rak'ahs before Fajr.",
+  ur:"تہجد پڑھیں — فجر سے پہلے صرف 2 رکعت ہی سہی۔"},
+ {en:"Write down 3 things you are grateful for and thank Allah.",
+  ur:"3 نعمتیں لکھیں جن پر آپ شکر گزار ہیں اور اللہ کا شکر ادا کریں۔"}
+];
+function todayAmal(){return AMAL[dayOfYear(new Date())%AMAL.length];}
+function renderAmal(body){
+  var amal=todayAmal();
+  var today=dateKey(new Date());
+  var done=lsGet("dh-amal-done",{});
+  var card=el("div","tool-card");
+  card.appendChild(el("p","eyebrow",loc("Today's Deed","آج کا عمل")));
+  var big=el("p",null,loc(amal.en,amal.ur));
+  big.style.fontSize="21px";big.style.fontWeight="700";
+  card.appendChild(big);
+  card.appendChild(el("p","muted",loc(
+    "Small deeds done daily are beloved to Allah. Do it, then tap Done.",
+    "روز کیے جانے والے چھوٹے اعمال اللہ کو محبوب ہیں۔ عمل کریں، پھر ”مکمل“ دبائیں۔")));
+  var btn=el("button","btn "+(done[today]?"":"gold"),
+    done[today]?loc("✅ Done today — tap to undo","✅ آج مکمل — واپس لینے کے لیے دبائیں")
+               :loc("✅ I did it — Done","✅ میں نے کر لیا — مکمل"));
+  btn.type="button";
+  btn.addEventListener("click",function(){
+    var d=lsGet("dh-amal-done",{});
+    if(d[today])delete d[today];else d[today]=true;
+    lsSet("dh-amal-done",d);
+    if(d[today])toast(loc("🎉 MashAllah! Amal complete","🎉 ماشاء اللہ! عمل مکمل"));
+    renderTool();renderHomeExtras();
+  });
+  var controls=el("div","controls");controls.appendChild(btn);
+  card.appendChild(controls);
+  var stats=el("div","stat-row");
+  [[String(streakFrom(done)),loc("Day streak","دن کا تسلسل")],
+   [String(Object.keys(done).length),loc("Total deeds done","کل اعمال مکمل")]
+  ].forEach(function(s){
+    var st=el("div","stat");
+    st.appendChild(el("b",null,s[0]));
+    st.appendChild(el("span",null,s[1]));
+    stats.appendChild(st);
+  });
+  card.appendChild(stats);
+  body.appendChild(card);
+  var week=el("div","tool-card");
+  week.appendChild(el("h3",null,loc("Last 7 Days","پچھلے 7 دن")));
+  var row7=el("div","week-row");
+  for(var i=6;i>=0;i--){
+    var d=addDays(new Date(),-i),dk=dateKey(d);
+    var cell=el("div","week-day"+(done[dk]?" full":""));
+    cell.appendChild(el("b",null,done[dk]?"✓":"—"));
+    var dayName;
+    try{dayName=d.toLocaleDateString(lang==="ur"?"ur-PK":"en-GB",{weekday:"short"});}
+    catch(e){dayName=dk.slice(5);}
+    cell.appendChild(el("span",null,i===0?loc("Today","آج"):dayName));
+    row7.appendChild(cell);
+  }
+  week.appendChild(row7);
+  body.appendChild(week);
+}
+
+/* ---------- 7. Mood-based help ---------- */
+var MOODS=[
+ {id:"pareshan",ic:"😟",en:"Worried / Anxious",ur:"پریشان",
+  ayahAr:"إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+  ayahEn:"“Indeed, with hardship comes ease.”",
+  ayahUr:"”بے شک مشکل کے ساتھ آسانی ہے۔“",ayahRef:"Quran 94:6",
+  duaAr:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ",
+  duaEn:"O Allah, I seek refuge in You from anxiety and grief, weakness and laziness, miserliness and cowardice, the burden of debts and being overpowered by men.",
+  duaUr:"اے اللہ! میں فکر و غم، عاجزی و سستی، بخل و بزدلی، قرض کے بوجھ اور لوگوں کے غلبے سے تیری پناہ مانگتا ہوں۔",
+  duaRef:"Sahih al-Bukhari 6369",
+  zikrEn:"Hasbunallah wa ni'mal-wakil — 100 times",
+  zikrUr:"حسبنا اللہ و نعم الوکیل — 100 مرتبہ",
+  noteEn:"Breathe slowly. This hardship is not forever — Allah has promised ease with it, not only after it.",
+  noteUr:"آہستہ سانس لیں۔ یہ مشکل ہمیشہ نہیں رہے گی — اللہ نے آسانی کا وعدہ مشکل کے ساتھ کیا ہے، صرف بعد میں نہیں۔"},
+ {id:"udaas",ic:"😢",en:"Sad / Low",ur:"اداس",
+  ayahAr:"مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ",
+  ayahEn:"“Your Lord has not forsaken you, nor has He become displeased.”",
+  ayahUr:"”آپ کے رب نے آپ کو نہیں چھوڑا اور نہ وہ ناراض ہوا۔“",ayahRef:"Quran 93:3",
+  duaAr:"لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ ۖ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
+  duaEn:"None has the right to be worshipped except You; glory be to You. Indeed, I have been among the wrongdoers. (Dua of Yunus عليه السلام)",
+  duaUr:"تیرے سوا کوئی معبود نہیں، تو پاک ہے۔ بے شک میں ہی ظالموں میں سے تھا۔ (حضرت یونس علیہ السلام کی دعا)",
+  duaRef:"Quran 21:87",
+  zikrEn:"La ilaha illa anta subhanaka — 100 times",
+  zikrUr:"لا الہ الا انت سبحانک — 100 مرتبہ",
+  noteEn:"Allah has not left you. Even the Prophet ﷺ was comforted with these words in his hardest days.",
+  noteUr:"اللہ نے آپ کو نہیں چھوڑا۔ نبی کریم ﷺ کو بھی مشکل ترین دنوں میں انہی الفاظ سے تسلی دی گئی تھی۔"},
+ {id:"gussa",ic:"😠",en:"Angry",ur:"غصہ",
+  ayahAr:"وَالْكَاظِمِينَ الْغَيْظَ وَالْعَافِينَ عَنِ النَّاسِ ۗ وَاللَّهُ يُحِبُّ الْمُحْسِنِينَ",
+  ayahEn:"“…those who restrain anger and pardon people — and Allah loves the doers of good.”",
+  ayahUr:"”…جو غصہ پی جاتے ہیں اور لوگوں کو معاف کر دیتے ہیں — اور اللہ احسان کرنے والوں سے محبت کرتا ہے۔“",
+  ayahRef:"Quran 3:134",
+  duaAr:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+  duaEn:"I seek refuge in Allah from Shaytan, the accursed. (The Prophet ﷺ taught this for anger; also make wudu and sit or lie down.)",
+  duaUr:"میں شیطان مردود سے اللہ کی پناہ مانگتا ہوں۔ (نبی کریم ﷺ نے غصے کے لیے یہ سکھایا؛ وضو بھی کریں اور بیٹھ یا لیٹ جائیں۔)",
+  duaRef:"Sahih al-Bukhari 3282; Sahih Muslim 2610",
+  zikrEn:"A'udhu billahi minash-shaytanir-rajim — repeat until calm",
+  zikrUr:"اعوذ باللہ من الشیطان الرجیم — سکون آنے تک دہرائیں",
+  noteEn:"Pause before you speak. One minute of silence can save a lifetime of regret.",
+  noteUr:"بولنے سے پہلے رکیں۔ ایک منٹ کی خاموشی عمر بھر کے پچھتاوے سے بچا سکتی ہے۔"},
+ {id:"dar",ic:"😨",en:"Afraid",ur:"ڈر / خوف",
+  ayahAr:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+  ayahEn:"“Allah is sufficient for us, and He is the best Disposer of affairs.”",
+  ayahUr:"”اللہ ہمیں کافی ہے اور وہ بہترین کارساز ہے۔“",ayahRef:"Quran 3:173",
+  duaAr:"حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ ۖ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+  duaEn:"Allah is sufficient for me; none has the right to be worshipped except Him. In Him I trust, and He is the Lord of the Mighty Throne.",
+  duaUr:"اللہ مجھے کافی ہے، اس کے سوا کوئی معبود نہیں۔ میں نے اسی پر بھروسہ کیا اور وہ عرشِ عظیم کا رب ہے۔",
+  duaRef:"Quran 9:129",
+  zikrEn:"Hasbiyallahu la ilaha illa huwa — 100 times",
+  zikrUr:"حسبی اللہ لا الہ الا ہو — 100 مرتبہ",
+  noteEn:"Fear is human. Put the matter in Allah's hands — He is enough for you.",
+  noteUr:"ڈر انسانی فطرت ہے۔ معاملہ اللہ کے سپرد کریں — وہ آپ کو کافی ہے۔"},
+ {id:"shukr",ic:"🤲",en:"Grateful",ur:"شکر",
+  ayahAr:"لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ",
+  ayahEn:"“If you are grateful, I will surely increase you.”",
+  ayahUr:"”اگر تم شکر کرو گے تو میں تمہیں اور زیادہ دوں گا۔“",ayahRef:"Quran 14:7",
+  duaAr:"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+  duaEn:"O Allah, help me to remember You, thank You, and worship You excellently.",
+  duaUr:"اے اللہ! اپنے ذکر، شکر اور بہترین عبادت میں میری مدد فرما۔",
+  duaRef:"Sunan Abi Dawud 1522",
+  zikrEn:"Alhamdulillah — 100 times, thinking of one blessing each time",
+  zikrUr:"الحمد للہ — 100 مرتبہ، ہر بار ایک نعمت سوچ کر",
+  noteEn:"Gratitude keeps blessings and invites more. Share today's blessing with someone.",
+  noteUr:"شکر نعمتوں کو باقی رکھتا اور مزید لاتا ہے۔ آج کی نعمت کسی کے ساتھ بانٹیں۔"},
+ {id:"sukoon",ic:"🕊️",en:"Seeking Peace",ur:"سکون چاہیے",
+  ayahAr:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+  ayahEn:"“Verily, in the remembrance of Allah do hearts find rest.”",
+  ayahUr:"”خبردار! اللہ کے ذکر سے ہی دل مطمئن ہوتے ہیں۔“",ayahRef:"Quran 13:28",
+  duaAr:"يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
+  duaEn:"O Turner of hearts, keep my heart firm upon Your religion.",
+  duaUr:"اے دلوں کو پھیرنے والے! میرے دل کو اپنے دین پر ثابت قدم رکھ۔",
+  duaRef:"Jami' at-Tirmidhi 3522",
+  zikrEn:"SubhanAllahi wa bihamdihi — 100 times",
+  zikrUr:"سبحان اللہ وبحمدہ — 100 مرتبہ",
+  noteEn:"Put the phone aside for five quiet minutes of dhikr. Peace grows in stillness.",
+  noteUr:"پانچ منٹ فون رکھ کر خاموشی سے ذکر کریں۔ سکون خاموشی میں بڑھتا ہے۔"},
+ {id:"nadamat",ic:"💔",en:"Regret / Guilt",ur:"ندامت",
+  ayahAr:"لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا",
+  ayahEn:"“Do not despair of the mercy of Allah. Indeed, Allah forgives all sins.”",
+  ayahUr:"”اللہ کی رحمت سے مایوس نہ ہو۔ بے شک اللہ تمام گناہ بخش دیتا ہے۔“",
+  ayahRef:"Quran 39:53",
+  duaAr:"أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",
+  duaEn:"I seek the forgiveness of Allah, besides Whom none has the right to be worshipped, the Ever-Living, the Sustainer of all, and I repent to Him.",
+  duaUr:"میں اللہ سے مغفرت مانگتا ہوں جس کے سوا کوئی معبود نہیں، وہ زندہ ہے، سب کو سنبھالنے والا ہے، اور میں اسی کی طرف توبہ کرتا ہوں۔",
+  duaRef:"Sunan Abi Dawud 1517; Jami' at-Tirmidhi 3577",
+  zikrEn:"Astaghfirullah — 100 times",
+  zikrUr:"استغفر اللہ — 100 مرتبہ",
+  noteEn:"Regret is the first step of tawbah. Allah loves the one who returns to Him — return now, not tomorrow.",
+  noteUr:"ندامت توبہ کا پہلا قدم ہے۔ اللہ اس سے محبت کرتا ہے جو اس کی طرف لوٹے — ابھی لوٹیں، کل نہیں۔"},
+ {id:"rizq",ic:"🌾",en:"Rizq / Money Worry",ur:"رزق کی فکر",
+  ayahAr:"وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ",
+  ayahEn:"“Whoever relies upon Allah — He is sufficient for him. Indeed, Allah will accomplish His purpose.”",
+  ayahUr:"”اور جو اللہ پر بھروسہ کرے تو وہ اسے کافی ہے۔ بے شک اللہ اپنا کام پورا کرنے والا ہے۔“",
+  ayahRef:"Quran 65:3",
+  duaAr:"اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+  duaEn:"O Allah, suffice me with what You have made halal over what You have made haram, and enrich me by Your bounty over everyone besides You.",
+  duaUr:"اے اللہ! مجھے اپنے حلال کے ذریعے حرام سے کافی ہو جا، اور اپنے فضل سے مجھے اپنے سوا ہر ایک سے بے نیاز کر دے۔",
+  duaRef:"Jami' at-Tirmidhi 3563",
+  zikrEn:"Astaghfirullah — 100 times (istighfar opens the doors of rizq, Quran 71:10–12)",
+  zikrUr:"استغفر اللہ — 100 مرتبہ (استغفار رزق کے دروازے کھولتا ہے، قرآن 71:10–12)",
+  noteEn:"Take halal means, keep istighfar, and trust Ar-Razzaq. Your rizq will reach you.",
+  noteUr:"حلال ذرائع اختیار کریں، استغفار جاری رکھیں اور الرزاق پر بھروسہ رکھیں۔ آپ کا رزق آپ تک پہنچے گا۔"}
+];
+var activeMood=null;
+function renderMood(body){
+  var intro=el("div","tool-card");
+  intro.appendChild(el("p",null,loc(
+    "How is your heart right now? Choose one — you will get an ayah, a dua and a zikr for this state, InshaAllah.",
+    "اس وقت آپ کے دل کی حالت کیسی ہے؟ ایک منتخب کریں — اس حالت کے لیے آیت، دعا اور ذکر ملے گا، ان شاء اللہ۔")));
+  var chips=el("div","chips");
+  MOODS.forEach(function(m){
+    var b=el("button","chip",m.ic+" "+loc(m.en,m.ur));
+    b.type="button";
+    b.setAttribute("aria-pressed",activeMood===m.id?"true":"false");
+    b.addEventListener("click",function(){activeMood=m.id;renderTool();});
+    chips.appendChild(b);
+  });
+  intro.appendChild(chips);
+  body.appendChild(intro);
+
+  var mood=null;
+  MOODS.forEach(function(m){if(m.id===activeMood)mood=m;});
+  if(mood){
+    var card=el("div","tool-card mood-result");
+    card.appendChild(el("p","eyebrow",loc("Ayah for you","آپ کے لیے آیت")));
+    card.appendChild(el("p","arabic reminder-ar",mood.ayahAr));
+    card.appendChild(el("p",null,loc(mood.ayahEn,mood.ayahUr)));
+    card.appendChild(el("p","source",t("reference")+srcLoc(mood.ayahRef)));
+    card.appendChild(el("p","eyebrow",loc("Dua to read","پڑھنے کی دعا")));
+    card.appendChild(el("p","arabic dua-ar",mood.duaAr));
+    card.appendChild(el("p","dua-mean",loc(mood.duaEn,mood.duaUr)));
+    card.appendChild(el("p","source",t("reference")+srcLoc(mood.duaRef)));
+    card.appendChild(el("p","eyebrow",loc("Suggested Zikr","تجویز کردہ ذکر")));
+    var z=el("p",null,"📿 "+loc(mood.zikrEn,mood.zikrUr));
+    z.style.fontWeight="700";
+    card.appendChild(z);
+    var controls=el("div","controls");
+    var tasbihBtn=el("button","btn gold",loc("Open Tasbih Counter","تسبیح کاؤنٹر کھولیں"));
+    tasbihBtn.type="button";
+    tasbihBtn.addEventListener("click",function(){activeTool=null;go("tasbih");});
+    var copyBtn=el("button","btn",t("copyBtn"));
+    copyBtn.type="button";
+    copyBtn.addEventListener("click",function(){
+      copyText(mood.ayahAr+"\n"+loc(mood.ayahEn,mood.ayahUr)+"\n"+
+        t("reference")+srcLoc(mood.ayahRef)+"\n\n"+mood.duaAr+"\n"+
+        loc(mood.duaEn,mood.duaUr)+"\n"+t("reference")+srcLoc(mood.duaRef)+
+        "\n— "+t("brand"));
+    });
+    controls.appendChild(tasbihBtn);controls.appendChild(copyBtn);
+    card.appendChild(controls);
+    card.appendChild(el("p","gentle-note",loc(mood.noteEn,mood.noteUr)));
+    body.appendChild(card);
+  }
+  body.appendChild(el("p","gentle-note",loc(
+    "🤍 If your distress feels severe or you feel unsafe, please do not carry it alone — talk to a trusted person, a scholar, or a doctor/counsellor near you, and contact your local emergency number if you are in immediate danger. Seeking help is part of taking the means Allah gave us.",
+    "🤍 اگر آپ کی تکلیف شدید ہو یا آپ خود کو غیر محفوظ محسوس کریں تو اسے اکیلے نہ اٹھائیں — کسی قابلِ اعتماد شخص، عالم، یا قریبی ڈاکٹر/مشیر سے بات کریں، اور فوری خطرے میں اپنے مقامی ایمرجنسی نمبر پر رابطہ کریں۔ مدد لینا بھی اللہ کے دیے ہوئے ذرائع اختیار کرنا ہے۔")));
+}
+
+/* ---------- 8. Share card ---------- */
+var shareState={source:"reminder",theme:"emerald"};
+function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
+  var words=String(text).split(/\s+/),lines=[],line="";
+  words.forEach(function(w){
+    var test=line?line+" "+w:w;
+    if(ctx.measureText(test).width>maxWidth&&line){
+      lines.push(line);line=w;
+    }else line=test;
+  });
+  if(line)lines.push(line);
+  if(maxLines&&lines.length>maxLines)lines=lines.slice(0,maxLines);
+  lines.forEach(function(l,i){ctx.fillText(l,x,y+i*lineHeight);});
+  return y+lines.length*lineHeight;
+}
+function drawShareCard(canvas){
+  var ctx=canvas.getContext("2d");
+  var W=1080,H=1350;
+  canvas.width=W;canvas.height=H;
+  var themes={
+    emerald:{bg1:"#0e6b4f",bg2:"#083c2d",ink:"#ffffff",soft:"#d9efe0",accent:"#e6c877"},
+    gold:{bg1:"#f7f2e7",bg2:"#efe0bd",ink:"#17352b",soft:"#5d7268",accent:"#0b4f3a"},
+    dark:{bg1:"#123126",bg2:"#050f0b",ink:"#ffffff",soft:"#a9c2b4",accent:"#e6c877"}
+  };
+  var th=themes[shareState.theme]||themes.emerald;
+  var grad=ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,th.bg1);grad.addColorStop(1,th.bg2);
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  /* decorative eight-point stars */
+  ctx.strokeStyle=th.accent;ctx.globalAlpha=0.16;ctx.lineWidth=2;
+  for(var gx=90;gx<W;gx+=180){
+    for(var gy=90;gy<H;gy+=180){
+      ctx.beginPath();
+      for(var i=0;i<8;i++){
+        var ang=i*Math.PI/4-Math.PI/2;
+        var r=i%2===0?44:20;
+        var px=gx+Math.cos(ang)*r,py=gy+Math.sin(ang)*r;
+        if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+      }
+      ctx.closePath();ctx.stroke();
+    }
+  }
+  ctx.globalAlpha=1;
+  /* gold frame */
+  ctx.strokeStyle=th.accent;ctx.lineWidth=4;
+  ctx.strokeRect(36,36,W-72,H-72);
+  ctx.lineWidth=1.5;
+  ctx.strokeRect(52,52,W-104,H-104);
+
+  var isDua=shareState.source==="dua";
+  var ar=isDua?dailyDua.ar:todayReminder.ar;
+  var text=isDua?duaMean(dailyDua):loc(todayReminder.en,todayReminder.ur);
+  var source=isDua?dailyDua.src:todayReminder.src;
+  var heading=isDua?t("duaDayTitle"):t("reminderTitle");
+
+  ctx.textAlign="center";
+  ctx.fillStyle=th.accent;
+  ctx.font="700 40px 'Plus Jakarta Sans',sans-serif";
+  ctx.fillText(heading.toUpperCase(),W/2,190);
+
+  ctx.fillStyle=th.ink;
+  ctx.font="64px 'Amiri',serif";
+  var y=wrapCanvasText(ctx,ar,W/2,330,W-220,104,5);
+
+  ctx.fillStyle=th.accent;
+  ctx.font="40px 'Amiri',serif";
+  ctx.fillText("۞",W/2,y+56);
+
+  ctx.fillStyle=th.ink;
+  ctx.font=(lang==="ur"?"46px 'Noto Nastaliq Urdu',serif":"600 44px 'Plus Jakarta Sans',sans-serif");
+  y=wrapCanvasText(ctx,text,W/2,y+150,W-240,lang==="ur"?96:64,6);
+
+  ctx.fillStyle=th.soft;
+  ctx.font="600 34px 'Plus Jakarta Sans',sans-serif";
+  ctx.fillText(t("reference")+srcLoc(source),W/2,y+70);
+
+  /* logo + brand */
+  var logo=$("brandLogo");
+  function drawBrand(){
+    ctx.fillStyle=th.ink;
+    ctx.font="800 52px 'Plus Jakarta Sans',sans-serif";
+    ctx.fillText("Daily Hidayah",W/2,H-120);
+    ctx.fillStyle=th.soft;
+    ctx.font="500 32px 'Plus Jakarta Sans',sans-serif";
+    ctx.fillText(loc("Free Islamic reminders for everyone",
+                     "سب کے لیے مفت اسلامی یاد دہانیاں"),W/2,H-66);
+  }
+  if(logo&&logo.complete&&logo.naturalWidth){
+    var size=170,cx=W/2,cy=H-330;
+    ctx.save();
+    ctx.beginPath();ctx.arc(cx,cy,size/2,0,Math.PI*2);ctx.closePath();ctx.clip();
+    ctx.drawImage(logo,cx-size/2,cy-size/2,size,size);
+    ctx.restore();
+    ctx.strokeStyle=th.accent;ctx.lineWidth=5;
+    ctx.beginPath();ctx.arc(cx,cy,size/2,0,Math.PI*2);ctx.stroke();
+    drawBrand();
+  }else{
+    drawBrand();
+  }
+  return canvas;
+}
+function renderShare(body){
+  var card=el("div","tool-card");
+  card.appendChild(el("p","muted",loc(
+    "Make a beautiful image of today's reminder with the Daily Hidayah logo — perfect for WhatsApp status, TikTok and Instagram. Download it or share it directly.",
+    "آج کی یاد دہانی کی خوبصورت تصویر ڈیلی ہدایہ لوگو کے ساتھ بنائیں — واٹس ایپ اسٹیٹس، ٹک ٹاک اور انسٹاگرام کے لیے بہترین۔ ڈاؤن لوڈ کریں یا براہِ راست شیئر کریں۔")));
+
+  var srcChips=el("div","chips");
+  [["reminder",t("reminderTitle")],["dua",t("duaDayTitle")]].forEach(function(o){
+    var b=el("button","chip",o[1]);b.type="button";
+    b.setAttribute("aria-pressed",shareState.source===o[0]?"true":"false");
+    b.addEventListener("click",function(){shareState.source=o[0];renderTool();});
+    srcChips.appendChild(b);
+  });
+  card.appendChild(srcChips);
+
+  var themeChips=el("div","chips");
+  [["emerald",loc("💚 Emerald","💚 زمردی")],
+   ["gold",loc("✨ Gold / Light","✨ سنہرا / ہلکا")],
+   ["dark",loc("🌙 Dark","🌙 گہرا")]].forEach(function(o){
+    var b=el("button","chip",o[1]);b.type="button";
+    b.setAttribute("aria-pressed",shareState.theme===o[0]?"true":"false");
+    b.addEventListener("click",function(){shareState.theme=o[0];renderTool();});
+    themeChips.appendChild(b);
+  });
+  card.appendChild(themeChips);
+
+  var canvas=document.createElement("canvas");
+  canvas.className="share-preview";
+  canvas.id="shareCanvas";
+  canvas.setAttribute("role","img");
+  canvas.setAttribute("aria-label",loc("Daily Hidayah share card preview",
+                                       "ڈیلی ہدایہ شیئر کارڈ کا نمونہ"));
+  card.appendChild(canvas);
+
+  var status=el("p","muted","");
+  status.id="shareStatus";
+  var controls=el("div","controls");
+  controls.style.justifyContent="center";
+  var dlBtn=el("button","btn gold",loc("⬇ Download PNG","⬇ PNG ڈاؤن لوڈ کریں"));
+  dlBtn.type="button";
+  dlBtn.addEventListener("click",function(){
+    drawShareCard(canvas);
+    if(canvas.toBlob){
+      canvas.toBlob(function(blob){
+        if(!blob){status.textContent=loc("Could not create the image.","تصویر نہیں بن سکی۔");return;}
+        var url=URL.createObjectURL(blob);
+        var a=document.createElement("a");
+        a.href=url;a.download="daily-hidayah-reminder.png";
+        document.body.appendChild(a);a.click();
+        document.body.removeChild(a);
+        setTimeout(function(){URL.revokeObjectURL(url);},4000);
+        status.textContent=loc("✅ Image downloaded — share the khayr!",
+                               "✅ تصویر ڈاؤن لوڈ ہو گئی — خیر بانٹیں!");
+      },"image/png");
+    }
+  });
+  var shareBtn=el("button","btn primary",loc("↗ Share Image","↗ تصویر شیئر کریں"));
+  shareBtn.type="button";
+  shareBtn.addEventListener("click",function(){
+    drawShareCard(canvas);
+    var text=(shareState.source==="dua"?duaText(dailyDua)
+      :todayReminder.ar+"\n"+loc(todayReminder.en,todayReminder.ur)+"\n"+
+       t("reference")+srcLoc(todayReminder.src))+"\n— "+t("brand");
+    function textOnly(){
+      if(navigator.share){
+        navigator.share({title:t("brand"),text:text}).catch(function(){});
+      }else copyText(text);
+    }
+    if(canvas.toBlob&&navigator.share){
+      canvas.toBlob(function(blob){
+        if(blob){
+          var file=null;
+          try{file=new File([blob],"daily-hidayah-reminder.png",{type:"image/png"});}
+          catch(e){}
+          if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+            navigator.share({title:t("brand"),text:text,files:[file]})
+              .catch(function(){});
+            return;
+          }
+        }
+        textOnly();
+      },"image/png");
+    }else textOnly();
+  });
+  controls.appendChild(dlBtn);controls.appendChild(shareBtn);
+  card.appendChild(controls);
+  card.appendChild(status);
+  body.appendChild(card);
+
+  if(document.fonts&&document.fonts.ready){
+    document.fonts.ready.then(function(){
+      if($("shareCanvas")===canvas)drawShareCard(canvas);
+    });
+  }
+  drawShareCard(canvas);
+}
+
+/* ---------- 9. Quran khatam plan + bookmark ---------- */
+function renderKhatam(body){
+  var plan=lsGet("dh-khatam",{days:30,done:{}});
+  if(!plan.done)plan.done={};
+  var card=el("div","tool-card");
+  card.appendChild(el("h3",null,loc("Khatam Plan","ختم کا پلان")));
+  card.appendChild(el("p","muted",loc(
+    "Finish the whole Quran (604 pages / 30 juz) in 30, 60 or 90 days. Tick each day when you complete your portion.",
+    "پورا قرآن (604 صفحات / 30 پارے) 30، 60 یا 90 دن میں مکمل کریں۔ روز کا حصہ مکمل کر کے نشان لگائیں۔")));
+  var chips=el("div","chips");
+  [30,60,90].forEach(function(d){
+    var b=el("button","chip",loc(d+" days",d+" دن"));b.type="button";
+    b.setAttribute("aria-pressed",plan.days===d?"true":"false");
+    b.addEventListener("click",function(){
+      var p=lsGet("dh-khatam",{days:30,done:{}});
+      if(p.days!==d){p.days=d;p.done={};lsSet("dh-khatam",p);}
+      renderTool();
+    });
+    chips.appendChild(b);
+  });
+  card.appendChild(chips);
+
+  var pagesPerDay=Math.ceil(604/plan.days);
+  var juzPerDay=(30/plan.days);
+  var doneCount=Object.keys(plan.done).filter(function(k){return plan.done[k];}).length;
+  var pct=Math.round(doneCount/plan.days*100);
+  var nextDay=1;
+  while(nextDay<=plan.days&&plan.done[nextDay])nextDay++;
+  var fromPage=Math.min(604,(nextDay-1)*pagesPerDay+1);
+  var toPage=Math.min(604,nextDay*pagesPerDay);
+
+  var stats=el("div","stat-row");
+  [[pagesPerDay+"",loc("Pages per day","صفحات روزانہ")],
+   [(juzPerDay>=1?juzPerDay:(juzPerDay===0.5?"½":"⅓"))+"",
+    loc("Juz per day","پارے روزانہ")],
+   [pct+"%",loc("Completed","مکمل")]
+  ].forEach(function(s){
+    var st=el("div","stat");
+    st.appendChild(el("b",null,s[0]));
+    st.appendChild(el("span",null,s[1]));
+    stats.appendChild(st);
+  });
+  card.appendChild(stats);
+  var track=el("div","progress-track");
+  var fill=el("div","progress-fill");
+  fill.style.width=pct+"%";
+  track.appendChild(fill);
+  card.appendChild(track);
+  if(nextDay>plan.days){
+    card.appendChild(el("p","gentle-note",loc(
+      "🎉 MashAllah! Khatam complete. May Allah accept your recitation. Start a new plan whenever you are ready.",
+      "🎉 ماشاء اللہ! ختم مکمل ہو گیا۔ اللہ آپ کی تلاوت قبول فرمائے۔ جب چاہیں نیا پلان شروع کریں۔")));
+  }else{
+    card.appendChild(el("p",null,loc(
+      "📖 Next portion — Day "+nextDay+": pages "+fromPage+" to "+toPage+
+      " (about "+pagesPerDay+" pages). Split it after each prayer to make it easy.",
+      "📖 اگلا حصہ — دن "+nextDay+": صفحہ "+fromPage+" سے "+toPage+
+      " (تقریباً "+pagesPerDay+" صفحات)۔ آسانی کے لیے ہر نماز کے بعد تھوڑا تھوڑا پڑھیں۔")));
+  }
+  var grid=el("div","day-grid");
+  for(var d=1;d<=plan.days;d++){
+    (function(day){
+      var cell=el("button","day-cell"+(plan.done[day]?" done":"")+
+        (day===nextDay?" today":""),plan.done[day]?"✓":String(day));
+      cell.type="button";
+      cell.setAttribute("aria-label",loc("Day ","دن ")+day);
+      cell.setAttribute("aria-pressed",plan.done[day]?"true":"false");
+      cell.addEventListener("click",function(){
+        var p=lsGet("dh-khatam",{days:30,done:{}});
+        if(!p.done)p.done={};
+        if(p.done[day])delete p.done[day];else p.done[day]=true;
+        lsSet("dh-khatam",p);
+        renderTool();
+      });
+      grid.appendChild(cell);
+    })(d);
+  }
+  card.appendChild(grid);
+  var controls=el("div","controls");
+  var resetBtn=el("button","btn",loc("↺ Reset plan","↺ پلان دوبارہ شروع کریں"));
+  resetBtn.type="button";
+  resetBtn.addEventListener("click",function(){
+    var p=lsGet("dh-khatam",{days:30,done:{}});
+    p.done={};lsSet("dh-khatam",p);renderTool();
+    toast(loc("Khatam plan reset","ختم پلان دوبارہ شروع ہو گیا"));
+  });
+  controls.appendChild(resetBtn);
+  card.appendChild(controls);
+  body.appendChild(card);
+
+  var bm=lsGet("dh-bookmark",null);
+  var bmCard=el("div","tool-card");
+  bmCard.appendChild(el("h3",null,loc("Continue Listening","تلاوت جاری رکھیں")));
+  if(bm&&bm.surah&&surahObj(bm.surah)){
+    var su=surahObj(bm.surah);
+    bmCard.appendChild(el("p",null,loc(
+      "Your last surah was Surah "+su[1]+" ("+su[2]+"), surah "+bm.surah+" of 114.",
+      "آپ کی آخری سورت سورۃ "+su[2]+" تھی، سورت نمبر "+bm.surah+" / 114۔")));
+    var goBtn=el("button","btn gold",loc("▶ Continue Surah "+su[1],
+                                         "▶ سورۃ "+su[2]+" جاری رکھیں"));
+    goBtn.type="button";
+    goBtn.addEventListener("click",function(){
+      activeTool=null;go("quran");playSurah(bm.surah);
+    });
+    var c2=el("div","controls");c2.appendChild(goBtn);
+    bmCard.appendChild(c2);
+  }else{
+    bmCard.appendChild(el("p","muted",loc(
+      "Play any surah in the Quran section and it will be saved here automatically, so you can continue where you left off.",
+      "قرآن سیکشن میں کوئی بھی سورت چلائیں، وہ یہاں خود محفوظ ہو جائے گی تاکہ آپ وہیں سے جاری رکھ سکیں۔")));
+    var qBtn=el("button","btn gold",loc("🎧 Open Quran Tilawat","🎧 قرآن کی تلاوت کھولیں"));
+    qBtn.type="button";
+    qBtn.addEventListener("click",function(){activeTool=null;go("quran");});
+    var c3=el("div","controls");c3.appendChild(qBtn);
+    bmCard.appendChild(c3);
+  }
+  body.appendChild(bmCard);
+}
+
+/* ---------- 10. 40 Hadith (Nawawi) ---------- */
+/* [titleEn,titleUr,arabicIncipit,meaningEn,meaningUr,source] */
+var HADITH40=[
+["Actions are by intentions","اعمال کا دارومدار نیتوں پر ہے","إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ",
+ "Every deed is judged by the intention behind it; each person gets what they intended.",
+ "ہر عمل کا بدلہ اس کی نیت کے مطابق ہے؛ ہر شخص کو وہی ملے گا جس کی اس نے نیت کی۔",
+ "Umar ibn al-Khattab — Sahih al-Bukhari 1; Sahih Muslim 1907"],
+["Islam, Iman and Ihsan","اسلام، ایمان اور احسان","بَيْنَمَا نَحْنُ جُلُوسٌ عِنْدَ رَسُولِ اللَّهِ ﷺ",
+ "Jibreel عليه السلام asked about Islam, Iman and Ihsan: worship Allah as though you see Him, for He sees you.",
+ "حضرت جبرائیل علیہ السلام نے اسلام، ایمان اور احسان کے بارے میں پوچھا: اللہ کی عبادت ایسے کرو گویا تم اسے دیکھ رہے ہو، کیونکہ وہ تمہیں دیکھ رہا ہے۔",
+ "Umar ibn al-Khattab — Sahih Muslim 8"],
+["Islam is built on five","اسلام کی بنیاد پانچ چیزوں پر ہے","بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ",
+ "Shahada, prayer, zakat, Hajj and fasting Ramadan are the five pillars of Islam.",
+ "شہادت، نماز، زکاۃ، حج اور رمضان کے روزے اسلام کے پانچ ستون ہیں۔",
+ "Ibn Umar — Sahih al-Bukhari 8; Sahih Muslim 16"],
+["Creation in the womb","رحم میں تخلیق","إِنَّ أَحَدَكُمْ يُجْمَعُ خَلْقُهُ فِي بَطْنِ أُمِّهِ",
+ "A person's creation, provision, lifespan and deeds are written before birth; so keep asking Allah for a good end.",
+ "انسان کی تخلیق، رزق، عمر اور اعمال پیدائش سے پہلے لکھ دیے جاتے ہیں؛ اس لیے اچھے خاتمے کی دعا کرتے رہیں۔",
+ "Ibn Mas'ud — Sahih al-Bukhari 3208; Sahih Muslim 2643"],
+["Innovation in religion is rejected","دین میں نئی بات رد ہے","مَنْ أَحْدَثَ فِي أَمْرِنَا هَذَا مَا لَيْسَ مِنْهُ فَهُوَ رَدٌّ",
+ "Whoever introduces into this religion something that is not from it, it will be rejected.",
+ "جس نے ہمارے اس دین میں ایسی بات نکالی جو اس میں سے نہیں، وہ رد کر دی جائے گی۔",
+ "Aisha — Sahih al-Bukhari 2697; Sahih Muslim 1718"],
+["Halal is clear, haram is clear","حلال واضح ہے، حرام واضح ہے","إِنَّ الْحَلَالَ بَيِّنٌ وَإِنَّ الْحَرَامَ بَيِّنٌ",
+ "Between clear halal and clear haram are doubtful matters; whoever avoids them protects his religion and honour.",
+ "واضح حلال اور واضح حرام کے درمیان مشتبہ چیزیں ہیں؛ جو ان سے بچا اس نے اپنا دین اور عزت بچا لی۔",
+ "An-Nu'man ibn Bashir — Sahih al-Bukhari 52; Sahih Muslim 1599"],
+["Religion is sincere advice","دین خیر خواہی کا نام ہے","الدِّينُ النَّصِيحَةُ",
+ "Religion is sincere goodwill towards Allah, His Book, His Messenger, the leaders and the common Muslims.",
+ "دین اللہ، اس کی کتاب، اس کے رسول، حکمرانوں اور عام مسلمانوں کے ساتھ خیر خواہی کا نام ہے۔",
+ "Tamim ad-Dari — Sahih Muslim 55"],
+["The sanctity of a Muslim","مسلمان کی حرمت","أُمِرْتُ أَنْ أُقَاتِلَ النَّاسَ حَتَّى يَشْهَدُوا أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ",
+ "Whoever testifies to Allah's oneness and Muhammad's ﷺ prophethood, prays and gives zakat, his life and property are protected.",
+ "جو اللہ کی وحدانیت اور محمد ﷺ کی رسالت کی گواہی دے، نماز پڑھے اور زکاۃ دے، اس کی جان و مال محفوظ ہیں۔",
+ "Ibn Umar — Sahih al-Bukhari 25; Sahih Muslim 22"],
+["Avoid what is forbidden","منع کی ہوئی چیز سے بچو","مَا نَهَيْتُكُمْ عَنْهُ فَاجْتَنِبُوهُ",
+ "Avoid what I forbade you, and do what I commanded as much as you are able.",
+ "جس چیز سے میں نے منع کیا اس سے بچو، اور جس کا حکم دیا اسے اپنی استطاعت کے مطابق کرو۔",
+ "Abu Hurairah — Sahih al-Bukhari 7288; Sahih Muslim 1337"],
+["Allah is Pure and accepts only pure","اللہ پاک ہے اور پاک ہی قبول کرتا ہے","إِنَّ اللَّهَ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا",
+ "Allah accepts only what is pure and halal; haram earnings block the acceptance of dua.",
+ "اللہ صرف پاک اور حلال قبول کرتا ہے؛ حرام کمائی دعا کی قبولیت میں رکاوٹ بنتی ہے۔",
+ "Abu Hurairah — Sahih Muslim 1015"],
+["Leave doubt for certainty","شک چھوڑ کر یقین اختیار کرو","دَعْ مَا يَرِيبُكَ إِلَىٰ مَا لَا يَرِيبُكَ",
+ "Leave what makes you doubt for what does not make you doubt; truth brings peace, lies bring doubt.",
+ "جو چیز شک میں ڈالے اسے چھوڑ کر وہ اختیار کرو جس میں شک نہ ہو؛ سچ سکون دیتا ہے، جھوٹ شک پیدا کرتا ہے۔",
+ "Al-Hasan ibn Ali — Jami' at-Tirmidhi 2518; Sunan an-Nasa'i 5711"],
+["Leave what does not concern you","بے فائدہ بات چھوڑ دو","مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ",
+ "Part of the excellence of a person's Islam is leaving what does not concern him.",
+ "انسان کے اسلام کی خوبی یہ ہے کہ وہ بے فائدہ باتیں چھوڑ دے۔",
+ "Abu Hurairah — Jami' at-Tirmidhi 2317; Sunan Ibn Majah 3976"],
+["Love for your brother","اپنے بھائی کے لیے پسند کرو","لَا يُؤْمِنُ أَحَدُكُمْ حَتَّىٰ يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+ "None of you truly believes until he loves for his brother what he loves for himself.",
+ "تم میں سے کوئی اس وقت تک کامل مومن نہیں جب تک اپنے بھائی کے لیے وہی پسند نہ کرے جو اپنے لیے پسند کرتا ہے۔",
+ "Anas ibn Malik — Sahih al-Bukhari 13; Sahih Muslim 45"],
+["The blood of a Muslim","مسلمان کا خون","لَا يَحِلُّ دَمُ امْرِئٍ مُسْلِمٍ إِلَّا بِإِحْدَىٰ ثَلَاثٍ",
+ "A Muslim's blood is sacred except in three cases decided by lawful authority: the married adulterer, a life for a life, and one who abandons his religion and the community.",
+ "مسلمان کا خون صرف تین صورتوں میں حلال ہے جو شرعی اختیار سے طے ہوں: شادی شدہ زانی، جان کے بدلے جان، اور دین و جماعت چھوڑنے والا۔",
+ "Ibn Mas'ud — Sahih al-Bukhari 6878; Sahih Muslim 1676"],
+["Speak good or remain silent","اچھی بات کہو یا خاموش رہو","مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
+ "Whoever believes in Allah and the Last Day should speak good or stay silent, honour his guest and not harm his neighbour.",
+ "جو اللہ اور آخرت کے دن پر ایمان رکھتا ہے وہ اچھی بات کہے یا خاموش رہے، مہمان کی عزت کرے اور پڑوسی کو تکلیف نہ دے۔",
+ "Abu Hurairah — Sahih al-Bukhari 6018; Sahih Muslim 47"],
+["Do not get angry","غصہ نہ کرو","لَا تَغْضَبْ",
+ "A man asked for advice repeatedly, and the Prophet ﷺ kept saying: Do not get angry.",
+ "ایک شخص نے بار بار نصیحت مانگی اور نبی کریم ﷺ فرماتے رہے: غصہ نہ کرو۔",
+ "Abu Hurairah — Sahih al-Bukhari 6116"],
+["Excellence in everything","ہر کام میں احسان","إِنَّ اللَّهَ كَتَبَ الْإِحْسَانَ عَلَىٰ كُلِّ شَيْءٍ",
+ "Allah has prescribed excellence in everything, even in how animals are treated.",
+ "اللہ نے ہر کام میں احسان فرض کیا ہے، حتیٰ کہ جانوروں کے ساتھ سلوک میں بھی۔",
+ "Shaddad ibn Aws — Sahih Muslim 1955"],
+["Fear Allah wherever you are","جہاں بھی ہو اللہ سے ڈرو","اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ",
+ "Fear Allah wherever you are, follow a bad deed with a good one to erase it, and treat people with good character.",
+ "جہاں بھی ہو اللہ سے ڈرو، برائی کے بعد نیکی کرو جو اسے مٹا دے، اور لوگوں سے اچھے اخلاق سے پیش آؤ۔",
+ "Mu'adh ibn Jabal / Abu Dharr — Jami' at-Tirmidhi 1987"],
+["Be mindful of Allah","اللہ کی حفاظت کرو","احْفَظِ اللَّهَ يَحْفَظْكَ",
+ "Guard Allah's limits and He will guard you; ask Allah alone, and know that victory comes with patience.",
+ "اللہ کی حدود کی حفاظت کرو، وہ تمہاری حفاظت کرے گا؛ صرف اللہ سے مانگو، اور جان لو کہ مدد صبر کے ساتھ ہے۔",
+ "Ibn Abbas — Jami' at-Tirmidhi 2516"],
+["Modesty and faith","حیا اور ایمان","إِذَا لَمْ تَسْتَحِ فَاصْنَعْ مَا شِئْتَ",
+ "If you feel no shame, do as you wish — modesty is what keeps a person from evil.",
+ "جب تم میں حیا نہ رہے تو جو چاہو کرو — حیا ہی انسان کو برائی سے روکتی ہے۔",
+ "Abu Mas'ud al-Badri — Sahih al-Bukhari 3484"],
+["Say: I believe, then be steadfast","کہو: میں ایمان لایا، پھر ثابت قدم رہو","قُلْ آمَنْتُ بِاللَّهِ ثُمَّ اسْتَقِمْ",
+ "Say: I believe in Allah — then remain steadfast upon it.",
+ "کہو: میں اللہ پر ایمان لایا — پھر اس پر ثابت قدم رہو۔",
+ "Sufyan ibn Abdullah — Sahih Muslim 38"],
+["The obligatory deeds lead to Paradise","فرائض جنت کا راستہ ہیں","أَرَأَيْتَ إِذَا صَلَّيْتُ الْمَكْتُوبَاتِ",
+ "Whoever prays the obligatory prayers, fasts Ramadan, gives zakat and avoids the haram will enter Paradise.",
+ "جو فرض نمازیں پڑھے، رمضان کے روزے رکھے، زکاۃ دے اور حرام سے بچے وہ جنت میں داخل ہوگا۔",
+ "Jabir ibn Abdullah — Sahih Muslim 15"],
+["Purity is half of faith","پاکیزگی نصف ایمان ہے","الطُّهُورُ شَطْرُ الْإِيمَانِ",
+ "Purity is half of faith, Alhamdulillah fills the scale, and prayer is light.",
+ "پاکیزگی نصف ایمان ہے، الحمد للہ میزان بھر دیتا ہے، اور نماز نور ہے۔",
+ "Abu Malik al-Ash'ari — Sahih Muslim 223"],
+["Oppression is forbidden","ظلم حرام ہے","يَا عِبَادِي إِنِّي حَرَّمْتُ الظُّلْمَ عَلَىٰ نَفْسِي",
+ "Allah says: O My servants, I have forbidden oppression for Myself and made it forbidden among you, so do not oppress one another.",
+ "اللہ فرماتا ہے: اے میرے بندو! میں نے ظلم کو اپنے اوپر حرام کیا اور تمہارے درمیان بھی حرام قرار دیا، پس ایک دوسرے پر ظلم نہ کرو۔",
+ "Abu Dharr — Sahih Muslim 2577 (Hadith Qudsi)"],
+["Every good deed is charity","ہر نیکی صدقہ ہے","ذَهَبَ أَهْلُ الدُّثُورِ بِالْأُجُورِ",
+ "The poor companions feared the rich would take all rewards; the Prophet ﷺ taught that every tasbih, takbir and good word is charity.",
+ "غریب صحابہ کو فکر ہوئی کہ امیر سارے ثواب لے جائیں گے؛ نبی کریم ﷺ نے سکھایا کہ ہر تسبیح، تکبیر اور اچھی بات صدقہ ہے۔",
+ "Abu Dharr — Sahih Muslim 1006"],
+["Charity of every joint","ہر جوڑ کا صدقہ","كُلُّ سُلَامَىٰ مِنَ النَّاسِ عَلَيْهِ صَدَقَةٌ",
+ "Every day, charity is due for every joint: judging fairly, helping someone, a good word, removing harm from the path — all are charity.",
+ "ہر دن ہر جوڑ پر صدقہ ہے: انصاف کرنا، کسی کی مدد، اچھی بات، راستے سے تکلیف ہٹانا — سب صدقہ ہے۔",
+ "Abu Hurairah — Sahih al-Bukhari 2989; Sahih Muslim 1009"],
+["Righteousness is good character","نیکی اچھا اخلاق ہے","الْبِرُّ حُسْنُ الْخُلُقِ",
+ "Righteousness is good character, and sin is what wavers in your heart and you dislike people knowing.",
+ "نیکی اچھا اخلاق ہے، اور گناہ وہ ہے جو دل میں کھٹکے اور تم پسند نہ کرو کہ لوگ اسے جانیں۔",
+ "An-Nawwas ibn Sam'an — Sahih Muslim 2553"],
+["Hold firmly to the Sunnah","سنت کو مضبوطی سے تھامو","أُوصِيكُمْ بِتَقْوَى اللَّهِ وَالسَّمْعِ وَالطَّاعَةِ",
+ "Hold to my Sunnah and the Sunnah of the rightly-guided caliphs; bite onto it with your molar teeth, and beware of innovations.",
+ "میری سنت اور خلفائے راشدین کی سنت کو مضبوطی سے تھامو، اسے دانتوں سے پکڑو، اور نئی باتوں سے بچو۔",
+ "Al-Irbad ibn Sariyah — Sunan Abi Dawud 4607; Jami' at-Tirmidhi 2676"],
+["The gates of good","خیر کے دروازے","أَلَا أَدُلُّكَ عَلَىٰ أَبْوَابِ الْخَيْرِ",
+ "Fasting is a shield, charity extinguishes sin as water extinguishes fire, and prayer in the depth of night.",
+ "روزہ ڈھال ہے، صدقہ گناہ کو ایسے بجھاتا ہے جیسے پانی آگ کو، اور رات کی گہرائی میں نماز۔",
+ "Mu'adh ibn Jabal — Jami' at-Tirmidhi 2616"],
+["The limits of Allah","اللہ کی حدود","إِنَّ اللَّهَ فَرَضَ فَرَائِضَ فَلَا تُضَيِّعُوهَا",
+ "Allah set obligations — do not neglect them; He set limits — do not cross them; He forbade things — do not violate them.",
+ "اللہ نے فرائض مقرر کیے — انہیں ضائع نہ کرو؛ حدود مقرر کیں — ان سے آگے نہ بڑھو؛ کچھ چیزیں حرام کیں — ان کی خلاف ورزی نہ کرو۔",
+ "Abu Tha'labah al-Khushani — Ad-Daraqutni (hasan)"],
+["Renounce the world","دنیا سے بے رغبتی","ازْهَدْ فِي الدُّنْيَا يُحِبَّكَ اللَّهُ",
+ "Renounce the world and Allah will love you; renounce what people have and people will love you.",
+ "دنیا سے بے رغبت ہو جاؤ اللہ تم سے محبت کرے گا؛ لوگوں کے مال سے بے نیاز ہو جاؤ لوگ تم سے محبت کریں گے۔",
+ "Sahl ibn Sa'd — Sunan Ibn Majah 4102"],
+["No harming others","نقصان پہنچانا منع ہے","لَا ضَرَرَ وَلَا ضِرَارَ",
+ "There should be neither harming nor reciprocating harm.",
+ "نہ نقصان پہنچانا جائز ہے نہ نقصان کا بدلہ نقصان سے لینا۔",
+ "Ibn Abbas / Abu Sa'id al-Khudri — Sunan Ibn Majah 2341; Ad-Daraqutni"],
+["Proof is on the claimant","ثبوت دعویٰ کرنے والے پر ہے","لَوْ يُعْطَى النَّاسُ بِدَعْوَاهُمْ",
+ "If people were given by their claims alone, they would claim others' wealth and blood; proof is on the claimant and the oath on the one who denies.",
+ "اگر لوگوں کو صرف دعوے پر دے دیا جاتا تو وہ دوسروں کے مال و خون کا دعویٰ کر دیتے؛ ثبوت دعویٰ کرنے والے پر اور قسم انکار کرنے والے پر ہے۔",
+ "Ibn Abbas — Sahih al-Bukhari 4552; Sahih Muslim 1711; Al-Bayhaqi"],
+["Changing evil","برائی کو بدلنا","مَنْ رَأَىٰ مِنْكُمْ مُنْكَرًا فَلْيُغَيِّرْهُ بِيَدِهِ",
+ "Whoever sees an evil should change it with his hand; if unable, with his tongue; if unable, with his heart — the weakest of faith.",
+ "جو برائی دیکھے اسے ہاتھ سے بدلے؛ نہ کر سکے تو زبان سے؛ نہ کر سکے تو دل سے برا جانے — یہ ایمان کا کمزور ترین درجہ ہے۔",
+ "Abu Sa'id al-Khudri — Sahih Muslim 49"],
+["Brotherhood of Muslims","مسلمانوں کی بھائی چارگی","لَا تَحَاسَدُوا وَلَا تَنَاجَشُوا",
+ "Do not envy, hate or turn away from one another; be brothers. A Muslim does not oppress, forsake or despise his brother.",
+ "حسد، بغض اور قطع تعلقی نہ کرو؛ بھائی بن کر رہو۔ مسلمان اپنے بھائی پر ظلم نہیں کرتا، اسے چھوڑتا نہیں اور حقیر نہیں سمجھتا۔",
+ "Abu Hurairah — Sahih Muslim 2564"],
+["Relieving a believer's hardship","مومن کی تکلیف دور کرنا","مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً",
+ "Whoever relieves a believer's hardship, Allah will relieve his hardship on the Day of Judgement; Allah helps the servant as long as he helps his brother.",
+ "جو مومن کی تکلیف دور کرے اللہ قیامت کے دن اس کی تکلیف دور کرے گا؛ اللہ بندے کی مدد کرتا رہتا ہے جب تک وہ اپنے بھائی کی مدد کرے۔",
+ "Abu Hurairah — Sahih Muslim 2699"],
+["Allah records good and bad deeds","اللہ نیکیاں اور برائیاں لکھتا ہے","إِنَّ اللَّهَ كَتَبَ الْحَسَنَاتِ وَالسَّيِّئَاتِ",
+ "Whoever intends a good deed and does it gets ten to seven hundred rewards; whoever intends evil and leaves it for Allah gets a full good deed.",
+ "جو نیکی کا ارادہ کرے اور کر لے اسے دس سے سات سو گنا ثواب ملتا ہے؛ جو برائی کا ارادہ کر کے اللہ کے لیے چھوڑ دے اسے پوری نیکی لکھی جاتی ہے۔",
+ "Ibn Abbas — Sahih al-Bukhari 6491; Sahih Muslim 131 (Hadith Qudsi)"],
+["Closeness to Allah","اللہ کا قرب","مَنْ عَادَىٰ لِي وَلِيًّا فَقَدْ آذَنْتُهُ بِالْحَرْبِ",
+ "My servant draws near to Me with obligatory deeds, then voluntary ones until I love him; then I become his hearing and sight. (Hadith Qudsi)",
+ "میرا بندہ فرائض سے میرا قرب حاصل کرتا ہے، پھر نوافل سے یہاں تک کہ میں اس سے محبت کرنے لگتا ہوں؛ پھر میں اس کی سماعت اور بصارت بن جاتا ہوں۔ (حدیث قدسی)",
+ "Abu Hurairah — Sahih al-Bukhari 6502 (Hadith Qudsi)"],
+["Mistakes are forgiven","خطا معاف ہے","إِنَّ اللَّهَ تَجَاوَزَ لِي عَنْ أُمَّتِي الْخَطَأَ وَالنِّسْيَانَ",
+ "Allah has pardoned my ummah for mistakes, forgetfulness, and what they are forced to do.",
+ "اللہ نے میری امت کی خطا، بھول اور مجبوری میں کیے گئے کام معاف فرما دیے ہیں۔",
+ "Ibn Abbas — Sunan Ibn Majah 2045; Al-Bayhaqi"],
+["Be a stranger in this world","دنیا میں مسافر بن کر رہو","كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ",
+ "Be in this world as though you are a stranger or a traveller passing through.",
+ "دنیا میں ایسے رہو گویا تم اجنبی ہو یا راہ گزرنے والے مسافر۔",
+ "Ibn Umar — Sahih al-Bukhari 6416"]
+];
+function renderHadith(body){
+  var intro=el("div","tool-card");
+  intro.appendChild(el("p",null,loc(
+    "Imam an-Nawawi collected 40 (actually 42) hadith that gather the foundations of Islam. Tap any hadith to read its meaning.",
+    "امام نووی نے 40 (اصل میں 42) ایسی احادیث جمع کیں جن میں اسلام کی بنیادیں آ گئی ہیں۔ کسی بھی حدیث پر ٹیپ کر کے مفہوم پڑھیں۔")));
+  body.appendChild(intro);
+  HADITH40.forEach(function(h,i){
+    var det=el("details","acc");
+    var sum=el("summary",null,(i+1)+". "+loc(h[0],h[1]));
+    det.appendChild(sum);
+    var box=el("div","acc-body");
+    box.appendChild(el("p","arabic dua-ar",h[2]+"…"));
+    box.appendChild(el("p",null,loc(h[3],h[4])));
+    box.appendChild(el("p","source",t("reference")+h[5]));
+    det.appendChild(box);
+    body.appendChild(det);
+  });
+}
+
+/* ---------- 11. Kids section ---------- */
+var KALMAS=[
+ {en:"1st Kalma — Tayyibah",ur:"پہلا کلمہ — طیبہ",
+  ar:"لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ",
+  tr:"La ilaha illallahu Muhammadur Rasulullah.",
+  meanEn:"None has the right to be worshipped except Allah; Muhammad ﷺ is the Messenger of Allah.",
+  meanUr:"اللہ کے سوا کوئی معبود نہیں؛ محمد ﷺ اللہ کے رسول ہیں۔"},
+ {en:"2nd Kalma — Shahadat",ur:"دوسرا کلمہ — شہادت",
+  ar:"أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+  tr:"Ashhadu an la ilaha illallahu wahdahu la sharika lah, wa ashhadu anna Muhammadan abduhu wa rasuluh.",
+  meanEn:"I bear witness that none has the right to be worshipped except Allah, alone without partner, and that Muhammad ﷺ is His servant and Messenger.",
+  meanUr:"میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اور محمد ﷺ اس کے بندے اور رسول ہیں۔"},
+ {en:"3rd Kalma — Tamjeed",ur:"تیسرا کلمہ — تمجید",
+  ar:"سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",
+  tr:"Subhanallahi wal-hamdu lillahi wa la ilaha illallahu wallahu akbar, wa la hawla wa la quwwata illa billahil-Aliyyil-Azeem.",
+  meanEn:"Glory be to Allah, all praise is for Allah, none has the right to be worshipped except Allah, Allah is the Greatest; there is no might nor power except with Allah, the Most High, the Most Great.",
+  meanUr:"اللہ پاک ہے، تمام تعریفیں اللہ کے لیے ہیں، اللہ کے سوا کوئی معبود نہیں، اللہ سب سے بڑا ہے؛ اور اللہ بلند و بزرگ کی مدد کے بغیر نہ کوئی طاقت ہے نہ قوت۔"},
+ {en:"4th Kalma — Tauheed",ur:"چوتھا کلمہ — توحید",
+  ar:"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ، وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا، ذُو الْجَلَالِ وَالْإِكْرَامِ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+  tr:"La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, yuhyi wa yumeet, wa huwa hayyun la yamootu abadan abada, dhul-jalali wal-ikram, bi-yadihil-khayr, wa huwa ala kulli shay'in qadeer.",
+  meanEn:"None has the right to be worshipped except Allah, alone without partner. His is the kingdom and His is all praise. He gives life and death, and He is Ever-Living, never to die. Possessor of Majesty and Honour; in His Hand is all good, and He has power over everything.",
+  meanUr:"اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ بادشاہی اسی کی ہے اور تعریف اسی کی۔ وہ زندگی اور موت دیتا ہے، اور وہ ہمیشہ زندہ ہے، کبھی نہیں مرے گا۔ وہ جلال و عزت والا ہے، بھلائی اسی کے ہاتھ میں ہے، اور وہ ہر چیز پر قادر ہے۔"},
+ {en:"5th Kalma — Astaghfar",ur:"پانچواں کلمہ — استغفار",
+  ar:"أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ عَمَدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً وَأَتُوبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِي أَعْلَمُ وَمِنَ الذَّنْبِ الَّذِي لَا أَعْلَمُ، إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ وَسَتَّارُ الْعُيُوبِ وَغَفَّارُ الذُّنُوبِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",
+  tr:"Astaghfirullah Rabbi min kulli dhanbin adhnabtuhu amadan aw khata'an sirran aw alaniyah, wa atubu ilayhi minadh-dhanbilladhi a'lamu wa minadh-dhanbilladhi la a'lam, innaka anta Allamul-ghuyoob, wa Sattarul-uyoob, wa Ghaffarudh-dhunub, wa la hawla wa la quwwata illa billahil-Aliyyil-Azeem.",
+  meanEn:"I seek Allah's forgiveness, my Lord, for every sin I committed knowingly or by mistake, secretly or openly. I repent to Him for sins I know and sins I do not know. Surely You know all hidden things, cover all faults and forgive all sins; there is no might nor power except with Allah, the Most High, the Most Great.",
+  meanUr:"میں اللہ اپنے رب سے ہر گناہ کی معافی مانگتا ہوں جو میں نے جان بوجھ کر یا غلطی سے، چھپ کر یا کھلم کھلا کیا۔ میں اس کی طرف توبہ کرتا ہوں ان گناہوں سے جو میں جانتا ہوں اور جو نہیں جانتا۔ بے شک تو ہی غیبوں کو جاننے والا، عیبوں کو چھپانے والا اور گناہوں کو بخشنے والا ہے؛ اور اللہ بلند و بزرگ کی مدد کے بغیر نہ کوئی طاقت ہے نہ قوت۔"},
+ {en:"6th Kalma — Radd-e-Kufr",ur:"چھٹا کلمہ — ردِ کفر",
+  ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ، وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ، تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا، وَأَسْلَمْتُ وَأَقُولُ لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ",
+  tr:"Allahumma inni a'udhu bika min an ushrika bika shay'an wa ana a'lamu bih, wa astaghfiruka lima la a'lamu bih, tubtu anhu wa tabarra'tu minal-kufri wash-shirki wal-kidhbi wal-gheebati wal-bid'ati wan-nameemati wal-fawahishi wal-buhtani wal-ma'asi kulliha, wa aslamtu wa aqoolu la ilaha illallahu Muhammadur Rasulullah.",
+  meanEn:"O Allah, I seek refuge in You from knowingly joining any partner with You, and I seek Your forgiveness for what I do not know. I repent and free myself from disbelief, shirk, lying, backbiting, innovation, tale-carrying, shameful deeds, slander and all sins. I submit to Islam and say: none has the right to be worshipped except Allah; Muhammad ﷺ is the Messenger of Allah.",
+  meanUr:"اے اللہ! میں تیری پناہ مانگتا ہوں کہ جان بوجھ کر تیرے ساتھ کسی کو شریک کروں، اور جو میں نہیں جانتا اس پر تجھ سے معافی مانگتا ہوں۔ میں کفر، شرک، جھوٹ، غیبت، بدعت، چغلی، بے حیائی، بہتان اور تمام گناہوں سے توبہ اور بیزاری کرتا ہوں۔ میں اسلام قبول کرتا ہوں اور کہتا ہوں: اللہ کے سوا کوئی معبود نہیں، محمد ﷺ اللہ کے رسول ہیں۔"}
+];
+var KIDS_DUAS=[
+ {en:"Before eating",ur:"کھانا کھانے سے پہلے",ar:"بِسْمِ اللَّهِ",
+  tr:"Bismillah.",meanEn:"In the name of Allah.",meanUr:"اللہ کے نام سے۔",
+  src:"Sahih al-Bukhari 5376"},
+ {en:"After eating",ur:"کھانا کھانے کے بعد",
+  ar:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",
+  tr:"Alhamdulillahilladhi at'amana wa saqana wa ja'alana muslimeen.",
+  meanEn:"All praise is for Allah who fed us, gave us drink and made us Muslims.",
+  meanUr:"تمام تعریفیں اللہ کے لیے جس نے ہمیں کھلایا، پلایا اور مسلمان بنایا۔",
+  src:"Sunan Abi Dawud 3850; Jami' at-Tirmidhi 3457"},
+ {en:"When waking up",ur:"نیند سے جاگنے پر",
+  ar:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+  tr:"Alhamdulillahilladhi ahyana ba'da ma amatana wa ilayhin-nushur.",
+  meanEn:"All praise is for Allah who gave us life after death (sleep), and to Him is the resurrection.",
+  meanUr:"تمام تعریفیں اللہ کے لیے جس نے ہمیں موت (نیند) کے بعد زندگی دی، اور اسی کی طرف اٹھنا ہے۔",
+  src:"Sahih al-Bukhari 6312"},
+ {en:"Before sleeping",ur:"سونے سے پہلے",
+  ar:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+  tr:"Bismika Allahumma amutu wa ahya.",
+  meanEn:"In Your name, O Allah, I die and I live.",
+  meanUr:"اے اللہ! تیرے ہی نام کے ساتھ میں مرتا اور جیتا ہوں۔",
+  src:"Sahih al-Bukhari 6324"},
+ {en:"When sneezing",ur:"چھینک آنے پر",ar:"الْحَمْدُ لِلَّهِ",
+  tr:"Alhamdulillah — and the listener says: Yarhamukallah (may Allah have mercy on you).",
+  meanEn:"All praise is for Allah.",
+  meanUr:"تمام تعریفیں اللہ کے لیے ہیں۔ سننے والا کہے: یرحمک اللہ (اللہ تم پر رحم کرے)۔",
+  src:"Sahih al-Bukhari 6224"},
+ {en:"Leaving home",ur:"گھر سے نکلتے وقت",
+  ar:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+  tr:"Bismillah, tawakkaltu alallah, wa la hawla wa la quwwata illa billah.",
+  meanEn:"In the name of Allah, I trust in Allah; there is no might nor power except with Allah.",
+  meanUr:"اللہ کے نام سے، میں نے اللہ پر بھروسہ کیا، اور اللہ کی مدد کے بغیر نہ کوئی طاقت ہے نہ قوت۔",
+  src:"Sunan Abi Dawud 5095; Jami' at-Tirmidhi 3426"}
+];
+var KIDS_STORIES=[
+ {en:"Prophet Nuh عليه السلام and the Ark",ur:"حضرت نوح علیہ السلام اور کشتی",
+  storyEn:"Prophet Nuh عليه السلام invited his people to worship Allah alone for many, many years, but only a few believed. Allah told him to build a big ark. When the flood came, Nuh عليه السلام and the believers were saved in the ark, and Allah kept them safe.",
+  storyUr:"حضرت نوح علیہ السلام نے بہت سالوں تک اپنی قوم کو صرف اللہ کی عبادت کی دعوت دی، مگر چند لوگ ہی ایمان لائے۔ اللہ نے انہیں بڑی کشتی بنانے کا حکم دیا۔ جب سیلاب آیا تو حضرت نوح علیہ السلام اور مومن کشتی میں بچ گئے اور اللہ نے انہیں محفوظ رکھا۔",
+  moralEn:"Lesson: Keep doing good and be patient, even if people do not listen at first.",
+  moralUr:"سبق: نیکی کرتے رہو اور صبر کرو، چاہے لوگ پہلے نہ سنیں۔"},
+ {en:"Prophet Ibrahim عليه السلام and the Fire",ur:"حضرت ابراہیم علیہ السلام اور آگ",
+  storyEn:"Prophet Ibrahim عليه السلام told his people to worship Allah alone, not idols. The king threw him into a huge fire, but Ibrahim عليه السلام trusted Allah and said: Hasbunallah wa ni'mal-wakil. Allah commanded the fire to be cool and safe, and Ibrahim عليه السلام came out unharmed.",
+  storyUr:"حضرت ابراہیم علیہ السلام نے اپنی قوم کو بتوں کے بجائے صرف اللہ کی عبادت کی دعوت دی۔ بادشاہ نے انہیں بڑی آگ میں ڈال دیا، مگر حضرت ابراہیم علیہ السلام نے اللہ پر بھروسہ رکھا اور کہا: حسبنا اللہ و نعم الوکیل۔ اللہ نے آگ کو ٹھنڈا اور سلامتی والا بنا دیا اور حضرت ابراہیم علیہ السلام صحیح سلامت نکل آئے۔",
+  moralEn:"Lesson: Trust Allah — He protects those who believe in Him.",
+  moralUr:"سبق: اللہ پر بھروسہ رکھو — وہ اپنے ماننے والوں کی حفاظت کرتا ہے۔"},
+ {en:"Prophet Yusuf عليه السلام and Forgiveness",ur:"حضرت یوسف علیہ السلام اور معافی",
+  storyEn:"Prophet Yusuf عليه السلام was separated from his family and faced many hardships, but he stayed patient and honest. Allah raised him to a high position in Egypt. When his brothers came to him, Yusuf عليه السلام forgave them instead of taking revenge.",
+  storyUr:"حضرت یوسف علیہ السلام اپنے گھر والوں سے جدا ہو گئے اور بہت سی مشکلات دیکھیں، مگر صبر اور سچائی پر قائم رہے۔ اللہ نے انہیں مصر میں بلند مقام دیا۔ جب ان کے بھائی آئے تو حضرت یوسف علیہ السلام نے بدلہ لینے کے بجائے انہیں معاف کر دیا۔",
+  moralEn:"Lesson: Be patient in hardship and forgive others.",
+  moralUr:"سبق: مشکل میں صبر کرو اور دوسروں کو معاف کرو۔"},
+ {en:"Prophet Musa عليه السلام and the Sea",ur:"حضرت موسیٰ علیہ السلام اور سمندر",
+  storyEn:"Prophet Musa عليه السلام led his people away from the cruel Pharaoh. When they reached the sea and Pharaoh's army came behind them, Allah told Musa عليه السلام to strike the sea with his staff. The sea split into a dry path, the believers crossed safely, and Allah saved them.",
+  storyUr:"حضرت موسیٰ علیہ السلام اپنی قوم کو ظالم فرعون سے لے کر نکلے۔ جب سمندر آ گیا اور پیچھے فرعون کا لشکر تھا تو اللہ نے حضرت موسیٰ علیہ السلام کو عصا مارنے کا حکم دیا۔ سمندر پھٹ کر خشک راستہ بن گیا، مومن سلامتی سے گزر گئے اور اللہ نے انہیں بچا لیا۔",
+  moralEn:"Lesson: When things look impossible, Allah can open a way.",
+  moralUr:"سبق: جب سب ناممکن لگے، اللہ راستہ کھول سکتا ہے۔"},
+ {en:"Prophet Muhammad ﷺ, the Kindest",ur:"حضرت محمد ﷺ، سب سے مہربان",
+  storyEn:"Prophet Muhammad ﷺ was kind to everyone — children, elders, neighbours and even animals. He smiled at people, helped the poor, forgave those who hurt him, and taught us to be gentle and truthful. Allah sent him as a mercy to all the worlds.",
+  storyUr:"حضرت محمد ﷺ سب کے ساتھ مہربان تھے — بچوں، بزرگوں، پڑوسیوں اور جانوروں کے ساتھ بھی۔ آپ ﷺ لوگوں سے مسکرا کر ملتے، غریبوں کی مدد کرتے، تکلیف دینے والوں کو معاف کرتے اور ہمیں نرمی اور سچائی سکھاتے۔ اللہ نے آپ ﷺ کو تمام جہانوں کے لیے رحمت بنا کر بھیجا۔",
+  moralEn:"Lesson: Be kind, truthful and forgiving like our Prophet ﷺ.",
+  moralUr:"سبق: اپنے نبی ﷺ کی طرح مہربان، سچے اور معاف کرنے والے بنو۔"}
+];
+var KIDS_MANNERS=[
+ {en:"Say Bismillah before eating and Alhamdulillah after.",
+  ur:"کھانے سے پہلے بسم اللہ اور بعد میں الحمد للہ کہو۔"},
+ {en:"Eat with your right hand and from what is in front of you.",
+  ur:"دائیں ہاتھ سے اور اپنے سامنے سے کھاؤ۔"},
+ {en:"Say Assalamu alaikum when you meet someone.",
+  ur:"کسی سے ملو تو السلام علیکم کہو۔"},
+ {en:"Always tell the truth — Allah loves truthful children.",
+  ur:"ہمیشہ سچ بولو — اللہ سچے بچوں سے محبت کرتا ہے۔"},
+ {en:"Respect your parents and teachers; listen to them kindly.",
+  ur:"والدین اور اساتذہ کی عزت کرو؛ ان کی بات نرمی سے سنو۔"},
+ {en:"Share your toys and food with others.",
+  ur:"اپنے کھلونے اور کھانا دوسروں کے ساتھ بانٹو۔"},
+ {en:"Be kind to animals — give them water and never hurt them.",
+  ur:"جانوروں سے نرمی کرو — انہیں پانی دو اور کبھی تکلیف نہ دو۔"},
+ {en:"Keep yourself and your place clean — cleanliness is part of faith.",
+  ur:"خود کو اور اپنی جگہ کو صاف رکھو — صفائی ایمان کا حصہ ہے۔"},
+ {en:"Say please, thank you (JazakAllahu khayran) and sorry.",
+  ur:"براہ کرم، شکریہ (جزاک اللہ خیرا) اور معذرت کہنا سیکھو۔"},
+ {en:"Sleep early, wake for Fajr, and make dua before sleeping.",
+  ur:"جلدی سوؤ، فجر کے لیے اٹھو، اور سونے سے پہلے دعا کرو۔"}
+];
+function accItem(title,buildBody){
+  var det=el("details","acc");
+  det.appendChild(el("summary",null,title));
+  var box=el("div","acc-body");
+  buildBody(box);
+  det.appendChild(box);
+  return det;
+}
+function renderKids(body){
+  var intro=el("div","tool-card");
+  intro.appendChild(el("p",null,loc(
+    "Assalamu alaikum, little Muslim! 🌟 Learn the 6 Kalmas, daily duas, stories of the Prophets and good manners. Tap each one to open it.",
+    "السلام علیکم، ننھے مسلمان! 🌟 6 کلمے، روز کی دعائیں، انبیاء کے قصے اور اچھے آداب سیکھیں۔ ہر ایک پر ٹیپ کر کے کھولیں۔")));
+  body.appendChild(intro);
+
+  body.appendChild(el("h3","popular-title",loc("📿 The 6 Kalmas","📿 6 کلمے")));
+  KALMAS.forEach(function(k){
+    body.appendChild(accItem(loc(k.en,k.ur),function(box){
+      box.appendChild(el("p","arabic dua-ar",k.ar));
+      box.appendChild(el("p","dua-trans",k.tr));
+      box.appendChild(el("p","dua-mean",loc(k.meanEn,k.meanUr)));
+    }));
+  });
+
+  body.appendChild(el("h3","popular-title",loc("🤲 Daily Duas for Kids","🤲 بچوں کی روز کی دعائیں")));
+  KIDS_DUAS.forEach(function(d){
+    body.appendChild(accItem(loc(d.en,d.ur),function(box){
+      box.appendChild(el("p","arabic dua-ar",d.ar));
+      box.appendChild(el("p","dua-trans",d.tr));
+      box.appendChild(el("p","dua-mean",loc(d.meanEn,d.meanUr)));
+      box.appendChild(el("p","source",t("reference")+srcLoc(d.src)));
+    }));
+  });
+
+  body.appendChild(el("h3","popular-title",loc("📖 Stories of the Prophets","📖 انبیاء علیہم السلام کے قصے")));
+  KIDS_STORIES.forEach(function(s){
+    body.appendChild(accItem(loc(s.en,s.ur),function(box){
+      box.appendChild(el("p",null,loc(s.storyEn,s.storyUr)));
+      var m=el("p",null,"🌟 "+loc(s.moralEn,s.moralUr));
+      m.style.fontWeight="700";
+      box.appendChild(m);
+    }));
+  });
+
+  var manners=el("div","tool-card");
+  manners.appendChild(el("h3",null,loc("✨ Good Manners (Akhlaq)","✨ اچھے آداب (اخلاق)")));
+  var list=el("ol","steps");
+  list.style.gridTemplateColumns="1fr";
+  KIDS_MANNERS.forEach(function(m,i){
+    var li=el("li","step");
+    li.appendChild(el("span","step-num",String(i+1)));
+    var div=el("div");
+    div.appendChild(el("p",null,loc(m.en,m.ur)));
+    li.appendChild(div);
+    list.appendChild(li);
+  });
+  manners.appendChild(list);
+  body.appendChild(manners);
+}
+
+/* ---------- 12. Ramadan mode ---------- */
+function renderRamadan(body){
+  var h=hijriParts(new Date());
+  var isRamadan=h&&h.month===9;
+  var card=el("div","tool-card");
+  if(isRamadan){
+    card.appendChild(el("h3",null,loc("🌙 Ramadan Mubarak!","🌙 رمضان مبارک!")));
+    card.appendChild(el("p",null,loc(
+      "Today is "+h.day+" Ramadan. May Allah accept your fasts, prayers and duas. Ameen.",
+      "آج "+h.day+" رمضان ہے۔ اللہ آپ کے روزے، نمازیں اور دعائیں قبول فرمائے۔ آمین۔")));
+  }else{
+    var found=daysUntilHijri(9,1);
+    card.appendChild(el("h3",null,loc("🌙 Countdown to Ramadan","🌙 رمضان کی الٹی گنتی")));
+    if(found){
+      card.appendChild(el("div","big-num",
+        loc(found.days+" days",found.days+" دن")));
+      var dateText="";
+      try{
+        dateText=found.date.toLocaleDateString(lang==="ur"?"ur-PK":"en-GB",
+          {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+      }catch(e){}
+      card.appendChild(el("p","muted",loc(
+        "Ramadan is expected around "+dateText+" (approximate — confirmed by moon sighting). Prepare your heart: extra Quran, istighfar and charity.",
+        "رمضان تقریباً "+dateText+" کو متوقع ہے (تقریبی — چاند نظر آنے سے ثابت ہوگا)۔ دل کی تیاری کریں: زیادہ قرآن، استغفار اور صدقہ۔")));
+    }
+  }
+  body.appendChild(card);
+
+  var times=el("div","tool-card");
+  times.appendChild(el("h3",null,loc("Sehri & Iftar Today","آج سحری اور افطار")));
+  if(prayerData){
+    var nowSec=nowInTz(prayerData.timezone);
+    function secOf(key){
+      var p=(prayerData.times[key]||"0:0").split(":");
+      return parseInt(p[0],10)*3600+parseInt(p[1],10)*60;
+    }
+    var fajrSec=secOf("Fajr"),maghribSec=secOf("Maghrib");
+    var stats=el("div","stat-row");
+    [[fmt12(prayerData.times.Fajr),loc("Sehri ends (Fajr)","سحری ختم (فجر)")],
+     [fmt12(prayerData.times.Maghrib),loc("Iftar (Maghrib)","افطار (مغرب)")]
+    ].forEach(function(s){
+      var st=el("div","stat");
+      st.appendChild(el("b",null,s[0]));
+      st.appendChild(el("span",null,s[1]));
+      stats.appendChild(st);
+    });
+    times.appendChild(stats);
+    var msg;
+    if(nowSec<fajrSec){
+      msg=loc("⏳ Sehri ends in "+fmtDiff(fajrSec-nowSec)+" — eat, drink and make intention for the fast.",
+              "⏳ سحری ختم ہونے میں "+fmtDiff(fajrSec-nowSec)+" باقی — کھائیں، پئیں اور روزے کی نیت کریں۔");
+    }else if(nowSec<maghribSec){
+      msg=loc("⏳ Iftar in "+fmtDiff(maghribSec-nowSec)+" — may Allah accept your fast. Make dua before iftar, it is a time of acceptance.",
+              "⏳ افطار میں "+fmtDiff(maghribSec-nowSec)+" باقی — اللہ آپ کا روزہ قبول فرمائے۔ افطار سے پہلے دعا کریں، یہ قبولیت کا وقت ہے۔");
+    }else{
+      msg=loc("🌙 Iftar time has passed for today. Alhamdulillah! Pray Maghrib, then Isha and Taraweeh.",
+              "🌙 آج افطار کا وقت گزر چکا ہے۔ الحمد للہ! مغرب پڑھیں، پھر عشاء اور تراویح۔");
+    }
+    times.appendChild(el("p",null,msg));
+    times.appendChild(el("p","muted",loc(
+      "Times for "+prayerLabel()+". Confirm sehri/iftar with your local masjid.",
+      prayerLabel()+" کے اوقات۔ سحری/افطار مقامی مسجد سے تصدیق کر لیں۔")));
+  }else{
+    times.appendChild(el("p","muted",loc(
+      "Pick your city in the Prayer tab first — sehri (Fajr) and iftar (Maghrib) times will appear here with a live countdown.",
+      "پہلے نماز سیکشن میں اپنا شہر منتخب کریں — سحری (فجر) اور افطار (مغرب) کے اوقات یہاں الٹی گنتی کے ساتھ آ جائیں گے۔")));
+    var pBtn=el("button","btn gold",loc("🕌 Open Prayer Times","🕌 نماز کے اوقات کھولیں"));
+    pBtn.type="button";
+    pBtn.addEventListener("click",function(){activeTool=null;go("prayer");});
+    var pc=el("div","controls");pc.appendChild(pBtn);
+    times.appendChild(pc);
+  }
+  body.appendChild(times);
+
+  var yearKey="dh-ramadan-"+(h?h.year:"next");
+  var fasts=lsGet(yearKey,{});
+  var tracker=el("div","tool-card");
+  tracker.appendChild(el("h3",null,loc("Roza Tracker (30 Days)","روزہ ٹریکر (30 دن)")));
+  tracker.appendChild(el("p","muted",loc(
+    "Tap a day when you complete its fast. Saved on this device.",
+    "روزہ مکمل کرنے پر اس دن پر ٹیپ کریں۔ اسی ڈیوائس پر محفوظ رہتا ہے۔")));
+  var doneCount=Object.keys(fasts).filter(function(k){return fasts[k];}).length;
+  var track=el("div","progress-track");
+  var fill=el("div","progress-fill");
+  fill.style.width=Math.round(doneCount/30*100)+"%";
+  track.appendChild(fill);
+  tracker.appendChild(track);
+  tracker.appendChild(el("p",null,loc(
+    doneCount+" / 30 fasts completed ("+Math.round(doneCount/30*100)+"%)",
+    doneCount+" / 30 روزے مکمل ("+Math.round(doneCount/30*100)+"٪)")));
+  var grid=el("div","day-grid");
+  for(var d=1;d<=30;d++){
+    (function(day){
+      var cell=el("button","day-cell"+(fasts[day]?" done":"")+
+        (isRamadan&&h.day===day?" today":""),fasts[day]?"✓":String(day));
+      cell.type="button";
+      cell.setAttribute("aria-label",loc("Fast day ","روزہ دن ")+day);
+      cell.setAttribute("aria-pressed",fasts[day]?"true":"false");
+      cell.addEventListener("click",function(){
+        var f=lsGet(yearKey,{});
+        if(f[day])delete f[day];else f[day]=true;
+        lsSet(yearKey,f);
+        renderTool();
+      });
+      grid.appendChild(cell);
+    })(d);
+  }
+  tracker.appendChild(grid);
+  body.appendChild(tracker);
+
+  var qadr=el("div","tool-card");
+  qadr.appendChild(el("h3",null,loc("🌟 Dua of Laylatul Qadr","🌟 شبِ قدر کی دعا")));
+  qadr.appendChild(el("p","muted",loc(
+    "Aisha رضي الله عنها asked what to say if she found Laylatul Qadr. The Prophet ﷺ taught her this dua — read it a lot in the last ten nights.",
+    "حضرت عائشہ رضی اللہ عنہا نے پوچھا کہ شبِ قدر ملے تو کیا کہوں؟ نبی کریم ﷺ نے یہ دعا سکھائی — آخری دس راتوں میں اسے خوب پڑھیں۔")));
+  qadr.appendChild(el("p","arabic dua-ar",
+    "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي"));
+  qadr.appendChild(el("p","dua-trans",
+    "Allahumma innaka Afuwwun tuhibbul-afwa fa'fu anni."));
+  qadr.appendChild(el("p","dua-mean",loc(
+    "O Allah, You are Pardoning and You love to pardon, so pardon me.",
+    "اے اللہ! تو معاف کرنے والا ہے اور معافی کو پسند کرتا ہے، پس مجھے معاف فرما۔")));
+  qadr.appendChild(el("p","source",t("reference")+"Jami' at-Tirmidhi 3513"));
+  var copyBtn=el("button","btn",t("copyBtn"));
+  copyBtn.type="button";
+  copyBtn.addEventListener("click",function(){
+    copyText("اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي\n"+
+      "Allahumma innaka Afuwwun tuhibbul-afwa fa'fu anni.\n"+
+      loc("O Allah, You are Pardoning and You love to pardon, so pardon me.",
+          "اے اللہ! تو معاف کرنے والا ہے اور معافی کو پسند کرتا ہے، پس مجھے معاف فرما۔")+
+      "\n"+t("reference")+"Jami' at-Tirmidhi 3513\n— "+t("brand"));
+  });
+  var cc=el("div","controls");cc.appendChild(copyBtn);
+  qadr.appendChild(cc);
+  body.appendChild(qadr);
+}
+
+/* ---------- 13. New Muslim guide ---------- */
+function renderNewMuslim(body){
+  var welcome=el("div","tool-card");
+  welcome.appendChild(el("h3",null,loc("🤍 Welcome to Islam","🤍 اسلام میں خوش آمدید")));
+  welcome.appendChild(el("p",null,loc(
+    "Assalamu alaikum and welcome! Whether you have just embraced Islam or are still learning, take it step by step — Allah loves small, steady deeds. You do not need to be perfect; you only need to begin.",
+    "السلام علیکم اور خوش آمدید! چاہے آپ نے ابھی اسلام قبول کیا ہو یا ابھی سیکھ رہے ہوں، قدم بہ قدم چلیں — اللہ کو چھوٹے مگر مسلسل اعمال پسند ہیں۔ کامل ہونا ضروری نہیں؛ بس شروع کرنا ضروری ہے۔")));
+  body.appendChild(welcome);
+
+  var shahada=el("div","tool-card");
+  shahada.appendChild(el("h3",null,loc("The Shahada (Declaration of Faith)","شہادت (ایمان کا اقرار)")));
+  shahada.appendChild(el("p","arabic dua-ar",
+    "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ"));
+  shahada.appendChild(el("p","dua-trans",
+    "Ashhadu an la ilaha illallah, wa ashhadu anna Muhammadan Rasulullah."));
+  shahada.appendChild(el("p","dua-mean",loc(
+    "I bear witness that none has the right to be worshipped except Allah, and I bear witness that Muhammad ﷺ is the Messenger of Allah.",
+    "میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں، اور میں گواہی دیتا ہوں کہ محمد ﷺ اللہ کے رسول ہیں۔")));
+  shahada.appendChild(el("p","muted",loc(
+    "Saying the Shahada with belief in your heart is how a person enters Islam. It is recommended to say it in front of Muslim witnesses at a masjid when you are able, so the community can support you — but Allah knows your heart first.",
+    "دل کے یقین کے ساتھ شہادت پڑھنا ہی اسلام میں داخل ہونا ہے۔ جب ممکن ہو تو مسجد میں مسلمان گواہوں کے سامنے پڑھنا بہتر ہے تاکہ جماعت آپ کا ساتھ دے — مگر اللہ آپ کے دل کو سب سے پہلے جانتا ہے۔")));
+  body.appendChild(shahada);
+
+  var stepsCard=el("div","tool-card");
+  stepsCard.appendChild(el("h3",null,loc("Your First Steps","آپ کے پہلے قدم")));
+  var steps=[
+   {en:"Learn wudu and the 5 daily prayers — start with what you can, even if you read from a paper at first. Use the Namaz Guide in this app.",
+    ur:"وضو اور 5 وقت کی نماز سیکھیں — جتنا ہو سکے شروع کریں، چاہے شروع میں کاغذ دیکھ کر پڑھیں۔ اس ایپ کی نماز گائیڈ استعمال کریں۔"},
+   {en:"Read a little Quran every day with translation in your language — even 5 ayahs. Use the Quran section with tarjuma ON.",
+    ur:"روز تھوڑا قرآن اپنی زبان کے ترجمے کے ساتھ پڑھیں — صرف 5 آیات ہی سہی۔ قرآن سیکشن میں ترجمہ آن کر کے استعمال کریں۔"},
+   {en:"Find a local masjid and one kind Muslim friend or teacher. Community makes the journey easier and happier.",
+    ur:"قریبی مسجد اور ایک مہربان مسلمان دوست یا استاد تلاش کریں۔ جماعت سفر کو آسان اور خوشگوار بناتی ہے۔"},
+   {en:"Learn the basics of halal and haram gradually — food, drink and daily habits. Change one thing at a time.",
+    ur:"حلال و حرام کی بنیادی باتیں آہستہ آہستہ سیکھیں — کھانا، پینا اور روزمرہ عادات۔ ایک وقت میں ایک چیز بدلیں۔"},
+   {en:"Make dua in your own language — Allah understands every language and every heart.",
+    ur:"اپنی زبان میں دعا کریں — اللہ ہر زبان اور ہر دل کو سمجھتا ہے۔"},
+   {en:"Be patient with yourself and with family reactions. Good character is the best dawah.",
+    ur:"خود پر اور گھر والوں کے ردِعمل پر صبر رکھیں۔ اچھا اخلاق بہترین دعوت ہے۔"}
+  ];
+  var list=el("ol","steps");
+  list.style.gridTemplateColumns="1fr";
+  steps.forEach(function(s,i){
+    var li=el("li","step");
+    li.appendChild(el("span","step-num",String(i+1)));
+    var div=el("div");
+    div.appendChild(el("p",null,loc(s.en,s.ur)));
+    li.appendChild(div);
+    list.appendChild(li);
+  });
+  stepsCard.appendChild(list);
+  var controls=el("div","controls");
+  var guideBtn=el("button","btn gold",loc("📖 Open Namaz Guide","📖 نماز گائیڈ کھولیں"));
+  guideBtn.type="button";
+  guideBtn.addEventListener("click",function(){activeTool=null;go("guide");});
+  var quranBtn=el("button","btn",loc("🎧 Quran with Translation","🎧 ترجمے کے ساتھ قرآن"));
+  quranBtn.type="button";
+  quranBtn.addEventListener("click",function(){activeTool=null;go("quran");});
+  controls.appendChild(guideBtn);controls.appendChild(quranBtn);
+  stepsCard.appendChild(controls);
+  body.appendChild(stepsCard);
+
+  body.appendChild(el("h3","popular-title",loc("Common Questions","عام سوالات")));
+  var faqs=[
+   {qEn:"I don't know Arabic. Can I still pray?",
+    qUr:"مجھے عربی نہیں آتی۔ کیا میں پھر بھی نماز پڑھ سکتا ہوں؟",
+    aEn:"Yes. Learn the short Arabic words of prayer little by little — most are short and repeated. Until then, do your best and make dua in your own language. Allah accepts sincere effort.",
+    aUr:"جی ہاں۔ نماز کے مختصر عربی الفاظ آہستہ آہستہ سیکھیں — زیادہ تر چھوٹے اور دہرائے جانے والے ہیں۔ تب تک اپنی کوشش کریں اور اپنی زبان میں دعا کریں۔ اللہ مخلص کوشش قبول کرتا ہے۔"},
+   {qEn:"What about my past sins?",
+    qUr:"میرے پچھلے گناہوں کا کیا ہوگا؟",
+    aEn:"When a person embraces Islam, Allah forgives what came before. The Prophet ﷺ said Islam wipes out what was before it (Sahih Muslim 121). You begin with a clean page.",
+    aUr:"جب انسان اسلام قبول کرتا ہے تو اللہ پچھلے گناہ معاف فرما دیتا ہے۔ نبی کریم ﷺ نے فرمایا اسلام پچھلے گناہ مٹا دیتا ہے (صحیح مسلم 121)۔ آپ کا صفحہ صاف شروع ہوتا ہے۔"},
+   {qEn:"My family is not Muslim. What should I do?",
+    qUr:"میرا خاندان مسلمان نہیں۔ میں کیا کروں؟",
+    aEn:"Keep loving and respecting your parents and family — Islam commands kindness to parents. Be patient, gentle and honest; your good character will speak louder than arguments.",
+    aUr:"والدین اور خاندان سے محبت اور احترام جاری رکھیں — اسلام والدین سے حسنِ سلوک کا حکم دیتا ہے۔ صبر، نرمی اور سچائی اختیار کریں؛ آپ کا اچھا اخلاق بحث سے زیادہ بولے گا۔"},
+   {qEn:"What if I make mistakes in prayer?",
+    qUr:"اگر نماز میں غلطی ہو جائے تو؟",
+    aEn:"Everyone makes mistakes while learning — even lifelong Muslims. Keep praying, learn one correction at a time, and ask a teacher at your masjid. Do not stop praying because of mistakes.",
+    aUr:"سیکھتے ہوئے ہر کسی سے غلطی ہوتی ہے — عمر بھر کے مسلمانوں سے بھی۔ نماز جاری رکھیں، ایک وقت میں ایک اصلاح سیکھیں، اور مسجد کے استاد سے پوچھیں۔ غلطیوں کی وجہ سے نماز نہ چھوڑیں۔"},
+   {qEn:"What food should I avoid?",
+    qUr:"مجھے کن کھانوں سے بچنا چاہیے؟",
+    aEn:"Avoid pork and alcohol completely, and eat halal meat where you can. If halal meat is hard to find at first, fish and vegetarian food are always fine while you arrange alternatives.",
+    aUr:"سور کا گوشت اور شراب مکمل چھوڑ دیں، اور جہاں ممکن ہو حلال گوشت کھائیں۔ شروع میں حلال گوشت مشکل ہو تو مچھلی اور سبزی ہمیشہ ٹھیک ہیں جب تک انتظام نہ ہو جائے۔"},
+   {qEn:"Where can I learn more?",
+    qUr:"میں مزید کہاں سے سیکھ سکتا ہوں؟",
+    aEn:"Your local masjid is the best start — many have new-Muslim classes. In this app: the Namaz Guide, Quran with translation in 35 languages, Duas, 40 Hadith and the Kids section (simple and clear for beginners too).",
+    aUr:"قریبی مسجد بہترین آغاز ہے — بہت سی مساجد میں نئے مسلمانوں کی کلاسیں ہوتی ہیں۔ اس ایپ میں: نماز گائیڈ، 35 زبانوں میں ترجمے کے ساتھ قرآن، دعائیں، 40 احادیث اور بچوں کا سیکشن (شروع کرنے والوں کے لیے بھی آسان اور واضح)۔"}
+  ];
+  faqs.forEach(function(f){
+    body.appendChild(accItem(loc(f.qEn,f.qUr),function(box){
+      box.appendChild(el("p",null,loc(f.aEn,f.aUr)));
+    }));
+  });
+  body.appendChild(el("p","gentle-note",loc(
+    "🤍 May Allah bless your journey and keep your heart firm. For personal questions, a trusted local scholar or masjid imam can guide you better than any app.",
+    "🤍 اللہ آپ کے سفر میں برکت دے اور دل کو ثابت قدم رکھے۔ ذاتی سوالات کے لیے قابلِ اعتماد مقامی عالم یا مسجد کے امام کسی بھی ایپ سے بہتر رہنمائی کر سکتے ہیں۔")));
+}
 
 /* ---------- init ---------- */
 applyLang();
