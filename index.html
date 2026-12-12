@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="Daily Hidayah — free Islamic web app in English and Urdu: prayer times, tasbih, duas, wudu and salah guide, adhkar and 99 Names of Allah." />
+<meta name="description" content="Daily Hidayah — free Islamic web app in English and Urdu: prayer times, Quran tilawat of all 114 surahs, tasbih, duas, wudu and salah guide, adhkar and 99 Names of Allah." />
 <link rel="icon" href="data:," />
 <title>Daily Hidayah</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +51,7 @@
   html[dir="rtl"] .eyebrow,html[dir="rtl"] .cat-tag,
   html[dir="rtl"] .next-prayer .np-name,html[dir="rtl"] .badge{
     letter-spacing:0;text-transform:none}
-  html[dir="rtl"] .bottom-nav button{font-size:12.5px}
+  html[dir="rtl"] .bottom-nav button{font-size:11.5px}
   html[dir="rtl"] .chip,html[dir="rtl"] .btn,html[dir="rtl"] .small-btn{line-height:1.9}
   button,input,select{font:inherit;color:inherit}
   button{cursor:pointer}
@@ -111,7 +111,8 @@
   .muted{color:var(--muted)}
   .source{font-size:13px;color:var(--muted);font-weight:600}
   .quick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
-  @media(min-width:760px){.quick{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:760px){.quick{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:1020px){.quick{grid-template-columns:repeat(5,1fr)}}
   .quick button{text-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;
     padding:16px;min-height:104px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
   .quick button:hover{border-color:var(--gold)}
@@ -226,6 +227,64 @@
   html[dir="rtl"] .name-card .n-name{font-size:17px}
   .name-card .n-mean{font-size:12.5px;color:var(--muted);line-height:1.5}
   html[dir="rtl"] .name-card .n-mean{line-height:1.95;font-size:13px}
+
+  /* ---------- quran ---------- */
+  .reciter-row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:16px}
+  .reciter-row .field{flex:1 1 240px}
+  .auto-next{display:flex;align-items:center;gap:9px;min-height:46px;padding:10px 15px;
+    border:1px solid var(--line);border-radius:14px;background:var(--card);
+    font-weight:700;font-size:14px;cursor:pointer}
+  .auto-next input{width:20px;height:20px;accent-color:var(--emerald2);flex:0 0 auto}
+  .popular-title{margin:20px 0 0;font-size:15px}
+  .surah-list{display:grid;gap:10px;margin-top:16px}
+  @media(min-width:760px){.surah-list{grid-template-columns:1fr 1fr}}
+  .surah-row{width:100%;text-align:start;display:flex;align-items:center;gap:13px;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:13px 16px;box-shadow:var(--shadow);min-height:70px}
+  .surah-row:hover{border-color:var(--gold)}
+  .surah-row.playing{border-color:var(--gold);background:linear-gradient(145deg,var(--card),var(--gold-soft))}
+  .surah-num{flex:0 0 auto;width:42px;height:42px;display:grid;place-items:center;
+    font-weight:800;font-size:14px;color:var(--emerald);
+    background:var(--gold-soft);border:1px solid var(--gold);
+    clip-path:polygon(50% 0,86% 14%,100% 50%,86% 86%,50% 100%,14% 86%,0 50%,14% 14%);
+    direction:ltr;unicode-bidi:isolate}
+  body[data-theme="dark"] .surah-num{color:var(--gold2)}
+  .surah-main{flex:1 1 auto;min-width:0}
+  .surah-name{font-weight:800;font-size:16px;display:block}
+  .surah-meta{font-size:12.5px;color:var(--muted);display:block;line-height:1.6}
+  html[dir="rtl"] .surah-meta{line-height:1.9}
+  .surah-ar{flex:0 0 auto;font-family:"Amiri",serif;font-size:21px;line-height:1.7;
+    color:var(--emerald);direction:rtl;text-align:end}
+  body[data-theme="dark"] .surah-ar{color:var(--gold2)}
+  .surah-play{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--emerald2),var(--emerald));color:#fff;font-size:15px}
+  @media(max-width:420px){.surah-ar{font-size:18px}.surah-row{gap:10px;padding:12px}}
+  /* ---------- audio player ---------- */
+  body.has-player{padding-bottom:calc(218px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .player{display:none;position:fixed;left:50%;transform:translate(-50%,0);z-index:49;
+    bottom:calc(92px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width:min(560px,calc(100% - 20px));color:var(--emerald-ink);
+    background:linear-gradient(150deg,#0e6b4f 0%,#0b4f3a 60%,#083c2d 100%);
+    border:1px solid rgba(230,200,119,.55);border-radius:22px;
+    box-shadow:0 16px 38px rgba(0,0,0,.28);padding:13px 16px 12px;transition:.25s}
+  .player.show{display:block}
+  .player-top{display:flex;align-items:center;gap:10px}
+  .player-info{flex:1 1 auto;min-width:0}
+  .player-surah{font-weight:800;color:#fff;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .player-reciter{font-size:12.5px;color:#cfe8d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.7}
+  .player-btn{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:1px solid rgba(230,200,119,.5);
+    background:rgba(255,255,255,.12);color:#fff;font-size:16px;display:grid;place-items:center;padding:0}
+  .player-btn.main{width:52px;height:52px;background:linear-gradient(145deg,#e6c877,#c49a3f);
+    color:#2c2103;font-size:20px;border-color:transparent}
+  .player-btn:active{transform:scale(.96)}
+  .player-btn:disabled{opacity:.4;cursor:default}
+  .player-seek{display:flex;align-items:center;gap:10px;margin-top:9px;direction:ltr}
+  .player-time{font-size:12px;font-weight:700;color:#fdf6e0;font-variant-numeric:tabular-nums;min-width:38px;text-align:center}
+  .player-seek input[type="range"]{flex:1 1 auto;accent-color:#e6c877;height:28px;min-width:0}
+  .player-status{display:none;align-items:center;gap:10px;margin-top:7px;font-size:13px;color:#fdf6e0}
+  .player-status.show{display:flex}
+  .player-status .small-btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(230,200,119,.5);min-height:36px}
+  body.has-player .toast{bottom:calc(212px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
   /* ---------- install / footer ---------- */
   .install{margin-top:18px;border-radius:24px;padding:22px;color:var(--emerald-ink);
     background:linear-gradient(150deg,#0e6b4f,#083c2d);border:1px solid rgba(230,200,119,.45);box-shadow:var(--shadow)}
@@ -242,11 +301,11 @@
     width:min(560px,calc(100% - 20px));
     background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 36px rgba(0,0,0,.20);
-    display:grid;grid-template-columns:repeat(5,1fr);padding:8px}
+    display:grid;grid-template-columns:repeat(6,1fr);padding:8px 6px}
   .bottom-nav button{border:none;background:transparent;border-radius:17px;min-height:56px;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    font-size:11.5px;font-weight:700;color:var(--muted);padding:6px 2px}
-  .bottom-nav button .n-ic{font-size:21px;line-height:1}
+    font-size:11px;font-weight:700;color:var(--muted);padding:6px 1px}
+  .bottom-nav button .n-ic{font-size:20px;line-height:1}
   .bottom-nav button[aria-current="page"]{background:linear-gradient(145deg,var(--emerald2),var(--emerald));color:#fff}
   .toast{position:fixed;left:50%;transform:translate(-50%,20px);z-index:60;opacity:0;pointer-events:none;
     bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
@@ -260,6 +319,7 @@
     .lang-toggle button{padding:8px 10px}
   }
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="dcb41db2-6cd4-4e77-a52b-ee60a3bf18b5"></script>
 </head>
 <body>
 <div class="wrap">
@@ -321,6 +381,7 @@
 
     <div class="quick" role="navigation" aria-label="Quick access">
       <button data-go="prayer"><span class="q-ic">🕌</span><strong data-i18n="qPrayer">Prayer Times</strong><span data-i18n="qPrayerSub">Namaz times for your own city</span></button>
+      <button data-go="quran"><span class="q-ic">🎧</span><strong data-i18n="qQuran">Quran Tilawat</strong><span data-i18n="qQuranSub">Listen to all 114 surahs</span></button>
       <button data-go="tasbih"><span class="q-ic">📿</span><strong data-i18n="qTasbih">Tasbih</strong><span data-i18n="qTasbihSub">Digital counter — SubhanAllah, Alhamdulillah…</span></button>
       <button data-go="duas"><span class="q-ic">🤲</span><strong data-i18n="qDuas">Duas</strong><span data-i18n="qDuasSub">Morning, evening, rizq, hardship and many more duas</span></button>
       <button data-go="guide"><span class="q-ic">📖</span><strong data-i18n="qGuide">Namaz Guide</strong><span data-i18n="qGuideSub">How to perform wudu and salah, step by step</span></button>
@@ -379,6 +440,33 @@
     <div class="prayer-list" id="prayerList"></div>
 
     <p class="muted" style="margin-top:16px;font-size:14px" data-i18n-html="prayerNote">⚠️ <strong>Note:</strong> Prayer times depend on the calculation method and location. Always confirm with your <strong>local masjid</strong>.</p>
+  </section>
+
+
+  <!-- ================= QURAN ================= -->
+  <section class="page" id="page-quran" aria-label="Quran tilawat">
+    <div class="sec-head">
+      <h2 data-i18n="quranTitle">🎧 Quran Tilawat</h2>
+      <p data-i18n="quranSub">All 114 surahs — choose a reciter and listen.</p>
+    </div>
+
+    <div class="reciter-row">
+      <div class="field">
+        <label for="reciterSelect" data-i18n="reciterLabel">Choose Reciter (Qari)</label>
+        <select id="reciterSelect"></select>
+      </div>
+      <label class="auto-next">
+        <input type="checkbox" id="autoNextToggle" checked>
+        <span data-i18n="autoNext">Play next surah automatically</span>
+      </label>
+    </div>
+
+    <h3 class="popular-title" data-i18n="popularTitle">⭐ Popular Surahs</h3>
+    <div class="chips" id="popularChips" aria-label="Popular surahs"></div>
+
+    <input class="search" id="surahSearch" type="search" data-i18n-ph="surahSearchPh" placeholder="🔍 Search a surah… (name or number)" data-i18n-aria="surahSearchAria" aria-label="Search surahs">
+    <div class="surah-list" id="surahList"></div>
+    <p class="muted" id="surahEmpty" style="display:none;margin-top:18px" data-i18n="surahEmpty">No surah found. Try another name or number.</p>
   </section>
 
   <!-- ================= TASBIH ================= -->
@@ -493,10 +581,34 @@
 <nav class="bottom-nav" aria-label="Main navigation">
   <button data-go="home" aria-current="page"><span class="n-ic">🏠</span><span data-i18n="navHome">Home</span></button>
   <button data-go="prayer"><span class="n-ic">🕌</span><span data-i18n="navPrayer">Prayer</span></button>
+  <button data-go="quran"><span class="n-ic">🎧</span><span data-i18n="navQuran">Quran</span></button>
   <button data-go="tasbih"><span class="n-ic">📿</span><span data-i18n="navTasbih">Tasbih</span></button>
   <button data-go="duas"><span class="n-ic">🤲</span><span data-i18n="navDuas">Duas</span></button>
   <button data-go="guide"><span class="n-ic">📖</span><span data-i18n="navGuide">Guide</span></button>
 </nav>
+
+<div class="player" id="player" role="region" aria-label="Quran audio player">
+  <div class="player-top">
+    <button class="player-btn" id="prevBtn" aria-label="Previous surah">⏮</button>
+    <button class="player-btn main" id="playBtn" aria-label="Play">▶</button>
+    <button class="player-btn" id="nextBtn" aria-label="Next surah">⏭</button>
+    <div class="player-info">
+      <div class="player-surah" id="playerSurah">—</div>
+      <div class="player-reciter" id="playerReciter">—</div>
+    </div>
+    <button class="player-btn" id="closePlayerBtn" aria-label="Close player">✕</button>
+  </div>
+  <div class="player-seek">
+    <span class="player-time" id="timeCurrent">0:00</span>
+    <input type="range" id="seekBar" min="0" max="1000" value="0" step="1" aria-label="Seek">
+    <span class="player-time" id="timeTotal">0:00</span>
+  </div>
+  <div class="player-status" id="playerStatus" role="status" aria-live="polite">
+    <span id="playerStatusText"></span>
+    <button class="small-btn" id="retryAudioBtn" style="display:none">↺ Retry</button>
+  </div>
+  <audio id="quranAudio" preload="none"></audio>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -512,7 +624,7 @@ var T={
 en:{
   brand:"Daily Hidayah", tagline:"Free Islamic reminders for everyone",
   themeAria:"Toggle dark mode",
-  heroSub:"Assalamu alaikum! Prayer times, tasbih, duas and a namaz guide — everything in one place, completely free.",
+  heroSub:"Assalamu alaikum! Prayer times, Quran tilawat, tasbih, duas and a namaz guide — everything in one place, completely free.",
   nextPrayer:"Next Prayer", loading:"Loading…", loadingTimes:"Loading prayer times…",
   pickCityHome:"Pick a city in the Prayer tab",
   reminderTitle:"Reminder of the Day", duaDayTitle:"Dua of the Day",
@@ -584,12 +696,30 @@ en:{
   nameSearchPh:"🔍 Search a name… (e.g. Rahman, Provider)", nameSearchAria:"Search 99 names",
   nameNo:"No. {n}",
   footerText:"Free for everyone, worldwide 🌍 — no login, no payment.<br>Always verify prayer times with your local masjid.",
-  navHome:"Home", navPrayer:"Prayer", navTasbih:"Tasbih", navDuas:"Duas", navGuide:"Guide"
+  qQuran:"Quran Tilawat", qQuranSub:"Listen to all 114 surahs",
+  quranTitle:"🎧 Quran Tilawat",
+  quranSub:"All 114 surahs — choose a reciter (qari) and listen. Audio streams online, nothing to download.",
+  reciterLabel:"Choose Reciter (Qari)",
+  autoNext:"Play next surah automatically",
+  popularTitle:"⭐ Popular Surahs",
+  surahSearchPh:"🔍 Search a surah… (name or number, e.g. Kahf, 36)",
+  surahSearchAria:"Search surahs",
+  surahEmpty:"No surah found. Try another name or number.",
+  ayahs:"{n} ayahs", meccan:"Meccan", medinan:"Medinan",
+  surahLabel:"Surah {n}",
+  playSurah:"Play {name}", pauseSurah:"Pause {name}",
+  playerPlay:"Play", playerPause:"Pause",
+  prevSurah:"Previous surah", nextSurah:"Next surah",
+  closePlayer:"Close player", seekAria:"Seek in tilawat",
+  loadingAudio:"Loading tilawat…",
+  audioError:"Tilawat could not load. Check your internet and try again.",
+  nowPlaying:"▶ Playing", nowPaused:"⏸ Paused",
+  navHome:"Home", navPrayer:"Prayer", navQuran:"Quran", navTasbih:"Tasbih", navDuas:"Duas", navGuide:"Guide"
 },
 ur:{
   brand:"ڈیلی ہدایہ", tagline:"سب کے لیے مفت اسلامی یاد دہانیاں",
   themeAria:"ڈارک موڈ تبدیل کریں",
-  heroSub:"السلام علیکم! نماز کے اوقات، تسبیح، دعائیں اور نماز کی رہنمائی — سب کچھ ایک ہی جگہ، بالکل مفت۔",
+  heroSub:"السلام علیکم! نماز کے اوقات، قرآن کی تلاوت، تسبیح، دعائیں اور نماز کی رہنمائی — سب کچھ ایک ہی جگہ، بالکل مفت۔",
   nextPrayer:"اگلی نماز", loading:"لوڈ ہو رہا ہے…", loadingTimes:"نماز کے اوقات لوڈ ہو رہے ہیں…",
   pickCityHome:"نماز والے سیکشن میں شہر منتخب کریں",
   reminderTitle:"آج کی یاد دہانی", duaDayTitle:"آج کی دعا",
@@ -661,7 +791,25 @@ ur:{
   nameSearchPh:"🔍 نام تلاش کریں… (مثلاً رحمن، رازق)", nameSearchAria:"99 نام تلاش کریں",
   nameNo:"نمبر {n}",
   footerText:"سب کے لیے مفت، پوری دنیا میں 🌍 — نہ لاگ اِن، نہ ادائیگی۔<br>نماز کے اوقات اپنی مقامی مسجد سے ضرور تصدیق کریں۔",
-  navHome:"ہوم", navPrayer:"نماز", navTasbih:"تسبیح", navDuas:"دعائیں", navGuide:"گائیڈ"
+  qQuran:"قرآن کی تلاوت", qQuranSub:"تمام 114 سورتیں سنیں",
+  quranTitle:"🎧 قرآن کی تلاوت",
+  quranSub:"تمام 114 سورتیں — قاری منتخب کریں اور تلاوت سنیں۔ آڈیو آن لائن چلتا ہے، ڈاؤن لوڈ کی ضرورت نہیں۔",
+  reciterLabel:"قاری منتخب کریں",
+  autoNext:"اگلی سورت خود چلے",
+  popularTitle:"⭐ مشہور سورتیں",
+  surahSearchPh:"🔍 سورت تلاش کریں… (نام یا نمبر، مثلاً کہف، 36)",
+  surahSearchAria:"سورتیں تلاش کریں",
+  surahEmpty:"کوئی سورت نہیں ملی۔ دوسرا نام یا نمبر آزمائیں۔",
+  ayahs:"{n} آیات", meccan:"مکی", medinan:"مدنی",
+  surahLabel:"سورۃ نمبر {n}",
+  playSurah:"{name} چلائیں", pauseSurah:"{name} روکیں",
+  playerPlay:"چلائیں", playerPause:"روکیں",
+  prevSurah:"پچھلی سورت", nextSurah:"اگلی سورت",
+  closePlayer:"پلیئر بند کریں", seekAria:"تلاوت آگے پیچھے کریں",
+  loadingAudio:"تلاوت لوڈ ہو رہی ہے…",
+  audioError:"تلاوت لوڈ نہیں ہو سکی۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",
+  nowPlaying:"▶ چل رہی ہے", nowPaused:"⏸ رکی ہوئی ہے",
+  navHome:"ہوم", navPrayer:"نماز", navQuran:"قرآن", navTasbih:"تسبیح", navDuas:"دعائیں", navGuide:"گائیڈ"
 }};
 var lang="en";
 try{var savedLang=window.localStorage.getItem("dh-lang");
@@ -1472,6 +1620,397 @@ function renderNames(){
 $("nameSearch").addEventListener("input",renderNames);
 
 
+
+/* ---------- quran tilawat ---------- */
+/* Reciter editions verified loading from the Islamic Network CDN
+   (audio-surah/128/{edition}/{surah}.mp3 returned audio for surahs 1, 36, 114).
+   Editions that returned 403 (e.g. Maher Al-Muaiqly, Husary, Minshawi,
+   Shatri, Sudais on this CDN pattern) are intentionally not listed. */
+var RECITERS=[
+ {id:"ar.alafasy",en:"Mishary Rashid Alafasy",ur:"مشاری راشد العفاسی"},
+ {id:"ar.abdulbasitmurattal",en:"Abdul Basit Abdul Samad (Murattal)",ur:"عبد الباسط عبد الصمد (مرتل)"},
+ {id:"ar.abdullahbasfar",en:"Abdullah Basfar",ur:"عبد اللہ بصفر"}
+];
+/* [number, English name, Arabic name, ayahs, revelation, meaning] */
+var SURAHS=[
+[1, "Al-Faatiha", "سُورَةُ ٱلْفَاتِحَةِ", 7, "Meccan", "The Opening"],
+[2, "Al-Baqara", "سُورَةُ البَقَرَةِ", 286, "Medinan", "The Cow"],
+[3, "Aal-i-Imraan", "سُورَةُ آلِ عِمۡرَانَ", 200, "Medinan", "The Family of Imraan"],
+[4, "An-Nisaa", "سُورَةُ النِّسَاءِ", 176, "Medinan", "The Women"],
+[5, "Al-Maaida", "سُورَةُ المَائـِدَةِ", 120, "Medinan", "The Table"],
+[6, "Al-An'aam", "سُورَةُ الأَنۡعَامِ", 165, "Meccan", "The Cattle"],
+[7, "Al-A'raaf", "سُورَةُ الأَعۡرَافِ", 206, "Meccan", "The Heights"],
+[8, "Al-Anfaal", "سُورَةُ الأَنفَالِ", 75, "Medinan", "The Spoils of War"],
+[9, "At-Tawba", "سُورَةُ التَّوۡبَةِ", 129, "Medinan", "The Repentance"],
+[10, "Yunus", "سُورَةُ يُونُسَ", 109, "Meccan", "Jonas"],
+[11, "Hud", "سُورَةُ هُودٍ", 123, "Meccan", "Hud"],
+[12, "Yusuf", "سُورَةُ يُوسُفَ", 111, "Meccan", "Joseph"],
+[13, "Ar-Ra'd", "سُورَةُ الرَّعۡدِ", 43, "Medinan", "The Thunder"],
+[14, "Ibrahim", "سُورَةُ إِبۡرَاهِيمَ", 52, "Meccan", "Abraham"],
+[15, "Al-Hijr", "سُورَةُ الحِجۡرِ", 99, "Meccan", "The Rock"],
+[16, "An-Nahl", "سُورَةُ النَّحۡلِ", 128, "Meccan", "The Bee"],
+[17, "Al-Israa", "سُورَةُ الإِسۡرَاءِ", 111, "Meccan", "The Night Journey"],
+[18, "Al-Kahf", "سُورَةُ الكَهۡفِ", 110, "Meccan", "The Cave"],
+[19, "Maryam", "سُورَةُ مَرۡيَمَ", 98, "Meccan", "Mary"],
+[20, "Taa-Haa", "سُورَةُ طه", 135, "Meccan", "Taa-Haa"],
+[21, "Al-Anbiyaa", "سُورَةُ الأَنبِيَاءِ", 112, "Meccan", "The Prophets"],
+[22, "Al-Hajj", "سُورَةُ الحَجِّ", 78, "Medinan", "The Pilgrimage"],
+[23, "Al-Muminoon", "سُورَةُ المُؤۡمِنُونَ", 118, "Meccan", "The Believers"],
+[24, "An-Noor", "سُورَةُ النُّورِ", 64, "Medinan", "The Light"],
+[25, "Al-Furqaan", "سُورَةُ الفُرۡقَانِ", 77, "Meccan", "The Criterion"],
+[26, "Ash-Shu'araa", "سُورَةُ الشُّعَرَاءِ", 227, "Meccan", "The Poets"],
+[27, "An-Naml", "سُورَةُ النَّمۡلِ", 93, "Meccan", "The Ant"],
+[28, "Al-Qasas", "سُورَةُ القَصَصِ", 88, "Meccan", "The Stories"],
+[29, "Al-Ankaboot", "سُورَةُ العَنكَبُوتِ", 69, "Meccan", "The Spider"],
+[30, "Ar-Room", "سُورَةُ الرُّومِ", 60, "Meccan", "The Romans"],
+[31, "Luqman", "سُورَةُ لُقۡمَانَ", 34, "Meccan", "Luqman"],
+[32, "As-Sajda", "سُورَةُ السَّجۡدَةِ", 30, "Meccan", "The Prostration"],
+[33, "Al-Ahzaab", "سُورَةُ الأَحۡزَابِ", 73, "Medinan", "The Clans"],
+[34, "Saba", "سُورَةُ سَبَإٍ", 54, "Meccan", "Sheba"],
+[35, "Faatir", "سُورَةُ فَاطِرٍ", 45, "Meccan", "The Originator"],
+[36, "Yaseen", "سُورَةُ يسٓ", 83, "Meccan", "Yaseen"],
+[37, "As-Saaffaat", "سُورَةُ الصَّافَّاتِ", 182, "Meccan", "Those drawn up in Ranks"],
+[38, "Saad", "سُورَةُ صٓ", 88, "Meccan", "The letter Saad"],
+[39, "Az-Zumar", "سُورَةُ الزُّمَرِ", 75, "Meccan", "The Groups"],
+[40, "Ghafir", "سُورَةُ غَافِرٍ", 85, "Meccan", "The Forgiver"],
+[41, "Fussilat", "سُورَةُ فُصِّلَتۡ", 54, "Meccan", "Explained in detail"],
+[42, "Ash-Shura", "سُورَةُ الشُّورَىٰ", 53, "Meccan", "Consultation"],
+[43, "Az-Zukhruf", "سُورَةُ الزُّخۡرُفِ", 89, "Meccan", "Ornaments of gold"],
+[44, "Ad-Dukhaan", "سُورَةُ الدُّخَانِ", 59, "Meccan", "The Smoke"],
+[45, "Al-Jaathiya", "سُورَةُ الجَاثِيَةِ", 37, "Meccan", "Crouching"],
+[46, "Al-Ahqaf", "سُورَةُ الأَحۡقَافِ", 35, "Meccan", "The Dunes"],
+[47, "Muhammad", "سُورَةُ مُحَمَّدٍ", 38, "Medinan", "Muhammad"],
+[48, "Al-Fath", "سُورَةُ الفَتۡحِ", 29, "Medinan", "The Victory"],
+[49, "Al-Hujuraat", "سُورَةُ الحُجُرَاتِ", 18, "Medinan", "The Inner Apartments"],
+[50, "Qaaf", "سُورَةُ قٓ", 45, "Meccan", "The letter Qaaf"],
+[51, "Adh-Dhaariyat", "سُورَةُ الذَّارِيَاتِ", 60, "Meccan", "The Winnowing Winds"],
+[52, "At-Tur", "سُورَةُ الطُّورِ", 49, "Meccan", "The Mount"],
+[53, "An-Najm", "سُورَةُ النَّجۡمِ", 62, "Meccan", "The Star"],
+[54, "Al-Qamar", "سُورَةُ القَمَرِ", 55, "Meccan", "The Moon"],
+[55, "Ar-Rahmaan", "سُورَةُ الرَّحۡمَٰن", 78, "Medinan", "The Beneficent"],
+[56, "Al-Waaqia", "سُورَةُ الوَاقِعَةِ", 96, "Meccan", "The Inevitable"],
+[57, "Al-Hadid", "سُورَةُ الحَدِيدِ", 29, "Medinan", "The Iron"],
+[58, "Al-Mujaadila", "سُورَةُ المُجَادلَةِ", 22, "Medinan", "The Pleading Woman"],
+[59, "Al-Hashr", "سُورَةُ الحَشۡرِ", 24, "Medinan", "The Exile"],
+[60, "Al-Mumtahana", "سُورَةُ المُمۡتَحنَةِ", 13, "Medinan", "She that is to be examined"],
+[61, "As-Saff", "سُورَةُ الصَّفِّ", 14, "Medinan", "The Ranks"],
+[62, "Al-Jumu'a", "سُورَةُ الجُمُعَةِ", 11, "Medinan", "Friday"],
+[63, "Al-Munaafiqoon", "سُورَةُ المُنَافِقُونَ", 11, "Medinan", "The Hypocrites"],
+[64, "At-Taghaabun", "سُورَةُ التَّغَابُنِ", 18, "Medinan", "Mutual Disillusion"],
+[65, "At-Talaaq", "سُورَةُ الطَّلَاقِ", 12, "Medinan", "Divorce"],
+[66, "At-Tahrim", "سُورَةُ التَّحۡرِيمِ", 12, "Medinan", "The Prohibition"],
+[67, "Al-Mulk", "سُورَةُ المُلۡكِ", 30, "Meccan", "The Sovereignty"],
+[68, "Al-Qalam", "سُورَةُ القَلَمِ", 52, "Meccan", "The Pen"],
+[69, "Al-Haaqqa", "سُورَةُ الحَاقَّةِ", 52, "Meccan", "The Reality"],
+[70, "Al-Ma'aarij", "سُورَةُ المَعَارِجِ", 44, "Meccan", "The Ascending Stairways"],
+[71, "Nooh", "سُورَةُ نُوحٍ", 28, "Meccan", "Noah"],
+[72, "Al-Jinn", "سُورَةُ الجِنِّ", 28, "Meccan", "The Jinn"],
+[73, "Al-Muzzammil", "سُورَةُ المُزَّمِّلِ", 20, "Meccan", "The Enshrouded One"],
+[74, "Al-Muddaththir", "سُورَةُ المُدَّثِّرِ", 56, "Meccan", "The Cloaked One"],
+[75, "Al-Qiyaama", "سُورَةُ القِيَامَةِ", 40, "Meccan", "The Resurrection"],
+[76, "Al-Insaan", "سُورَةُ الإِنسَانِ", 31, "Medinan", "Man"],
+[77, "Al-Mursalaat", "سُورَةُ المُرۡسَلَاتِ", 50, "Meccan", "The Emissaries"],
+[78, "An-Naba", "سُورَةُ النَّبَإِ", 40, "Meccan", "The Announcement"],
+[79, "An-Naazi'aat", "سُورَةُ النَّازِعَاتِ", 46, "Meccan", "Those who drag forth"],
+[80, "Abasa", "سُورَةُ عَبَسَ", 42, "Meccan", "He frowned"],
+[81, "At-Takwir", "سُورَةُ التَّكۡوِيرِ", 29, "Meccan", "The Overthrowing"],
+[82, "Al-Infitaar", "سُورَةُ الانفِطَارِ", 19, "Meccan", "The Cleaving"],
+[83, "Al-Mutaffifin", "سُورَةُ المُطَفِّفِينَ", 36, "Meccan", "Defrauding"],
+[84, "Al-Inshiqaaq", "سُورَةُ الانشِقَاقِ", 25, "Meccan", "The Splitting Open"],
+[85, "Al-Burooj", "سُورَةُ البُرُوجِ", 22, "Meccan", "The Constellations"],
+[86, "At-Taariq", "سُورَةُ الطَّارِقِ", 17, "Meccan", "The Morning Star"],
+[87, "Al-A'laa", "سُورَةُ الأَعۡلَىٰ", 19, "Meccan", "The Most High"],
+[88, "Al-Ghaashiya", "سُورَةُ الغَاشِيَةِ", 26, "Meccan", "The Overwhelming"],
+[89, "Al-Fajr", "سُورَةُ الفَجۡرِ", 30, "Meccan", "The Dawn"],
+[90, "Al-Balad", "سُورَةُ البَلَدِ", 20, "Meccan", "The City"],
+[91, "Ash-Shams", "سُورَةُ الشَّمۡسِ", 15, "Meccan", "The Sun"],
+[92, "Al-Lail", "سُورَةُ اللَّيۡلِ", 21, "Meccan", "The Night"],
+[93, "Ad-Dhuhaa", "سُورَةُ الضُّحَىٰ", 11, "Meccan", "The Morning Hours"],
+[94, "Ash-Sharh", "سُورَةُ الشَّرۡحِ", 8, "Meccan", "The Consolation"],
+[95, "At-Tin", "سُورَةُ التِّينِ", 8, "Meccan", "The Fig"],
+[96, "Al-Alaq", "سُورَةُ العَلَقِ", 19, "Meccan", "The Clot"],
+[97, "Al-Qadr", "سُورَةُ القَدۡرِ", 5, "Meccan", "The Power, Fate"],
+[98, "Al-Bayyina", "سُورَةُ البَيِّنَةِ", 8, "Medinan", "The Evidence"],
+[99, "Az-Zalzala", "سُورَةُ الزَّلۡزَلَةِ", 8, "Medinan", "The Earthquake"],
+[100, "Al-Aadiyaat", "سُورَةُ العَادِيَاتِ", 11, "Meccan", "The Chargers"],
+[101, "Al-Qaari'a", "سُورَةُ القَارِعَةِ", 11, "Meccan", "The Calamity"],
+[102, "At-Takaathur", "سُورَةُ التَّكَاثُرِ", 8, "Meccan", "Competition"],
+[103, "Al-Asr", "سُورَةُ العَصۡرِ", 3, "Meccan", "The Declining Day, Epoch"],
+[104, "Al-Humaza", "سُورَةُ الهُمَزَةِ", 9, "Meccan", "The Traducer"],
+[105, "Al-Fil", "سُورَةُ الفِيلِ", 5, "Meccan", "The Elephant"],
+[106, "Quraish", "سُورَةُ قُرَيۡشٍ", 4, "Meccan", "Quraysh"],
+[107, "Al-Maa'un", "سُورَةُ المَاعُونِ", 7, "Meccan", "Almsgiving"],
+[108, "Al-Kawthar", "سُورَةُ الكَوۡثَرِ", 3, "Meccan", "Abundance"],
+[109, "Al-Kaafiroon", "سُورَةُ الكَافِرُونَ", 6, "Meccan", "The Disbelievers"],
+[110, "An-Nasr", "سُورَةُ النَّصۡرِ", 3, "Medinan", "Divine Support"],
+[111, "Al-Masad", "سُورَةُ المَسَدِ", 5, "Meccan", "The Palm Fibre"],
+[112, "Al-Ikhlaas", "سُورَةُ الإِخۡلَاصِ", 4, "Meccan", "Sincerity"],
+[113, "Al-Falaq", "سُورَةُ الفَلَقِ", 5, "Meccan", "The Dawn"],
+[114, "An-Naas", "سُورَةُ النَّاسِ", 6, "Meccan", "Mankind"]
+];
+var POPULAR_SURAHS=[1,18,36,55,67,112];
+var quran={reciter:"ar.alafasy",surah:null,autoNext:true};
+try{
+  var savedReciter=window.localStorage.getItem("dh-reciter");
+  if(savedReciter&&RECITERS.some(function(r){return r.id===savedReciter;}))
+    quran.reciter=savedReciter;
+  var savedAuto=window.localStorage.getItem("dh-auto-next");
+  if(savedAuto==="0")quran.autoNext=false;
+}catch(e){}
+var audio=$("quranAudio");
+var playerStatusKind="none"; /* none | loading | error */
+var seekDragging=false;
+function reciterObj(){
+  for(var i=0;i<RECITERS.length;i++)
+    if(RECITERS[i].id===quran.reciter)return RECITERS[i];
+  return RECITERS[0];
+}
+function surahObj(n){return SURAHS[n-1]||null;}
+function audioUrl(n){
+  return "https://cdn.islamic.network/quran/audio-surah/128/"+
+    quran.reciter+"/"+n+".mp3";
+}
+function fmtAudioTime(sec){
+  if(!isFinite(sec)||sec<0)sec=0;
+  sec=Math.floor(sec);
+  var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),ss=sec%60;
+  function pad(x){return(x<10?"0":"")+x;}
+  return h>0?h+":"+pad(m)+":"+pad(ss):m+":"+pad(ss);
+}
+function renderReciterSelect(){
+  var sel=$("reciterSelect");sel.textContent="";
+  RECITERS.forEach(function(r){
+    var o=document.createElement("option");o.value=r.id;
+    o.textContent=loc(r.en,r.ur);
+    sel.appendChild(o);
+  });
+  sel.value=quran.reciter;
+}
+function renderPopular(){
+  var box=$("popularChips");box.textContent="";
+  POPULAR_SURAHS.forEach(function(n){
+    var su=surahObj(n);
+    var b=document.createElement("button");b.className="chip";
+    b.textContent="▶ "+n+". "+su[1];
+    b.setAttribute("aria-pressed",quran.surah===n?"true":"false");
+    b.addEventListener("click",function(){
+      if(quran.surah===n)togglePlay();else playSurah(n);
+    });
+    box.appendChild(b);
+  });
+}
+function normSearch(x){
+  return (x||"").toLowerCase().replace(/['’\-]/g,"").replace(/\s+/g," ").trim();
+}
+function renderSurahs(){
+  var q=normSearch($("surahSearch").value);
+  var list=$("surahList");list.textContent="";var shown=0;
+  SURAHS.forEach(function(su){
+    var n=su[0];
+    if(q){
+      var hay=normSearch(n+" "+su[1]+" "+su[5])+" "+su[2];
+      if(hay.indexOf(q)===-1&&String(n)!==q)return;
+    }
+    shown++;
+    var isCurrent=quran.surah===n;
+    var isPlaying=isCurrent&&!audio.paused;
+    var row=document.createElement("button");
+    row.className="surah-row"+(isCurrent?" playing":"");
+    row.setAttribute("data-surah",n);
+    row.setAttribute("aria-label",
+      t(isPlaying?"pauseSurah":"playSurah",{name:su[1]}));
+    var num=document.createElement("span");num.className="surah-num";num.textContent=n;
+    var main=document.createElement("span");main.className="surah-main";
+    var nm=document.createElement("span");nm.className="surah-name";nm.textContent=su[1];
+    var meta=document.createElement("span");meta.className="surah-meta";
+    meta.textContent=su[5]+" • "+t("ayahs",{n:su[3]})+" • "+
+      t(su[4]==="Meccan"?"meccan":"medinan");
+    main.appendChild(nm);main.appendChild(meta);
+    var ar=document.createElement("span");ar.className="surah-ar";ar.textContent=su[2];
+    var play=document.createElement("span");play.className="surah-play";
+    play.textContent=isPlaying?"⏸":"▶";
+    row.appendChild(num);row.appendChild(main);row.appendChild(ar);row.appendChild(play);
+    row.addEventListener("click",function(){
+      if(quran.surah===n)togglePlay();else playSurah(n);
+    });
+    list.appendChild(row);
+  });
+  $("surahEmpty").style.display=shown?"none":"block";
+}
+function updateSurahRows(){
+  document.querySelectorAll(".surah-row").forEach(function(row){
+    var n=parseInt(row.getAttribute("data-surah"),10);
+    var isCurrent=quran.surah===n;
+    var isPlaying=isCurrent&&!audio.paused;
+    row.classList.toggle("playing",isCurrent);
+    row.setAttribute("aria-label",
+      t(isPlaying?"pauseSurah":"playSurah",{name:surahObj(n)[1]}));
+    var ic=row.querySelector(".surah-play");
+    if(ic)ic.textContent=isPlaying?"⏸":"▶";
+  });
+  renderPopular();
+}
+function renderPlayer(){
+  var has=quran.surah!==null;
+  $("player").classList.toggle("show",has);
+  document.body.classList.toggle("has-player",has);
+  if(!has)return;
+  var su=surahObj(quran.surah);
+  var state=audio.paused?t("nowPaused"):t("nowPlaying");
+  $("playerSurah").textContent=t("surahLabel",{n:su[0]})+" • "+su[1]+" — "+su[2];
+  $("playerReciter").textContent=loc(reciterObj().en,reciterObj().ur)+" • "+state;
+  $("playBtn").textContent=audio.paused?"▶":"⏸";
+  $("playBtn").setAttribute("aria-label",t(audio.paused?"playerPlay":"playerPause"));
+  $("prevBtn").setAttribute("aria-label",t("prevSurah"));
+  $("nextBtn").setAttribute("aria-label",t("nextSurah"));
+  $("closePlayerBtn").setAttribute("aria-label",t("closePlayer"));
+  $("seekBar").setAttribute("aria-label",t("seekAria"));
+  $("prevBtn").disabled=quran.surah<=1;
+  $("nextBtn").disabled=quran.surah>=114;
+  var st=$("playerStatus");
+  if(playerStatusKind==="loading"){
+    st.classList.add("show");
+    $("playerStatusText").textContent="⏳ "+t("loadingAudio");
+    $("retryAudioBtn").style.display="none";
+  }else if(playerStatusKind==="error"){
+    st.classList.add("show");
+    $("playerStatusText").textContent="❌ "+t("audioError");
+    $("retryAudioBtn").style.display="";
+    $("retryAudioBtn").textContent=t("retry");
+  }else{
+    st.classList.remove("show");
+  }
+  if(!seekDragging){
+    $("timeCurrent").textContent=fmtAudioTime(audio.currentTime);
+    $("timeTotal").textContent=fmtAudioTime(audio.duration);
+    $("seekBar").value=audio.duration?
+      Math.round(audio.currentTime/audio.duration*1000):0;
+  }
+}
+function setMediaSession(su){
+  try{
+    if("mediaSession" in navigator&&window.MediaMetadata){
+      navigator.mediaSession.metadata=new MediaMetadata({
+        title:su[1]+" ("+su[2]+")",
+        artist:loc(reciterObj().en,reciterObj().ur),
+        album:t("brand")+" — "+t("qQuran")
+      });
+    }
+  }catch(e){}
+}
+function startPlayback(){
+  var pr=audio.play();
+  if(pr&&pr.catch)pr.catch(function(err){
+    /* Autoplay policy / interrupted load: stay paused, not an error. */
+    if(err&&err.name!=="AbortError")playerStatusKind="none";
+    renderPlayer();updateSurahRows();
+  });
+}
+function playSurah(n,opts){
+  opts=opts||{};
+  var su=surahObj(n);if(!su)return;
+  quran.surah=n;
+  playerStatusKind="loading";
+  audio.src=audioUrl(n);
+  audio.load();
+  if(opts.preserveTime){
+    var resumeAt=opts.preserveTime;
+    var onMeta=function(){
+      audio.removeEventListener("loadedmetadata",onMeta);
+      try{audio.currentTime=Math.min(resumeAt,audio.duration||resumeAt);}catch(e){}
+    };
+    audio.addEventListener("loadedmetadata",onMeta);
+  }
+  setMediaSession(su);
+  renderPlayer();updateSurahRows();
+  if(opts.autoplay!==false)startPlayback();
+  else{playerStatusKind="none";renderPlayer();}
+}
+function togglePlay(){
+  if(quran.surah===null)return;
+  if(audio.paused){
+    if(playerStatusKind==="error"){playSurah(quran.surah);return;}
+    playerStatusKind="loading";renderPlayer();
+    startPlayback();
+  }else{
+    audio.pause();
+  }
+}
+$("playBtn").addEventListener("click",togglePlay);
+$("prevBtn").addEventListener("click",function(){
+  if(quran.surah&&quran.surah>1)playSurah(quran.surah-1);});
+$("nextBtn").addEventListener("click",function(){
+  if(quran.surah&&quran.surah<114)playSurah(quran.surah+1);});
+$("closePlayerBtn").addEventListener("click",function(){
+  audio.pause();audio.removeAttribute("src");audio.load();
+  quran.surah=null;playerStatusKind="none";
+  renderPlayer();updateSurahRows();
+});
+$("retryAudioBtn").addEventListener("click",function(){
+  if(quran.surah!==null)playSurah(quran.surah);});
+$("reciterSelect").addEventListener("change",function(){
+  quran.reciter=this.value;
+  try{window.localStorage.setItem("dh-reciter",quran.reciter);}catch(e){}
+  if(quran.surah!==null){
+    playSurah(quran.surah,{
+      preserveTime:audio.currentTime,
+      autoplay:!audio.paused
+    });
+  }else{
+    renderPlayer();
+  }
+});
+var autoNextToggle=$("autoNextToggle");
+autoNextToggle.checked=quran.autoNext;
+autoNextToggle.addEventListener("change",function(){
+  quran.autoNext=this.checked;
+  try{window.localStorage.setItem("dh-auto-next",quran.autoNext?"1":"0");}catch(e){}
+});
+$("surahSearch").addEventListener("input",renderSurahs);
+$("seekBar").addEventListener("input",function(){
+  seekDragging=true;
+  if(audio.duration){
+    $("timeCurrent").textContent=
+      fmtAudioTime(this.value/1000*audio.duration);
+  }
+});
+$("seekBar").addEventListener("change",function(){
+  if(audio.duration)audio.currentTime=this.value/1000*audio.duration;
+  seekDragging=false;renderPlayer();
+});
+audio.addEventListener("timeupdate",function(){
+  if(!seekDragging)renderPlayer();
+});
+audio.addEventListener("loadedmetadata",renderPlayer);
+audio.addEventListener("durationchange",renderPlayer);
+audio.addEventListener("playing",function(){
+  playerStatusKind="none";renderPlayer();updateSurahRows();});
+audio.addEventListener("pause",function(){
+  if(playerStatusKind==="loading")playerStatusKind="none";
+  renderPlayer();updateSurahRows();});
+audio.addEventListener("waiting",function(){
+  if(quran.surah!==null&&!audio.paused){
+    playerStatusKind="loading";renderPlayer();}});
+audio.addEventListener("canplay",function(){
+  if(playerStatusKind==="loading"&&!audio.paused)playerStatusKind="none";
+  renderPlayer();});
+audio.addEventListener("error",function(){
+  if(quran.surah!==null&&audio.getAttribute("src")){
+    playerStatusKind="error";renderPlayer();updateSurahRows();}});
+audio.addEventListener("ended",function(){
+  if(quran.autoNext&&quran.surah!==null&&quran.surah<114){
+    playSurah(quran.surah+1);
+  }else{
+    playerStatusKind="none";renderPlayer();updateSurahRows();
+  }
+});
+function renderQuranLang(){
+  renderReciterSelect();
+  renderPopular();
+  renderSurahs();
+  renderPlayer();
+}
+
 /* render our own static templates (<strong>, <br> only) without HTML parsing */
 function setRichText(el,template){
   el.textContent="";
@@ -1530,6 +2069,7 @@ function applyLang(){
   renderSteps("salahSteps",SALAH);
   renderAdhkar();
   renderNames();
+  renderQuranLang();
 }
 function setLang(next){
   lang=next;
