@@ -1,0 +1,1550 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Daily Hidayah — free Islamic web app in English and Urdu: prayer times, tasbih, duas, wudu and salah guide, adhkar and 99 Names of Allah." />
+<link rel="icon" href="data:," />
+<title>Daily Hidayah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f2e7; --bg2:#efe6d3; --card:#fffdf7; --card2:#fbf6ea;
+    --ink:#17352b; --muted:#5d7268; --line:#e3d7bd;
+    --emerald:#0b4f3a; --emerald2:#0e6b4f; --emerald-ink:#eaf6ef;
+    --gold:#c49a3f; --gold2:#e6c877; --gold-soft:#f3e5c3;
+    --shadow:0 10px 30px rgba(23,53,43,.10);
+    --nav-bg:rgba(255,253,247,.94);
+    color-scheme:light;
+  }
+  body[data-theme="dark"]{
+    --bg:#0a1f18; --bg2:#0d2a20; --card:#123126; --card2:#163a2c;
+    --ink:#eef6ef; --muted:#a9c2b4; --line:#24503e;
+    --emerald:#0e6b4f; --emerald2:#12805f; --emerald-ink:#eaf6ef;
+    --gold:#d9b45c; --gold2:#e6c877; --gold-soft:#2a3d2a;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+    --nav-bg:rgba(13,42,32,.95);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(900px 420px at 85% -80px, rgba(196,154,63,.20), transparent 60%),
+      radial-gradient(700px 380px at -10% 240px, rgba(14,107,79,.14), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55;
+    padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transition:background .3s,color .3s;
+  }
+  /* Urdu (RTL) typography — Nastaliq needs generous line-height */
+  html[dir="rtl"] body{
+    font-family:"Noto Nastaliq Urdu","Plus Jakarta Sans",system-ui,sans-serif;
+    line-height:2.05;
+  }
+  html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{line-height:1.9}
+  html[dir="rtl"] .eyebrow,html[dir="rtl"] .cat-tag,
+  html[dir="rtl"] .next-prayer .np-name,html[dir="rtl"] .badge{
+    letter-spacing:0;text-transform:none}
+  html[dir="rtl"] .bottom-nav button{font-size:12.5px}
+  html[dir="rtl"] .chip,html[dir="rtl"] .btn,html[dir="rtl"] .small-btn{line-height:1.9}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  .arabic{font-family:"Amiri",serif;direction:rtl;text-align:right;line-height:1.9}
+  .pattern{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e6c877' stroke-opacity='.28'%3E%3Cpath d='M36 6 L44 28 L66 36 L44 44 L36 66 L28 44 L6 36 L28 28 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  /* ---------- top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0 6px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--emerald2),var(--emerald));color:var(--gold2);
+    font-family:"Amiri",serif;font-size:26px;box-shadow:var(--shadow);border:1px solid rgba(230,200,119,.5)}
+  .brand h1{font-size:20px;margin:0;letter-spacing:.2px;white-space:nowrap}
+  .brand p{margin:0;font-size:12.5px;color:var(--muted)}
+  .top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .icon-btn{min-width:44px;min-height:44px;border-radius:14px;border:1px solid var(--line);
+    background:var(--card);font-size:19px;display:grid;place-items:center;box-shadow:var(--shadow)}
+  .lang-toggle{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:var(--card);box-shadow:var(--shadow)}
+  .lang-toggle button{border:none;background:transparent;min-height:44px;padding:8px 14px;
+    font-weight:800;font-size:14px;color:var(--muted)}
+  .lang-toggle button[aria-pressed="true"]{
+    background:linear-gradient(145deg,var(--emerald2),var(--emerald));color:#fff}
+  .lang-toggle button.ur-btn{font-family:"Noto Nastaliq Urdu",serif;font-size:15px;line-height:1.8}
+  /* ---------- sections ---------- */
+  section.page{display:none;animation:fade .28s ease}
+  section.page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){section.page{animation:none}html{scroll-behavior:auto}}
+  .hero{margin-top:14px;border-radius:26px;padding:26px 22px;color:var(--emerald-ink);
+    background:linear-gradient(150deg,#0e6b4f 0%,#0b4f3a 55%,#083c2d 100%);
+    border:1px solid rgba(230,200,119,.45);box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e6c877' stroke-opacity='.16'%3E%3Cpath d='M36 6 L44 28 L66 36 L44 44 L36 66 L28 44 L6 36 L28 28 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");}
+  .hero>*{position:relative;z-index:1}
+  .hero .salam{font-family:"Amiri",serif;font-size:clamp(26px,6vw,38px);line-height:1.6;margin:0;color:#fff;
+    direction:inherit;text-align:start}
+  .hero .sub{margin:6px 0 0;color:#cfe8d8;font-size:15px;max-width:560px}
+  .date-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;
+    background:rgba(255,255,255,.12);border:1px solid rgba(230,200,119,.45);color:#fdf6e0}
+  .next-prayer{margin-top:18px;background:rgba(255,255,255,.10);border:1px solid rgba(230,200,119,.4);
+    border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between}
+  .next-prayer .np-name{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold2);font-weight:700}
+  .next-prayer .np-time{font-size:26px;font-weight:800;color:#fff;line-height:1.5}
+  .next-prayer .np-count{font-size:14px;color:#d9efe0;font-variant-numeric:tabular-nums}
+  .grid{display:grid;gap:14px;margin-top:16px}
+  @media(min-width:760px){.grid.cols2{grid-template-columns:1fr 1fr}.grid.cols3{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+  .card h2,.card h3{margin:0 0 8px}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+  .reminder-ar{font-size:clamp(24px,5.4vw,32px);color:var(--emerald);margin:4px 0}
+  body[data-theme="dark"] .reminder-ar{color:var(--gold2)}
+  .muted{color:var(--muted)}
+  .source{font-size:13px;color:var(--muted);font-weight:600}
+  .quick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+  @media(min-width:760px){.quick{grid-template-columns:repeat(4,1fr)}}
+  .quick button{text-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:16px;min-height:104px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+  .quick button:hover{border-color:var(--gold)}
+  .quick .q-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+    background:var(--gold-soft);color:var(--emerald)}
+  body[data-theme="dark"] .quick .q-ic{color:var(--gold2)}
+  .quick strong{font-size:15.5px}
+  .quick span{font-size:12.5px;color:var(--muted);line-height:1.5}
+  html[dir="rtl"] .quick span{line-height:1.9}
+  .sec-head{margin:22px 0 4px}
+  .sec-head h2{margin:0;font-size:clamp(24px,5vw,32px)}
+  .sec-head p{margin:4px 0 0;color:var(--muted)}
+  /* ---------- prayer ---------- */
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn{min-height:46px;padding:10px 18px;border-radius:14px;border:1px solid var(--line);
+    background:var(--card);font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px}
+  .btn.primary{background:linear-gradient(145deg,var(--emerald2),var(--emerald));color:#fff;border-color:transparent}
+  .btn.gold{background:linear-gradient(145deg,#d9b45c,var(--gold));color:#2c2103;border-color:transparent}
+  .btn:active{transform:scale(.98)}
+  .field{display:flex;flex-direction:column;gap:5px;flex:1 1 150px}
+  .field label{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .field input,.field select{min-height:46px;padding:10px 13px;border-radius:13px;border:1px solid var(--line);background:var(--card2)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card);font-weight:600;font-size:13.5px}
+  .chip[aria-pressed="true"]{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+  .prayer-list{margin-top:16px;display:grid;gap:10px}
+  @media(min-width:760px){.prayer-list{grid-template-columns:repeat(3,1fr)}}
+  .prayer-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 18px;box-shadow:var(--shadow)}
+  .prayer-row .p-name{font-weight:800;font-size:16.5px}
+  .prayer-row .p-ar{font-family:"Amiri",serif;color:var(--muted);font-size:17px;line-height:1.7}
+  .prayer-row .p-time{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;
+    direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+  .prayer-row.next{border-color:var(--gold);background:linear-gradient(145deg,var(--card),var(--gold-soft))}
+  .badge{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+    background:var(--gold);color:#2c2103;border-radius:999px;padding:3px 9px;margin-inline-start:8px;vertical-align:2px}
+  .status{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--card2);
+    border:1px dashed var(--gold);font-size:14.5px}
+  .status.error{border-color:#c0392b}
+  .spinner{display:inline-block;width:16px;height:16px;border:3px solid var(--gold-soft);
+    border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-3px;margin-inline-end:8px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  /* ---------- tasbih ---------- */
+  .tasbih-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:10px}
+  .dhikr-ar{font-size:clamp(34px,9vw,52px);color:var(--emerald);margin:6px 0 0;text-align:center}
+  body[data-theme="dark"] .dhikr-ar{color:var(--gold2)}
+  .dhikr-en{font-weight:700;font-size:17px;margin:2px 0 0}
+  .dhikr-mean{color:var(--muted);font-size:14px;margin:2px 0 14px}
+  .ring-btn{position:relative;width:min(272px,78vw);aspect-ratio:1;border-radius:50%;border:none;
+    background:radial-gradient(circle at 50% 38%,var(--card2),var(--card));
+    box-shadow:var(--shadow),inset 0 0 0 1px var(--line);display:grid;place-items:center;padding:0}
+  .ring-btn:active{transform:scale(.985)}
+  .ring-btn svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+  .ring-btn .track{fill:none;stroke:var(--gold-soft);stroke-width:10}
+  .ring-btn .prog{fill:none;stroke:var(--gold);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .25s ease}
+  .count-num{font-size:76px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--emerald);
+    direction:ltr;unicode-bidi:isolate}
+  body[data-theme="dark"] .count-num{color:#fff}
+  .count-of{color:var(--muted);font-weight:700;font-size:14px;margin-top:4px}
+  .tap-hint{color:var(--muted);font-size:13.5px;margin-top:14px}
+  .done-msg{margin-top:12px;padding:12px 18px;border-radius:16px;background:var(--gold-soft);
+    border:1px solid var(--gold);font-weight:700;display:none}
+  .done-msg.show{display:block}
+  .center-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+  .custom-target{display:flex;gap:8px;align-items:center}
+  .custom-target input{width:96px;min-height:46px;padding:10px 12px;border-radius:13px;
+    border:1px solid var(--line);background:var(--card2);text-align:center;font-weight:700}
+  /* ---------- duas ---------- */
+  .search{width:100%;min-height:52px;padding:13px 17px;border-radius:16px;border:1px solid var(--line);
+    background:var(--card);box-shadow:var(--shadow);font-size:16px;margin-top:14px}
+  .dua-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+  .dua-card h3{margin:0;font-size:17px}
+  .dua-ar{font-size:clamp(23px,5.6vw,30px);color:var(--emerald);margin:10px 0 4px}
+  body[data-theme="dark"] .dua-ar{color:var(--gold2)}
+  .dua-trans{font-style:italic;color:var(--ink);margin:6px 0;direction:ltr;text-align:start}
+  html[dir="rtl"] .dua-trans{text-align:right}
+  .dua-mean{color:var(--muted);margin:6px 0}
+  .dua-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .small-btn{min-height:42px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card2);font-weight:700;font-size:13.5px}
+  .cat-tag{font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--gold)}
+  /* ---------- guide ---------- */
+  .seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .guide-panel{display:none;margin-top:16px}
+  .guide-panel.active{display:block}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  @media(min-width:760px){.steps{grid-template-columns:1fr 1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);
+    display:flex;gap:14px}
+  .step-num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(145deg,var(--emerald2),var(--emerald));color:var(--gold2);font-weight:800}
+  .step h3{margin:2px 0 4px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+  .step .arabic{font-size:20px;color:var(--emerald);margin-top:6px;text-align:start}
+  body[data-theme="dark"] .step .arabic{color:var(--gold2)}
+  .adhkar-item{width:100%;text-align:start;display:flex;align-items:center;gap:14px;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 17px;box-shadow:var(--shadow);min-height:64px}
+  .adhkar-item .box{flex:0 0 auto;width:30px;height:30px;border-radius:9px;border:2px solid var(--gold);
+    display:grid;place-items:center;color:#fff;font-weight:800}
+  .adhkar-item.done .box{background:var(--emerald2);border-color:var(--emerald2)}
+  .adhkar-item.done .a-title{text-decoration:line-through;color:var(--muted)}
+  .adhkar-item .a-title{font-weight:700}
+  .adhkar-item .a-sub{font-size:13px;color:var(--muted)}
+  .adhkar-item .a-count{margin-inline-start:auto;font-weight:800;color:var(--gold);white-space:nowrap;
+    direction:ltr;unicode-bidi:isolate}
+  .names-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+  .name-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow)}
+  .name-card .n-num{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.6px}
+  html[dir="rtl"] .name-card .n-num{letter-spacing:0}
+  .name-card .n-name{font-weight:800;font-size:15px;margin:2px 0}
+  html[dir="rtl"] .name-card .n-name{font-size:17px}
+  .name-card .n-mean{font-size:12.5px;color:var(--muted);line-height:1.5}
+  html[dir="rtl"] .name-card .n-mean{line-height:1.95;font-size:13px}
+  /* ---------- install / footer ---------- */
+  .install{margin-top:18px;border-radius:24px;padding:22px;color:var(--emerald-ink);
+    background:linear-gradient(150deg,#0e6b4f,#083c2d);border:1px solid rgba(230,200,119,.45);box-shadow:var(--shadow)}
+  .install h2{margin:0 0 6px;color:#fff;font-size:20px}
+  .install p{margin:6px 0;color:#d9efe0;font-size:14.5px}
+  .install strong{color:var(--gold2)}
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:13.5px;padding:0 10px}
+  footer .f-brand{font-family:"Amiri",serif;font-size:22px;color:var(--emerald)}
+  html[dir="rtl"] footer .f-brand{font-family:"Noto Nastaliq Urdu",serif}
+  body[data-theme="dark"] footer .f-brand{color:var(--gold2)}
+  /* ---------- bottom nav ---------- */
+  .bottom-nav{position:fixed;left:50%;transform:translateX(-50%);z-index:50;
+    bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width:min(560px,calc(100% - 20px));
+    background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 36px rgba(0,0,0,.20);
+    display:grid;grid-template-columns:repeat(5,1fr);padding:8px}
+  .bottom-nav button{border:none;background:transparent;border-radius:17px;min-height:56px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-size:11.5px;font-weight:700;color:var(--muted);padding:6px 2px}
+  .bottom-nav button .n-ic{font-size:21px;line-height:1}
+  .bottom-nav button[aria-current="page"]{background:linear-gradient(145deg,var(--emerald2),var(--emerald));color:#fff}
+  .toast{position:fixed;left:50%;transform:translate(-50%,20px);z-index:60;opacity:0;pointer-events:none;
+    bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:var(--emerald);color:#fff;font-weight:700;font-size:14px;text-align:center;
+    max-width:calc(100% - 32px);
+    padding:12px 20px;border-radius:999px;box-shadow:var(--shadow);transition:.25s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media(max-width:480px){
+    .brand p{display:none}.count-num{font-size:64px}
+    .brand h1{font-size:17px}.brand-mark{width:40px;height:40px;font-size:22px}
+    .lang-toggle button{padding:8px 10px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">☪</div>
+      <div>
+        <h1 data-i18n="brand">Daily Hidayah</h1>
+        <p data-i18n="tagline">Free Islamic reminders for everyone</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="lang-toggle" role="group" aria-label="Language / زبان">
+        <button id="langEn" aria-pressed="true">EN</button>
+        <button id="langUr" class="ur-btn" aria-pressed="false">اردو</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" data-i18n-aria="themeAria" aria-label="Toggle dark mode" title="Dark / light mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- ================= HOME ================= -->
+  <section class="page active" id="page-home" aria-label="Home">
+    <div class="hero">
+      <p class="salam arabic">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
+      <p class="sub" data-i18n="heroSub">Assalamu alaikum! Prayer times, tasbih, duas and a namaz guide — everything in one place, completely free.</p>
+      <div class="date-row">
+        <span class="pill" id="gregDate">—</span>
+        <span class="pill" id="hijriDate">—</span>
+      </div>
+      <div class="next-prayer" id="homeNext">
+        <div>
+          <div class="np-name" data-i18n="nextPrayer">Next Prayer</div>
+          <div class="np-time" id="homeNextName">Loading…</div>
+        </div>
+        <div class="np-count" id="homeNextCount">Loading prayer times…</div>
+      </div>
+    </div>
+
+    <div class="grid cols2">
+      <article class="card">
+        <p class="eyebrow" data-i18n="reminderTitle">Reminder of the Day</p>
+        <p class="arabic reminder-ar" id="reminderAr"></p>
+        <p id="reminderText" style="margin:6px 0"></p>
+        <p class="source" id="reminderSource"></p>
+      </article>
+      <article class="card">
+        <p class="eyebrow" data-i18n="duaDayTitle">Dua of the Day</p>
+        <h3 id="dailyDuaTitle" style="font-size:17px"></h3>
+        <p class="arabic dua-ar" id="dailyDuaAr"></p>
+        <p class="dua-mean" id="dailyDuaMean"></p>
+        <p class="source" id="dailyDuaSource"></p>
+        <div class="dua-actions">
+          <button class="small-btn" id="dailyDuaCopy" data-i18n="copyDua">📋 Copy dua</button>
+          <button class="small-btn" data-go="duas" data-i18n="allDuas">All duas →</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="quick" role="navigation" aria-label="Quick access">
+      <button data-go="prayer"><span class="q-ic">🕌</span><strong data-i18n="qPrayer">Prayer Times</strong><span data-i18n="qPrayerSub">Namaz times for your own city</span></button>
+      <button data-go="tasbih"><span class="q-ic">📿</span><strong data-i18n="qTasbih">Tasbih</strong><span data-i18n="qTasbihSub">Digital counter — SubhanAllah, Alhamdulillah…</span></button>
+      <button data-go="duas"><span class="q-ic">🤲</span><strong data-i18n="qDuas">Duas</strong><span data-i18n="qDuasSub">Morning, evening, rizq, hardship and many more duas</span></button>
+      <button data-go="guide"><span class="q-ic">📖</span><strong data-i18n="qGuide">Namaz Guide</strong><span data-i18n="qGuideSub">How to perform wudu and salah, step by step</span></button>
+    </div>
+
+    <div class="install pattern">
+      <h2 data-i18n="installTitle">📱 Use it like an app — completely free</h2>
+      <p data-i18n-html="installAndroid"><strong>Android (Chrome):</strong> tap the <strong>⋮ menu</strong> at the top right → select <strong>“Add to Home screen”</strong>.</p>
+      <p data-i18n-html="installIphone"><strong>iPhone (Safari):</strong> tap the <strong>Share</strong> button at the bottom → select <strong>“Add to Home Screen”</strong>.</p>
+      <p data-i18n="installNote">Daily Hidayah will then open on your phone like an app. No download, no payment.</p>
+    </div>
+  </section>
+
+  <!-- ================= PRAYER ================= -->
+  <section class="page" id="page-prayer" aria-label="Prayer times">
+    <div class="sec-head">
+      <h2 data-i18n="prayerTitle">🕌 Prayer Times</h2>
+      <p data-i18n="prayerSub">Use your location or pick a city. Times come from the Aladhan API.</p>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="controls" style="margin-top:0">
+        <button class="btn primary" id="geoBtn" data-i18n="geoBtn">📍 Use My Location</button>
+      </div>
+      <div class="controls">
+        <div class="field"><label for="cityInput" data-i18n="cityLabel">City</label><input id="cityInput" type="text" data-i18n-ph="cityPh" placeholder="e.g. Karachi" autocomplete="off"></div>
+        <div class="field"><label for="countryInput" data-i18n="countryLabel">Country</label><input id="countryInput" type="text" data-i18n-ph="countryPh" placeholder="e.g. Pakistan" autocomplete="off"></div>
+        <div class="field"><label for="methodSelect" data-i18n="methodLabel">Calculation Method</label>
+          <select id="methodSelect">
+            <option value="1" data-i18n="method1">University of Islamic Sciences, Karachi</option>
+            <option value="3" data-i18n="method3">Muslim World League</option>
+            <option value="4" data-i18n="method4">Umm Al-Qura, Makkah</option>
+            <option value="2" data-i18n="method2">ISNA (North America)</option>
+            <option value="5" data-i18n="method5">Egyptian General Authority</option>
+            <option value="8" data-i18n="method8">Gulf Region</option>
+            <option value="13" data-i18n="method13">Diyanet, Turkey</option>
+            <option value="11" data-i18n="method11">Majlis Ugama Islam, Singapore</option>
+          </select>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn gold" id="searchCityBtn" data-i18n="searchTimes">Search Prayer Times</button>
+      </div>
+      <div class="chips" id="presetChips" aria-label="Preset cities"></div>
+      <div class="status" id="prayerStatus" role="status" aria-live="polite">Pick a city or allow location.</div>
+    </div>
+
+    <div class="next-prayer" id="prayerNext" style="display:none;background:linear-gradient(150deg,#0e6b4f,#083c2d);border-radius:20px">
+      <div>
+        <div class="np-name" data-i18n="nextPrayer">Next Prayer</div>
+        <div class="np-time" id="prayerNextName">—</div>
+      </div>
+      <div class="np-count" id="prayerNextCount">—</div>
+    </div>
+
+    <div class="prayer-list" id="prayerList"></div>
+
+    <p class="muted" style="margin-top:16px;font-size:14px" data-i18n-html="prayerNote">⚠️ <strong>Note:</strong> Prayer times depend on the calculation method and location. Always confirm with your <strong>local masjid</strong>.</p>
+  </section>
+
+  <!-- ================= TASBIH ================= -->
+  <section class="page" id="page-tasbih" aria-label="Tasbih counter">
+    <div class="sec-head">
+      <h2 data-i18n="tasbihTitle">📿 Digital Tasbih</h2>
+      <p data-i18n="tasbihSub">Choose a dhikr, set a target, and keep tapping the big circle.</p>
+    </div>
+
+    <div class="chips" id="dhikrChips" aria-label="Choose dhikr"></div>
+
+    <div class="tasbih-wrap">
+      <p class="arabic dhikr-ar" id="dhikrAr"></p>
+      <p class="dhikr-en" id="dhikrEn"></p>
+      <p class="dhikr-mean" id="dhikrMean"></p>
+
+      <button class="ring-btn" id="tapBtn" data-i18n-aria="tapAria" aria-label="Tap to count">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="track" cx="100" cy="100" r="90"></circle>
+          <circle class="prog" id="ringProg" cx="100" cy="100" r="90"></circle>
+        </svg>
+        <span>
+          <span class="count-num" id="countNum">0</span>
+          <span class="count-of" id="countOf" style="display:block">of 33</span>
+        </span>
+      </button>
+      <p class="tap-hint" data-i18n="tapHint">Tap the circle — every tap adds to the count (your phone will also vibrate, if supported).</p>
+      <div class="done-msg" id="doneMsg" role="status" data-i18n="doneMsg">🎉 MashAllah! Target complete. May Allah accept it. Ameen.</div>
+
+      <div class="chips" id="targetChips" aria-label="Choose target" style="justify-content:center"></div>
+      <div class="center-row">
+        <div class="custom-target">
+          <input id="customTarget" type="number" min="1" max="100000" data-i18n-ph="customPh" placeholder="Custom" data-i18n-aria="customAria" aria-label="Custom target">
+          <button class="btn" id="customTargetBtn" data-i18n="setBtn">Set</button>
+        </div>
+        <button class="btn" id="resetBtn" data-i18n="resetBtn">↺ Reset</button>
+        <button class="btn" id="undoBtn" data-i18n="undoBtn">−1 Undo</button>
+      </div>
+      <p class="muted" id="roundsInfo" style="font-size:13.5px"></p>
+    </div>
+  </section>
+
+  <!-- ================= DUAS ================= -->
+  <section class="page" id="page-duas" aria-label="Duas">
+    <div class="sec-head">
+      <h2 data-i18n="duasTitle">🤲 Duas</h2>
+      <p data-i18n="duasSub">Authentic duas — with Arabic, transliteration, meaning and reference.</p>
+    </div>
+    <input class="search" id="duaSearch" type="search" data-i18n-ph="duaSearchPh" placeholder="🔍 Search duas… (e.g. rizq, parents, anxiety)" data-i18n-aria="duaSearchAria" aria-label="Search duas">
+    <div class="chips" id="duaCats" aria-label="Dua categories"></div>
+    <div class="grid cols2" id="duaList"></div>
+    <p class="muted" id="duaEmpty" style="display:none;margin-top:18px" data-i18n="duaEmpty">No dua found. Try another word.</p>
+  </section>
+
+  <!-- ================= GUIDE ================= -->
+  <section class="page" id="page-guide" aria-label="Wudu and salah guide">
+    <div class="sec-head">
+      <h2 data-i18n="guideTitle">📖 Namaz Guide</h2>
+      <p data-i18n="guideSub">Wudu, salah, morning &amp; evening adhkar and the 99 Names of Allah — in simple words.</p>
+    </div>
+
+    <div class="seg" id="guideSeg" role="tablist" aria-label="Guide sections">
+      <button class="chip" data-guide="wudu" aria-pressed="true" data-i18n="segWudu">💧 Wudu</button>
+      <button class="chip" data-guide="salah" aria-pressed="false" data-i18n="segSalah">🕌 Salah</button>
+      <button class="chip" data-guide="adhkar" aria-pressed="false" data-i18n="segAdhkar">🌅 Adhkar</button>
+      <button class="chip" data-guide="names" aria-pressed="false" data-i18n="segNames">✨ 99 Names</button>
+    </div>
+
+    <div class="guide-panel active" id="guide-wudu">
+      <p class="muted" data-i18n-html="wuduIntro">Say <strong>Bismillah</strong> before wudu. Wash every part well; no spot should stay dry.</p>
+      <ol class="steps" id="wuduSteps"></ol>
+      <div class="card" style="margin-top:14px">
+        <p class="eyebrow" data-i18n="wuduDuaTitle">Dua after wudu</p>
+        <p class="arabic dua-ar">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</p>
+        <p class="dua-trans">Ashhadu an la ilaha illallahu wahdahu la sharika lah, wa ashhadu anna Muhammadan abduhu wa rasuluh.</p>
+        <p class="dua-mean" data-i18n="wuduDuaMean">“I bear witness that none has the right to be worshipped except Allah, alone without partner, and that Muhammad ﷺ is His servant and Messenger.”</p>
+        <p class="source" id="wuduDuaSource">Reference: Sahih Muslim 234</p>
+      </div>
+    </div>
+
+    <div class="guide-panel" id="guide-salah">
+      <p class="muted" data-i18n="salahIntro">Stand facing the Qibla. These are the basic steps of one rak'ah — the number of rak'ahs differs in each prayer (Fajr 2, Dhuhr 4, Asr 4, Maghrib 3, Isha 4 fard).</p>
+      <ol class="steps" id="salahSteps"></ol>
+      <p class="muted" style="margin-top:14px;font-size:14px" data-i18n="salahNote">Note: Some details may differ according to madhab. Please confirm with your local scholar or masjid.</p>
+    </div>
+
+    <div class="guide-panel" id="guide-adhkar">
+      <div class="chips" id="adhkarToggle" style="margin-top:0">
+        <button class="chip" data-adhkar="morning" aria-pressed="true" data-i18n="adhkarMorning">🌅 Morning Adhkar</button>
+        <button class="chip" data-adhkar="evening" aria-pressed="false" data-i18n="adhkarEvening">🌙 Evening Adhkar</button>
+      </div>
+      <p class="muted" id="adhkarProgress" style="margin:12px 0"></p>
+      <div class="grid" id="adhkarList" style="margin-top:0"></div>
+      <div class="center-row" style="justify-content:flex-start">
+        <button class="btn" id="adhkarReset" data-i18n="adhkarReset">↺ Reset List</button>
+      </div>
+    </div>
+
+    <div class="guide-panel" id="guide-names">
+      <p class="muted" data-i18n="namesIntro">The 99 Names of Allah (Asma ul-Husna) and their meanings. Memorise a few names every day and call upon Allah by them.</p>
+      <input class="search" id="nameSearch" type="search" data-i18n-ph="nameSearchPh" placeholder="🔍 Search a name… (e.g. Rahman, Provider)" data-i18n-aria="nameSearchAria" aria-label="Search 99 names">
+      <div class="names-grid" id="namesGrid"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-brand" data-i18n="brand">Daily Hidayah</div>
+    <p data-i18n-html="footerText">Free for everyone, worldwide 🌍 — no login, no payment.<br>Always verify prayer times with your local masjid.</p>
+  </footer>
+</div>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <button data-go="home" aria-current="page"><span class="n-ic">🏠</span><span data-i18n="navHome">Home</span></button>
+  <button data-go="prayer"><span class="n-ic">🕌</span><span data-i18n="navPrayer">Prayer</span></button>
+  <button data-go="tasbih"><span class="n-ic">📿</span><span data-i18n="navTasbih">Tasbih</span></button>
+  <button data-go="duas"><span class="n-ic">🤲</span><span data-i18n="navDuas">Duas</span></button>
+  <button data-go="guide"><span class="n-ic">📖</span><span data-i18n="navGuide">Guide</span></button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200);}
+
+/* ================= i18n ================= */
+var T={
+en:{
+  brand:"Daily Hidayah", tagline:"Free Islamic reminders for everyone",
+  themeAria:"Toggle dark mode",
+  heroSub:"Assalamu alaikum! Prayer times, tasbih, duas and a namaz guide — everything in one place, completely free.",
+  nextPrayer:"Next Prayer", loading:"Loading…", loadingTimes:"Loading prayer times…",
+  pickCityHome:"Pick a city in the Prayer tab",
+  reminderTitle:"Reminder of the Day", duaDayTitle:"Dua of the Day",
+  copyDua:"📋 Copy dua", allDuas:"All duas →", reference:"Reference: ",
+  qPrayer:"Prayer Times", qPrayerSub:"Namaz times for your own city",
+  qTasbih:"Tasbih", qTasbihSub:"Digital counter — SubhanAllah, Alhamdulillah…",
+  qDuas:"Duas", qDuasSub:"Morning, evening, rizq, hardship and many more duas",
+  qGuide:"Namaz Guide", qGuideSub:"How to perform wudu and salah, step by step",
+  installTitle:"📱 Use it like an app — completely free",
+  installAndroid:"<strong>Android (Chrome):</strong> tap the <strong>⋮ menu</strong> at the top right → select <strong>“Add to Home screen”</strong>.",
+  installIphone:"<strong>iPhone (Safari):</strong> tap the <strong>Share</strong> button at the bottom → select <strong>“Add to Home Screen”</strong>.",
+  installNote:"Daily Hidayah will then open on your phone like an app. No download, no payment.",
+  prayerTitle:"🕌 Prayer Times",
+  prayerSub:"Use your location or pick a city. Times come from the Aladhan API.",
+  geoBtn:"📍 Use My Location", cityLabel:"City", countryLabel:"Country",
+  cityPh:"e.g. Karachi", countryPh:"e.g. Pakistan", methodLabel:"Calculation Method",
+  method1:"University of Islamic Sciences, Karachi", method3:"Muslim World League",
+  method4:"Umm Al-Qura, Makkah", method2:"ISNA (North America)",
+  method5:"Egyptian General Authority", method8:"Gulf Region",
+  method13:"Diyanet, Turkey", method11:"Majlis Ugama Islam, Singapore",
+  searchTimes:"Search Prayer Times",
+  prayerNote:"⚠️ <strong>Note:</strong> Prayer times depend on the calculation method and location. Always confirm with your <strong>local masjid</strong>.",
+  statusPick:"Pick a city or allow location.",
+  statusLoading:"Loading prayer times for {label}…",
+  statusLoaded:"✅ Prayer times loaded for {label}{tz}. Please confirm with your local masjid.",
+  statusTz:" (Timezone: {tz})",
+  statusError:"❌ Prayer times could not be loaded. Check your internet, make sure the city name is correct, then try again.",
+  retry:"↺ Retry",
+  statusCityCountry:"⚠️ Enter both city and country — e.g. Karachi, Pakistan.",
+  statusGeoUnsupported:"❌ Location is not supported in this browser. Please type your city manually.",
+  statusGeoWait:"Finding your location… please allow permission.",
+  statusGeoDenied:"❌ Location permission was not granted. No problem — pick a city below or type it manually.",
+  yourLocation:"Your location", nextBadge:"Next", tomorrow:" (tomorrow)",
+  remaining:"⏳ {diff} remaining — {label}",
+  tasbihTitle:"📿 Digital Tasbih",
+  tasbihSub:"Choose a dhikr, set a target, and keep tapping the big circle.",
+  tapAria:"Tap to count",
+  tapHint:"Tap the circle — every tap adds to the count (your phone will also vibrate, if supported).",
+  doneMsg:"🎉 MashAllah! Target complete. May Allah accept it. Ameen.",
+  customPh:"Custom", customAria:"Custom target", setBtn:"Set",
+  resetBtn:"↺ Reset", undoBtn:"−1 Undo",
+  ofTarget:"of {n}", targetChip:"Target {n}",
+  roundsInfo:"{n} round(s) of this dhikr completed. MashAllah!",
+  toastTargetBad:"Enter a valid target (1 or more)",
+  toastTargetSet:"🎯 Target {n} set",
+  toastTargetDone:"🎉 Target complete! May Allah accept it",
+  toastReset:"↺ Tasbih reset",
+  duasTitle:"🤲 Duas",
+  duasSub:"Authentic duas — with Arabic, transliteration, meaning and reference.",
+  duaSearchPh:"🔍 Search duas… (e.g. rizq, parents, anxiety)", duaSearchAria:"Search duas",
+  duaEmpty:"No dua found. Try another word.",
+  copyBtn:"📋 Copy", shareBtn:"↗ Share",
+  toastCopied:"📋 Copied!", toastCopyFail:"Could not copy",
+  guideTitle:"📖 Namaz Guide",
+  guideSub:"Wudu, salah, morning & evening adhkar and the 99 Names of Allah — in simple words.",
+  segWudu:"💧 Wudu", segSalah:"🕌 Salah", segAdhkar:"🌅 Adhkar", segNames:"✨ 99 Names",
+  wuduIntro:"Say <strong>Bismillah</strong> before wudu. Wash every part well; no spot should stay dry.",
+  wuduDuaTitle:"Dua after wudu",
+  wuduDuaMean:"“I bear witness that none has the right to be worshipped except Allah, alone without partner, and that Muhammad ﷺ is His servant and Messenger.”",
+  salahIntro:"Stand facing the Qibla. These are the basic steps of one rak'ah — the number of rak'ahs differs in each prayer (Fajr 2, Dhuhr 4, Asr 4, Maghrib 3, Isha 4 fard).",
+  salahNote:"Note: Some details may differ according to madhab. Please confirm with your local scholar or masjid.",
+  adhkarMorning:"🌅 Morning Adhkar", adhkarEvening:"🌙 Evening Adhkar",
+  adhkarReset:"↺ Reset List",
+  adhkarProgress:"{mode} adhkar: {done} / {total} complete{tail}",
+  adhkarAllDone:" — MashAllah, all complete! 🎉",
+  adhkarTapHint:" — tap an item to mark it done.",
+  toastAdhkarReset:"↺ Adhkar list reset",
+  namesIntro:"The 99 Names of Allah (Asma ul-Husna) and their meanings. Memorise a few names every day and call upon Allah by them.",
+  nameSearchPh:"🔍 Search a name… (e.g. Rahman, Provider)", nameSearchAria:"Search 99 names",
+  nameNo:"No. {n}",
+  footerText:"Free for everyone, worldwide 🌍 — no login, no payment.<br>Always verify prayer times with your local masjid.",
+  navHome:"Home", navPrayer:"Prayer", navTasbih:"Tasbih", navDuas:"Duas", navGuide:"Guide"
+},
+ur:{
+  brand:"ڈیلی ہدایہ", tagline:"سب کے لیے مفت اسلامی یاد دہانیاں",
+  themeAria:"ڈارک موڈ تبدیل کریں",
+  heroSub:"السلام علیکم! نماز کے اوقات، تسبیح، دعائیں اور نماز کی رہنمائی — سب کچھ ایک ہی جگہ، بالکل مفت۔",
+  nextPrayer:"اگلی نماز", loading:"لوڈ ہو رہا ہے…", loadingTimes:"نماز کے اوقات لوڈ ہو رہے ہیں…",
+  pickCityHome:"نماز والے سیکشن میں شہر منتخب کریں",
+  reminderTitle:"آج کی یاد دہانی", duaDayTitle:"آج کی دعا",
+  copyDua:"📋 دعا کاپی کریں", allDuas:"تمام دعائیں ←", reference:"حوالہ: ",
+  qPrayer:"نماز کے اوقات", qPrayerSub:"اپنے شہر کے مطابق نماز کے اوقات",
+  qTasbih:"تسبیح", qTasbihSub:"ڈیجیٹل کاؤنٹر — سبحان اللہ، الحمد للہ…",
+  qDuas:"دعائیں", qDuasSub:"صبح، شام، رزق، پریشانی اور بہت سی دعائیں",
+  qGuide:"نماز گائیڈ", qGuideSub:"وضو اور نماز کا طریقہ، مرحلہ وار",
+  installTitle:"📱 ایپ کی طرح استعمال کریں — بالکل مفت",
+  installAndroid:"<strong>اینڈرائیڈ (کروم):</strong> اوپر دائیں جانب <strong>⋮ مینو</strong> دبائیں ← <strong>”Add to Home screen“</strong> منتخب کریں۔",
+  installIphone:"<strong>آئی فون (سفاری):</strong> نیچے <strong>Share</strong> بٹن دبائیں ← <strong>”Add to Home Screen“</strong> منتخب کریں۔",
+  installNote:"پھر ڈیلی ہدایہ آپ کے فون پر ایپ کی طرح کھلے گی۔ نہ ڈاؤن لوڈ، نہ ادائیگی۔",
+  prayerTitle:"🕌 نماز کے اوقات",
+  prayerSub:"اپنی لوکیشن استعمال کریں یا شہر منتخب کریں۔ اوقات الاذان (Aladhan) API سے آتے ہیں۔",
+  geoBtn:"📍 میری لوکیشن استعمال کریں", cityLabel:"شہر", countryLabel:"ملک",
+  cityPh:"مثلاً Karachi", countryPh:"مثلاً Pakistan", methodLabel:"حسابی طریقہ",
+  method1:"جامعہ علومِ اسلامیہ، کراچی", method3:"رابطہ عالمِ اسلامی (مسلم ورلڈ لیگ)",
+  method4:"ام القریٰ، مکہ مکرمہ", method2:"اسنا (شمالی امریکہ)",
+  method5:"مصری جنرل اتھارٹی", method8:"خلیجی خطہ",
+  method13:"دیانت، ترکی", method11:"مجلس علماء اسلام، سنگاپور",
+  searchTimes:"اوقات تلاش کریں",
+  prayerNote:"⚠️ <strong>نوٹ:</strong> نماز کے اوقات حسابی طریقے اور مقام پر منحصر ہیں۔ ہمیشہ اپنی <strong>مقامی مسجد</strong> کے وقت سے تصدیق کر لیں۔",
+  statusPick:"شہر منتخب کریں یا لوکیشن کی اجازت دیں۔",
+  statusLoading:"{label} کے نماز کے اوقات لوڈ ہو رہے ہیں…",
+  statusLoaded:"✅ {label} کے نماز کے اوقات لوڈ ہو گئے{tz}۔ مقامی مسجد سے تصدیق کر لیں۔",
+  statusTz:" (ٹائم زون: {tz})",
+  statusError:"❌ نماز کے اوقات لوڈ نہیں ہو سکے۔ انٹرنیٹ چیک کریں، شہر کا نام درست لکھیں، پھر دوبارہ کوشش کریں۔",
+  retry:"↺ دوبارہ کوشش",
+  statusCityCountry:"⚠️ شہر اور ملک دونوں لکھیں — مثلاً Karachi, Pakistan۔",
+  statusGeoUnsupported:"❌ اس براؤزر میں لوکیشن سپورٹ نہیں۔ شہر خود لکھیں۔",
+  statusGeoWait:"لوکیشن مل رہی ہے… اجازت دیں۔",
+  statusGeoDenied:"❌ لوکیشن کی اجازت نہیں ملی۔ کوئی بات نہیں — نیچے شہر منتخب کر لیں یا خود لکھیں۔",
+  yourLocation:"آپ کی لوکیشن", nextBadge:"اگلی", tomorrow:" (کل)",
+  remaining:"⏳ {diff} باقی — {label}",
+  tasbihTitle:"📿 ڈیجیٹل تسبیح",
+  tasbihSub:"ذکر منتخب کریں، ہدف مقرر کریں، اور بڑے دائرے پر ٹیپ کرتے جائیں۔",
+  tapAria:"گنتی کے لیے ٹیپ کریں",
+  tapHint:"دائرے پر ٹیپ کریں — ہر ٹیپ پر گنتی بڑھے گی (فون وائبریٹ بھی کرے گا، اگر سپورٹ ہو)۔",
+  doneMsg:"🎉 ماشاء اللہ! ہدف مکمل ہو گیا۔ اللہ قبول فرمائے۔ آمین۔",
+  customPh:"حسبِ ضرورت", customAria:"حسبِ ضرورت ہدف", setBtn:"مقرر کریں",
+  resetBtn:"↺ دوبارہ شروع", undoBtn:"−1 واپس",
+  ofTarget:"ہدف {n}", targetChip:"ہدف {n}",
+  roundsInfo:"اس ذکر کے {n} راؤنڈ مکمل ہو چکے ہیں۔ ماشاء اللہ!",
+  toastTargetBad:"درست ہدف لکھیں (1 یا زیادہ)",
+  toastTargetSet:"🎯 ہدف {n} مقرر ہو گیا",
+  toastTargetDone:"🎉 ہدف مکمل! اللہ قبول فرمائے",
+  toastReset:"↺ تسبیح دوبارہ شروع ہو گئی",
+  duasTitle:"🤲 دعائیں",
+  duasSub:"مستند دعائیں — عربی، تلفظ، مفہوم اور حوالے کے ساتھ۔",
+  duaSearchPh:"🔍 دعا تلاش کریں… (مثلاً رزق، والدین، پریشانی)", duaSearchAria:"دعائیں تلاش کریں",
+  duaEmpty:"کوئی دعا نہیں ملی۔ دوسرا لفظ آزمائیں۔",
+  copyBtn:"📋 کاپی", shareBtn:"↗ شیئر",
+  toastCopied:"📋 کاپی ہو گیا!", toastCopyFail:"کاپی نہیں ہو سکا",
+  guideTitle:"📖 نماز گائیڈ",
+  guideSub:"وضو، نماز، صبح و شام کے اذکار اور اللہ کے 99 نام — آسان الفاظ میں۔",
+  segWudu:"💧 وضو", segSalah:"🕌 نماز", segAdhkar:"🌅 اذکار", segNames:"✨ 99 نام",
+  wuduIntro:"وضو سے پہلے <strong>بسم اللہ</strong> پڑھیں۔ ہر حصہ اچھی طرح دھوئیں، کوئی جگہ خشک نہ رہے۔",
+  wuduDuaTitle:"وضو کے بعد کی دعا",
+  wuduDuaMean:"”میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اور محمد ﷺ اس کے بندے اور رسول ہیں۔“",
+  salahIntro:"قبلہ رخ کھڑے ہوں۔ یہ ایک رکعت کے بنیادی مراحل ہیں — ہر نماز میں رکعتوں کی تعداد مختلف ہوتی ہے (فجر 2، ظہر 4، عصر 4، مغرب 3، عشاء 4 فرض)۔",
+  salahNote:"نوٹ: بعض تفصیلات میں مسلک کے لحاظ سے فرق ہو سکتا ہے۔ اپنے مقامی عالم یا مسجد سے تصدیق کر لیں۔",
+  adhkarMorning:"🌅 صبح کے اذکار", adhkarEvening:"🌙 شام کے اذکار",
+  adhkarReset:"↺ فہرست دوبارہ شروع کریں",
+  adhkarProgress:"{mode} اذکار: {done} / {total} مکمل{tail}",
+  adhkarAllDone:" — ماشاء اللہ، سب مکمل! 🎉",
+  adhkarTapHint:" — مکمل کرنے کے لیے آئٹم پر ٹیپ کریں۔",
+  toastAdhkarReset:"↺ اذکار کی فہرست دوبارہ شروع ہو گئی",
+  namesIntro:"اللہ کے 99 نام (اسماء الحسنیٰ) اور ان کے معانی۔ روز کچھ نام یاد کریں اور ان سے دعا کریں۔",
+  nameSearchPh:"🔍 نام تلاش کریں… (مثلاً رحمن، رازق)", nameSearchAria:"99 نام تلاش کریں",
+  nameNo:"نمبر {n}",
+  footerText:"سب کے لیے مفت، پوری دنیا میں 🌍 — نہ لاگ اِن، نہ ادائیگی۔<br>نماز کے اوقات اپنی مقامی مسجد سے ضرور تصدیق کریں۔",
+  navHome:"ہوم", navPrayer:"نماز", navTasbih:"تسبیح", navDuas:"دعائیں", navGuide:"گائیڈ"
+}};
+var lang="en";
+try{var savedLang=window.localStorage.getItem("dh-lang");
+  if(savedLang==="ur"||savedLang==="en")lang=savedLang;}catch(e){}
+function t(key,vars){
+  var s=(T[lang]&&T[lang][key])||T.en[key]||key;
+  if(vars)Object.keys(vars).forEach(function(k){
+    s=s.split("{"+k+"}").join(vars[k]);});
+  return s;
+}
+function loc(en,ur){return lang==="ur"?ur:en;}
+var SRC_UR=[["Sunan Abi Dawud","سنن ابی داؤد"],["Jami' at-Tirmidhi","جامع ترمذی"],
+  ["Sahih Muslim","صحیح مسلم"],["Sahih al-Bukhari","صحیح بخاری"],
+  ["Sunan Ibn Majah","سنن ابن ماجہ"],["Quran","قرآن"]];
+function srcLoc(src){
+  if(lang!=="ur")return src;
+  var s=src;SRC_UR.forEach(function(p){s=s.split(p[0]).join(p[1]);});
+  return s;
+}
+
+/* ---------- theme ---------- */
+var themeBtn=$("themeBtn");
+function setTheme(dark){document.body.setAttribute("data-theme",dark?"dark":"light");
+  themeBtn.textContent=dark?"☀️":"🌙";}
+setTheme(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+themeBtn.addEventListener("click",function(){
+  setTheme(document.body.getAttribute("data-theme")!=="dark");});
+
+/* ---------- navigation ---------- */
+function go(page){
+  document.querySelectorAll("section.page").forEach(function(s){
+    s.classList.toggle("active",s.id==="page-"+page);});
+  document.querySelectorAll(".bottom-nav button").forEach(function(b){
+    if(b.getAttribute("data-go")===page){b.setAttribute("aria-current","page");}
+    else{b.removeAttribute("aria-current");}});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-go]").forEach(function(el){
+  el.addEventListener("click",function(){go(el.getAttribute("data-go"));});});
+
+/* ---------- dates ---------- */
+var now=new Date();
+function renderDates(){
+  var locale=lang==="ur"?"ur-PK":"en-GB";
+  try{$("gregDate").textContent="📅 "+now.toLocaleDateString(locale,
+    {weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){}
+  try{$("hijriDate").style.display="";
+    $("hijriDate").textContent="🌙 "+new Intl.DateTimeFormat(
+      (lang==="ur"?"ur":"en")+"-u-ca-islamic",
+      {day:"numeric",month:"long",year:"numeric"}).format(now);
+  }catch(e){$("hijriDate").style.display="none";}
+}
+function dayOfYear(d){var s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/864e5);}
+
+/* ---------- daily reminder + dua data ---------- */
+var REMINDERS=[
+ {ar:"إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+  en:"“Indeed, with hardship comes ease.” Be patient — Allah's promise is true.",
+  ur:"”بے شک مشکل کے ساتھ آسانی ہے۔“ صبر رکھیں، اللہ کا وعدہ سچا ہے۔",src:"Quran 94:6"},
+ {ar:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+  en:"“Verily, in the remembrance of Allah do hearts find rest.” When the heart is restless, remember Allah.",
+  ur:"”خبردار! اللہ کے ذکر سے ہی دل مطمئن ہوتے ہیں۔“ دل بے چین ہو تو ذکر کریں۔",src:"Quran 13:28"},
+ {ar:"فَاذْكُرُونِي أَذْكُرْكُمْ",
+  en:"“So remember Me, I will remember you.” Remember Allah, and He will remember you.",
+  ur:"”پس تم مجھے یاد کرو، میں تمہیں یاد کروں گا۔“ اللہ کو یاد کریں، وہ آپ کو یاد رکھے گا۔",src:"Quran 2:152"},
+ {ar:"وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ",
+  en:"“Your Lord says: Call upon Me, I will respond to you.” A dua is never wasted.",
+  ur:"”تمہارا رب فرماتا ہے: مجھے پکارو، میں تمہاری دعا قبول کروں گا۔“ دعا کبھی ضائع نہیں جاتی۔",src:"Quran 40:60"},
+ {ar:"لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ",
+  en:"“Do not despair of the mercy of Allah.” However many the sins, Allah's mercy is greater.",
+  ur:"”اللہ کی رحمت سے مایوس نہ ہو۔“ گناہ کتنے بھی ہوں، اللہ کی رحمت اس سے بڑی ہے۔",src:"Quran 39:53"},
+ {ar:"وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
+  en:"“Whoever relies upon Allah — He is sufficient for him.” Trust in Allah; He is enough.",
+  ur:"”اور جو اللہ پر بھروسہ کرے تو وہ اسے کافی ہے۔“ توکل کریں، اللہ کافی ہے۔",src:"Quran 65:3"},
+ {ar:"لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ",
+  en:"“If you are grateful, I will surely increase you.” Be grateful, and blessings will grow.",
+  ur:"”اگر تم شکر کرو گے تو میں تمہیں اور زیادہ دوں گا۔“ شکر کریں، نعمتیں بڑھیں گی۔",src:"Quran 14:7"},
+ {ar:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+  en:"“Indeed, Allah is with the patient.” Allah Himself is with those who are patient.",
+  ur:"”بے شک اللہ صبر کرنے والوں کے ساتھ ہے۔“ صبر کرنے والوں کے ساتھ اللہ خود ہوتا ہے۔",src:"Quran 2:153"}
+];
+var todayReminder=REMINDERS[dayOfYear(now)%REMINDERS.length];
+function renderReminder(){
+  $("reminderAr").textContent=todayReminder.ar;
+  $("reminderText").textContent=loc(todayReminder.en,todayReminder.ur);
+  $("reminderSource").textContent=t("reference")+srcLoc(todayReminder.src);
+}
+
+/* ---------- duas ---------- */
+var CATS=[
+ {key:"All",en:"All",ur:"تمام"},{key:"Morning",en:"Morning",ur:"صبح"},
+ {key:"Evening",en:"Evening",ur:"شام"},{key:"Forgiveness",en:"Forgiveness",ur:"مغفرت"},
+ {key:"Rizq",en:"Rizq",ur:"رزق"},{key:"Anxiety",en:"Anxiety",ur:"پریشانی"},
+ {key:"Parents",en:"Parents",ur:"والدین"},{key:"Travel",en:"Travel",ur:"سفر"},
+ {key:"Before Sleep",en:"Before Sleep",ur:"سونے سے پہلے"}
+];
+function catLabel(key){
+  for(var i=0;i<CATS.length;i++)if(CATS[i].key===key)return loc(CATS[i].en,CATS[i].ur);
+  return key;
+}
+var DUAS=[
+ {cat:"Morning",title:"Morning — Allahumma Bika Asbahna",titleUr:"صبح — اللہم بک اصبحنا",
+  ar:"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
+  tr:"Allahumma bika asbahna, wa bika amsayna, wa bika nahya, wa bika namutu, wa ilaykan-nushur.",
+  mean:"O Allah, by You we enter the morning and by You we enter the evening; by You we live and by You we die, and to You is the resurrection.",
+  meanUr:"اے اللہ! تیری ہی مدد سے ہم نے صبح کی اور تیری ہی مدد سے شام کی، تیرے ہی حکم سے ہم جیتے اور مرتے ہیں اور تیری ہی طرف دوبارہ اٹھنا ہے۔",
+  src:"Sunan Abi Dawud 5068; Jami' at-Tirmidhi 3391"},
+ {cat:"Morning",title:"Morning — Raditu Billahi Rabba",titleUr:"صبح — رضیت باللہ ربا",
+  ar:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+  tr:"Raditu billahi Rabba, wa bil-Islami dina, wa bi-Muhammadin sallallahu alayhi wa sallam Nabiyya.",
+  mean:"I am pleased with Allah as my Lord, Islam as my religion, and Muhammad ﷺ as my Prophet. (3 times morning & evening)",
+  meanUr:"میں اللہ کے رب ہونے، اسلام کے دین ہونے اور محمد ﷺ کے نبی ہونے پر راضی ہوں۔ (صبح و شام 3 مرتبہ)",
+  src:"Sunan Abi Dawud 5072"},
+ {cat:"Evening",title:"Evening — Allahumma Bika Amsayna",titleUr:"شام — اللہم بک امسینا",
+  ar:"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",
+  tr:"Allahumma bika amsayna, wa bika asbahna, wa bika nahya, wa bika namutu, wa ilaykal-masir.",
+  mean:"O Allah, by You we enter the evening and by You we enter the morning; by You we live and by You we die, and to You is the final return.",
+  meanUr:"اے اللہ! تیری ہی مدد سے ہم نے شام کی اور تیری ہی مدد سے صبح کی، تیرے ہی حکم سے ہم جیتے اور مرتے ہیں اور تیری ہی طرف لوٹنا ہے۔",
+  src:"Sunan Abi Dawud 5068; Jami' at-Tirmidhi 3391"},
+ {cat:"Evening",title:"Evening — Amsayna Wa Amsal-Mulku Lillah",titleUr:"شام — امسینا و امسی الملک للہ",
+  ar:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+  tr:"Amsayna wa amsal-mulku lillah, wal-hamdu lillah, la ilaha illallahu wahdahu la sharika lah.",
+  mean:"We have entered the evening and the whole kingdom belongs to Allah; all praise is for Allah. None has the right to be worshipped except Allah, alone without partner.",
+  meanUr:"ہم نے شام کی اور ساری بادشاہی اللہ کی ہے، تمام تعریفیں اللہ کے لیے ہیں، اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔",
+  src:"Sahih Muslim 2723"},
+ {cat:"Forgiveness",title:"Sayyidul Istighfar (Best Dua for Forgiveness)",titleUr:"سید الاستغفار (مغفرت کی بہترین دعا)",
+  ar:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+  tr:"Allahumma anta Rabbi la ilaha illa anta, khalaqtani wa ana abduka, wa ana ala ahdika wa wa'dika mastata'tu. A'udhu bika min sharri ma sana'tu, abu'u laka bi-ni'matika alayya, wa abu'u laka bi-dhanbi, faghfir li, fa-innahu la yaghfirudh-dhunuba illa anta.",
+  mean:"O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant, and I abide by Your covenant and promise as much as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your blessings upon me and I acknowledge my sins, so forgive me — for none forgives sins except You.",
+  meanUr:"اے اللہ! تو میرا رب ہے، تیرے سوا کوئی معبود نہیں، تو نے مجھے پیدا کیا اور میں تیرا بندہ ہوں، اور میں اپنی استطاعت کے مطابق تیرے عہد اور وعدے پر قائم ہوں۔ میں اپنے کیے ہوئے برے کاموں کے شر سے تیری پناہ مانگتا ہوں۔ میں تجھ پر تیری نعمتوں کا اقرار کرتا ہوں اور اپنے گناہوں کا بھی اقرار کرتا ہوں، پس مجھے بخش دے، کیونکہ تیرے سوا کوئی گناہوں کو نہیں بخشتا۔",
+  src:"Sahih al-Bukhari 6306"},
+ {cat:"Forgiveness",title:"Istighfar — Astaghfirullahalladhi",titleUr:"استغفار — استغفر اللہ الذی",
+  ar:"أَسْتَغْفِرُ اللَّهَ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",
+  tr:"Astaghfirullahalladhi la ilaha illa huwal-Hayyul-Qayyum, wa atubu ilayh.",
+  mean:"I seek the forgiveness of Allah, besides Whom none has the right to be worshipped, the Ever-Living, the Sustainer of all, and I repent to Him.",
+  meanUr:"میں اللہ سے مغفرت مانگتا ہوں جس کے سوا کوئی معبود نہیں، وہ زندہ ہے، سب کو سنبھالنے والا ہے، اور میں اسی کی طرف توبہ کرتا ہوں۔",
+  src:"Sunan Abi Dawud 1517; Jami' at-Tirmidhi 3577"},
+ {cat:"Rizq",title:"Beneficial Knowledge & Halal Rizq",titleUr:"نفع بخش علم اور حلال رزق",
+  ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+  tr:"Allahumma inni as'aluka ilman nafi'an, wa rizqan tayyiban, wa amalan mutaqabbalan.",
+  mean:"O Allah, I ask You for beneficial knowledge, pure (halal) provision, and deeds that are accepted.",
+  meanUr:"اے اللہ! میں تجھ سے نفع دینے والا علم، پاکیزہ (حلال) رزق اور قبول ہونے والے اعمال مانگتا ہوں۔",
+  src:"Sunan Ibn Majah 925"},
+ {cat:"Rizq",title:"Halal Sufficiency — Allahumma Ikfini",titleUr:"حلال کفایت — اللہم اکفنی",
+  ar:"اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+  tr:"Allahumma ikfini bihalalika an haramika, wa aghnini bifadlika amman siwak.",
+  mean:"O Allah, suffice me with what You have made halal over what You have made haram, and enrich me by Your bounty over everyone besides You.",
+  meanUr:"اے اللہ! مجھے اپنے حلال کے ذریعے حرام سے کافی ہو جا، اور اپنے فضل سے مجھے اپنے سوا ہر ایک سے بے نیاز کر دے۔",
+  src:"Jami' at-Tirmidhi 3563"},
+ {cat:"Anxiety",title:"Dua for Anxiety, Grief & Debt",titleUr:"پریشانی، غم اور قرض کی دعا",
+  ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ",
+  tr:"Allahumma inni a'udhu bika minal-hammi wal-hazan, wal-ajzi wal-kasal, wal-bukhli wal-jubn, wa dala'id-dayni wa ghalabatir-rijal.",
+  mean:"O Allah, I seek refuge in You from anxiety and grief, weakness and laziness, miserliness and cowardice, the burden of debts and being overpowered by men.",
+  meanUr:"اے اللہ! میں فکر و غم، عاجزی و سستی، بخل و بزدلی، قرض کے بوجھ اور لوگوں کے غلبے سے تیری پناہ مانگتا ہوں۔",
+  src:"Sahih al-Bukhari"},
+ {cat:"Anxiety",title:"Hasbunallah Wa Ni'mal-Wakil",titleUr:"حسبنا اللہ و نعم الوکیل",
+  ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+  tr:"Hasbunallah wa ni'mal-wakil.",
+  mean:"Allah is sufficient for us, and He is the best Disposer of affairs.",
+  meanUr:"اللہ ہمیں کافی ہے اور وہ بہترین کارساز ہے۔",
+  src:"Quran 3:173"},
+ {cat:"Parents",title:"Dua for Parents — Rabbighfir Li",titleUr:"والدین کے لیے دعا — ربنا اغفر لی",
+  ar:"رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
+  tr:"Rabbanaghfir li wa li-walidayya wa lil-mu'minina yawma yaqumul-hisab.",
+  mean:"Our Lord, forgive me and my parents and the believers on the Day when the account is established.",
+  meanUr:"اے ہمارے رب! مجھے، میرے والدین کو اور تمام مومنوں کو اس دن بخش دے جب حساب قائم ہوگا۔",
+  src:"Quran 14:41"},
+ {cat:"Parents",title:"Dua for Parents — Rabbi Irhamhuma",titleUr:"والدین کے لیے دعا — رب ارحمہما",
+  ar:"رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+  tr:"Rabbi irhamhuma kama rabbayani saghira.",
+  mean:"My Lord, have mercy upon my parents as they raised me when I was small.",
+  meanUr:"اے میرے رب! میرے والدین پر رحم فرما جیسے انہوں نے بچپن میں میری پرورش کی۔",
+  src:"Quran 17:24"},
+ {cat:"Travel",title:"Dua for Riding / Travel",titleUr:"سواری / سفر کی دعا",
+  ar:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ",
+  tr:"Subhanalladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila Rabbina lamunqalibun.",
+  mean:"Glory be to Him who has subjected this (transport) to us, and we could never have it by our efforts; and truly, to our Lord we shall return.",
+  meanUr:"پاک ہے وہ ذات جس نے اس (سواری) کو ہمارے لیے مسخر کیا، حالانکہ ہم اسے قابو میں لانے کی طاقت نہیں رکھتے تھے، اور یقیناً ہم اپنے رب کی طرف لوٹنے والے ہیں۔",
+  src:"Quran 43:13–14"},
+ {cat:"Travel",title:"Leaving Home — Bismillahi Tawakkaltu",titleUr:"گھر سے نکلتے وقت — بسم اللہ توکلت",
+  ar:"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+  tr:"Bismillah, tawakkaltu alallah, wa la hawla wa la quwwata illa billah.",
+  mean:"In the name of Allah, I place my trust in Allah; there is no might and no power except with Allah.",
+  meanUr:"اللہ کے نام سے، میں نے اللہ پر بھروسہ کیا، اور اللہ کی مدد کے بغیر نہ کوئی طاقت ہے نہ قوت۔",
+  src:"Sunan Abi Dawud 5095; Jami' at-Tirmidhi 3426"},
+ {cat:"Before Sleep",title:"Before Sleep — Bismika Allahumma",titleUr:"سونے سے پہلے — باسمک اللہم",
+  ar:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+  tr:"Bismika Allahumma amutu wa ahya.",
+  mean:"In Your name, O Allah, I die and I live.",
+  meanUr:"اے اللہ! تیرے ہی نام کے ساتھ میں مرتا اور جیتا ہوں۔",
+  src:"Sahih al-Bukhari 6324"},
+ {cat:"Before Sleep",title:"Before Sleep — Allahumma Qini Adhabaka",titleUr:"سونے سے پہلے — اللہم قنی عذابک",
+  ar:"اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
+  tr:"Allahumma qini adhabaka yawma tab'athu ibadak.",
+  mean:"O Allah, protect me from Your punishment on the Day You resurrect Your servants. (3 times, right hand under cheek)",
+  meanUr:"اے اللہ! جس دن تو اپنے بندوں کو اٹھائے، مجھے اپنے عذاب سے بچا۔ (3 مرتبہ، دایاں ہاتھ رخسار کے نیچے)",
+  src:"Sunan Abi Dawud 5045; Jami' at-Tirmidhi 3398"}
+];
+var dailyDua=DUAS[dayOfYear(now)%DUAS.length];
+function duaTitle(d){return loc(d.title,d.titleUr);}
+function duaMean(d){return loc(d.mean,d.meanUr);}
+function renderDailyDua(){
+  $("dailyDuaTitle").textContent=duaTitle(dailyDua);
+  $("dailyDuaAr").textContent=dailyDua.ar;
+  $("dailyDuaMean").textContent=duaMean(dailyDua);
+  $("dailyDuaSource").textContent=t("reference")+srcLoc(dailyDua.src);
+}
+function copyText(text){
+  function done(){toast(t("toastCopied"));}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){toast(t("toastCopyFail"));}
+    document.body.removeChild(ta);
+  }
+}
+function duaText(d){
+  return duaTitle(d)+"\n"+d.ar+"\n"+d.tr+"\n"+duaMean(d)+"\n"+
+    t("reference")+srcLoc(d.src)+"\n— "+t("brand");
+}
+$("dailyDuaCopy").addEventListener("click",function(){copyText(duaText(dailyDua));});
+
+var activeCat="All";
+function renderCats(){
+  var catsBox=$("duaCats");catsBox.textContent="";
+  CATS.forEach(function(c){
+    var b=document.createElement("button");b.className="chip";
+    b.textContent=loc(c.en,c.ur);
+    b.setAttribute("aria-pressed",c.key===activeCat?"true":"false");
+    b.addEventListener("click",function(){activeCat=c.key;renderCats();renderDuas();});
+    catsBox.appendChild(b);
+  });
+}
+function renderDuas(){
+  var q=$("duaSearch").value.trim().toLowerCase();
+  var list=$("duaList");list.textContent="";var shown=0;
+  DUAS.forEach(function(d){
+    if(activeCat!=="All"&&d.cat!==activeCat)return;
+    var hay=(d.title+" "+d.titleUr+" "+d.cat+" "+catLabel(d.cat)+" "+
+      d.tr+" "+d.mean+" "+d.meanUr).toLowerCase();
+    if(q&&hay.indexOf(q)===-1)return;
+    shown++;
+    var card=document.createElement("article");card.className="dua-card";
+    var tag=document.createElement("span");tag.className="cat-tag";tag.textContent=catLabel(d.cat);
+    var h=document.createElement("h3");h.textContent=duaTitle(d);
+    var ar=document.createElement("p");ar.className="arabic dua-ar";ar.textContent=d.ar;
+    var tr=document.createElement("p");tr.className="dua-trans";tr.textContent=d.tr;
+    var mn=document.createElement("p");mn.className="dua-mean";mn.textContent=duaMean(d);
+    var sr=document.createElement("p");sr.className="source";
+    sr.textContent=t("reference")+srcLoc(d.src);
+    var acts=document.createElement("div");acts.className="dua-actions";
+    var cp=document.createElement("button");cp.className="small-btn";cp.textContent=t("copyBtn");
+    cp.addEventListener("click",function(){copyText(duaText(d));});
+    var sh=document.createElement("button");sh.className="small-btn";sh.textContent=t("shareBtn");
+    sh.addEventListener("click",function(){
+      if(navigator.share){navigator.share({title:duaTitle(d),text:duaText(d)}).catch(function(){});}
+      else copyText(duaText(d));});
+    acts.appendChild(cp);acts.appendChild(sh);
+    card.appendChild(tag);card.appendChild(h);card.appendChild(ar);
+    card.appendChild(tr);card.appendChild(mn);card.appendChild(sr);card.appendChild(acts);
+    list.appendChild(card);
+  });
+  $("duaEmpty").style.display=shown?"none":"block";
+}
+$("duaSearch").addEventListener("input",renderDuas);
+
+/* ---------- prayer times ---------- */
+var PRESETS=[
+ {city:"Makkah",country:"Saudi Arabia",ur:"مکہ مکرمہ"},
+ {city:"Madinah",country:"Saudi Arabia",ur:"مدینہ منورہ"},
+ {city:"Karachi",country:"Pakistan",ur:"کراچی"},
+ {city:"Lahore",country:"Pakistan",ur:"لاہور"},
+ {city:"Islamabad",country:"Pakistan",ur:"اسلام آباد"},
+ {city:"Dubai",country:"United Arab Emirates",ur:"دبئی"},
+ {city:"London",country:"United Kingdom",ur:"لندن"},
+ {city:"New York",country:"United States",ur:"نیویارک"}
+];
+var PRAYERS=[
+ {key:"Fajr",ar:"الفجر",ur:"فجر"},{key:"Sunrise",ar:"الشروق",ur:"طلوعِ آفتاب"},
+ {key:"Dhuhr",ar:"الظهر",ur:"ظہر"},{key:"Asr",ar:"العصر",ur:"عصر"},
+ {key:"Maghrib",ar:"المغرب",ur:"مغرب"},{key:"Isha",ar:"العشاء",ur:"عشاء"}
+];
+function prayerName(key){
+  for(var i=0;i<PRAYERS.length;i++)
+    if(PRAYERS[i].key===key)return loc(PRAYERS[i].key,PRAYERS[i].ur);
+  return key;
+}
+var prayerData=null; /* {labelEn,labelUr,timezone,times:{Fajr:"05:12",...}} */
+var activePreset=0;
+function renderPresets(){
+  var presetBox=$("presetChips");presetBox.textContent="";
+  PRESETS.forEach(function(p,i){
+    var b=document.createElement("button");b.className="chip";
+    b.textContent="📍 "+loc(p.city,p.ur);
+    b.setAttribute("aria-pressed",i===activePreset?"true":"false");
+    b.addEventListener("click",function(){
+      activePreset=i;renderPresets();
+      $("cityInput").value=p.city;$("countryInput").value=p.country;
+      loadByCity(p.city,p.country,p);});
+    presetBox.appendChild(b);
+  });
+}
+/* status is kept as a key+vars so it re-renders in the new language */
+var statusState={key:"statusPick",vars:null,error:false,spinner:false,retry:null};
+function renderStatus(){
+  var s=$("prayerStatus");
+  s.textContent="";
+  if(statusState.spinner){
+    var sp=document.createElement("span");sp.className="spinner";
+    s.appendChild(sp);
+  }
+  /* textContent only: API timezone / entered city can never inject markup */
+  s.appendChild(document.createTextNode(t(statusState.key,statusState.vars)));
+  s.classList.toggle("error",!!statusState.error);
+  if(statusState.retry){
+    var rb=document.createElement("button");
+    rb.className="small-btn";rb.style.marginInlineStart="8px";
+    rb.textContent=t("retry");
+    rb.addEventListener("click",statusState.retry);
+    s.appendChild(rb);
+  }
+}
+function setStatus(key,vars,opts){
+  opts=opts||{};
+  statusState={key:key,vars:vars||null,error:!!opts.error,
+    spinner:!!opts.spinner,retry:opts.retry||null};
+  renderStatus();
+}
+function cleanTime(t2){return (t2||"").split(" ")[0];}
+function fmt12(t2){
+  var p=cleanTime(t2).split(":");if(p.length<2)return t2;
+  var h=parseInt(p[0],10),m=p[1];var ap=h>=12?"PM":"AM";var h12=h%12;if(h12===0)h12=12;
+  return h12+":"+m+" "+ap;
+}
+function prayerLabel(){
+  if(!prayerData)return "";
+  return loc(prayerData.labelEn,prayerData.labelUr);
+}
+function applyPrayerData(labelEn,labelUr,json){
+  var tm=json.data.timings,meta=json.data.meta||{};
+  prayerData={labelEn:labelEn,labelUr:labelUr,timezone:meta.timezone||null,times:{}};
+  PRAYERS.forEach(function(p){prayerData.times[p.key]=cleanTime(tm[p.key]);});
+  setStatus("statusLoaded",{
+    label:prayerLabel(),
+    tz:meta.timezone?t("statusTz",{tz:meta.timezone}):""
+  });
+  renderPrayers();updateCountdown();
+}
+function fetchPrayer(url,labelEn,labelUr){
+  setStatus("statusLoading",{label:loc(labelEn,labelUr)},{spinner:true});
+  fetch(url).then(function(res){
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    return res.json();
+  }).then(function(json){
+    if(!json||!json.data||!json.data.timings)throw new Error("No data");
+    applyPrayerData(labelEn,labelUr,json);
+  }).catch(function(){
+    setStatus("statusError",null,{error:true,
+      retry:function(){fetchPrayer(url,labelEn,labelUr);}});
+    if(!prayerData){$("homeNextName").textContent="—";
+      $("homeNextCount").textContent=t("pickCityHome");}
+  });
+}
+function loadByCity(city,country,preset){
+  var method=$("methodSelect").value;
+  var url="https://api.aladhan.com/v1/timingsByCity?city="+encodeURIComponent(city)+
+    "&country="+encodeURIComponent(country)+"&method="+encodeURIComponent(method);
+  fetchPrayer(url,city+", "+country,preset?preset.ur:city+", "+country);
+}
+$("searchCityBtn").addEventListener("click",function(){
+  var city=$("cityInput").value.trim(),country=$("countryInput").value.trim();
+  if(!city||!country){setStatus("statusCityCountry",null,{error:true});return;}
+  activePreset=-1;renderPresets();
+  loadByCity(city,country,null);
+});
+$("methodSelect").addEventListener("change",function(){
+  var city=$("cityInput").value.trim(),country=$("countryInput").value.trim();
+  if(city&&country)
+    loadByCity(city,country,activePreset>=0?PRESETS[activePreset]:null);
+});
+$("geoBtn").addEventListener("click",function(){
+  if(!navigator.geolocation){
+    setStatus("statusGeoUnsupported",null,{error:true});return;}
+  setStatus("statusGeoWait",null,{spinner:true});
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var method=$("methodSelect").value;
+    var ts=Math.floor(Date.now()/1000);
+    var url="https://api.aladhan.com/v1/timings/"+ts+"?latitude="+pos.coords.latitude+
+      "&longitude="+pos.coords.longitude+"&method="+encodeURIComponent(method);
+    activePreset=-1;renderPresets();
+    fetchPrayer(url,T.en.yourLocation,T.ur.yourLocation);
+  },function(){
+    setStatus("statusGeoDenied",null,{error:true});
+  },{timeout:12000});
+});
+function nowInTz(tz){
+  try{
+    var parts=new Intl.DateTimeFormat("en-GB",{timeZone:tz||undefined,hour12:false,
+      hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date());
+    var o={};parts.forEach(function(p){o[p.type]=parseInt(p.value,10);});
+    return (o.hour%24)*3600+o.minute*60+o.second;
+  }catch(e){var d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds();}
+}
+function nextPrayerInfo(){
+  if(!prayerData)return null;
+  var nowSec=nowInTz(prayerData.timezone);
+  var list=PRAYERS.filter(function(p){return p.key!=="Sunrise";});
+  for(var i=0;i<list.length;i++){
+    var tm=prayerData.times[list[i].key].split(":");
+    var sec=parseInt(tm[0],10)*3600+parseInt(tm[1],10)*60;
+    if(sec>nowSec)return{name:list[i].key,time:prayerData.times[list[i].key],diff:sec-nowSec,tomorrow:false};
+  }
+  var f=prayerData.times.Fajr.split(":");
+  var fsec=parseInt(f[0],10)*3600+parseInt(f[1],10)*60;
+  return{name:"Fajr",time:prayerData.times.Fajr,diff:(86400-nowSec)+fsec,tomorrow:true};
+}
+function renderPrayers(){
+  if(!prayerData)return;
+  var box=$("prayerList");box.textContent="";
+  var nx=nextPrayerInfo();
+  PRAYERS.forEach(function(p){
+    var row=document.createElement("div");row.className="prayer-row";
+    row.setAttribute("data-prayer",p.key);
+    var isNext=nx&&nx.name===p.key&&!nx.tomorrow;
+    if(isNext)row.classList.add("next");
+    var left=document.createElement("div");
+    var nm=document.createElement("span");nm.className="p-name";
+    nm.textContent=prayerName(p.key);
+    if(isNext){
+      var bd=document.createElement("span");bd.className="badge";
+      bd.textContent=t("nextBadge");nm.appendChild(bd);}
+    var ar=document.createElement("div");ar.className="p-ar";ar.textContent=p.ar;
+    left.appendChild(nm);left.appendChild(ar);
+    var tm=document.createElement("div");tm.className="p-time";
+    tm.textContent=fmt12(prayerData.times[p.key]);
+    row.appendChild(left);row.appendChild(tm);box.appendChild(row);
+  });
+  $("prayerNext").style.display="flex";
+}
+function fmtDiff(sec){
+  var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
+  function pad(n){return(n<10?"0":"")+n;}
+  return h+"h "+pad(m)+"m "+pad(s)+"s";
+}
+function updateCountdown(){
+  var nx=nextPrayerInfo();
+  if(!nx){
+    if(!prayerData){
+      $("homeNextName").textContent=t("loading");
+      $("homeNextCount").textContent=t("loadingTimes");
+    }
+    return;
+  }
+  var label=prayerName(nx.name)+" • "+fmt12(nx.time)+(nx.tomorrow?t("tomorrow"):"");
+  var count=t("remaining",{diff:fmtDiff(nx.diff),label:prayerLabel()});
+  $("homeNextName").textContent=label;$("homeNextCount").textContent=count;
+  $("prayerNextName").textContent=label;$("prayerNextCount").textContent=count;
+  /* refresh "Next" badge when a prayer time passes */
+  var badgeRow=document.querySelector(".prayer-row.next");
+  var badgeKey=badgeRow?badgeRow.getAttribute("data-prayer"):null;
+  var wantKey=nx.tomorrow?null:nx.name;
+  if(badgeKey!==wantKey)renderPrayers();
+}
+setInterval(updateCountdown,1000);
+
+/* ---------- tasbih ---------- */
+var DHIKR=[
+ {en:"SubhanAllah",ur:"سبحان اللہ",ar:"سُبْحَانَ اللَّهِ",
+  mean:"Glory be to Allah",meanUr:"اللہ پاک ہے"},
+ {en:"Alhamdulillah",ur:"الحمد للہ",ar:"الْحَمْدُ لِلَّهِ",
+  mean:"All praise is for Allah",meanUr:"تمام تعریفیں اللہ کے لیے ہیں"},
+ {en:"Allahu Akbar",ur:"اللہ اکبر",ar:"اللَّهُ أَكْبَرُ",
+  mean:"Allah is the Greatest",meanUr:"اللہ سب سے بڑا ہے"},
+ {en:"Astaghfirullah",ur:"استغفر اللہ",ar:"أَسْتَغْفِرُ اللَّهَ",
+  mean:"I seek Allah's forgiveness",meanUr:"میں اللہ سے مغفرت مانگتا ہوں"},
+ {en:"La ilaha illallah",ur:"لا الہ الا اللہ",ar:"لَا إِلَٰهَ إِلَّا اللَّهُ",
+  mean:"None has the right to be worshipped except Allah",
+  meanUr:"اللہ کے سوا کوئی معبود نہیں"}
+];
+var tasbih={dhikr:0,count:0,target:33,rounds:0};
+function renderDhikrChips(){
+  var dhikrBox=$("dhikrChips");dhikrBox.textContent="";
+  DHIKR.forEach(function(d,i){
+    var b=document.createElement("button");b.className="chip";
+    b.textContent=loc(d.en,d.ur);
+    b.setAttribute("aria-pressed",i===tasbih.dhikr?"true":"false");
+    b.addEventListener("click",function(){
+      tasbih.dhikr=i;tasbih.count=0;tasbih.rounds=0;
+      renderDhikrChips();renderTasbih();});
+    dhikrBox.appendChild(b);
+  });
+}
+function renderTargetChips(){
+  var targetBox=$("targetChips");targetBox.textContent="";
+  [33,99,100].forEach(function(tv){
+    var b=document.createElement("button");b.className="chip";
+    b.textContent=t("targetChip",{n:tv});
+    b.setAttribute("aria-pressed",tv===tasbih.target?"true":"false");
+    b.addEventListener("click",function(){setTarget(tv);});
+    targetBox.appendChild(b);
+  });
+}
+function setTarget(tv){
+  tasbih.target=tv;renderTargetChips();renderTasbih();
+}
+$("customTargetBtn").addEventListener("click",function(){
+  var v=parseInt($("customTarget").value,10);
+  if(!v||v<1){toast(t("toastTargetBad"));return;}
+  setTarget(v);toast(t("toastTargetSet",{n:v}));
+});
+var CIRC=2*Math.PI*90;
+$("ringProg").style.strokeDasharray=CIRC;
+function renderTasbih(){
+  var d=DHIKR[tasbih.dhikr];
+  $("dhikrAr").textContent=d.ar;
+  $("dhikrEn").textContent=loc(d.en,d.ur);
+  $("dhikrMean").textContent=loc(d.mean,d.meanUr);
+  $("countNum").textContent=tasbih.count;
+  $("countOf").textContent=t("ofTarget",{n:tasbih.target});
+  var frac=Math.min(tasbih.count/tasbih.target,1);
+  $("ringProg").style.strokeDashoffset=CIRC*(1-frac);
+  $("doneMsg").classList.toggle("show",tasbih.count>=tasbih.target);
+  $("roundsInfo").textContent=tasbih.rounds>0?
+    t("roundsInfo",{n:tasbih.rounds}):"";
+}
+$("tapBtn").addEventListener("click",function(){
+  if(tasbih.count>=tasbih.target){tasbih.count=0;}
+  tasbih.count++;
+  if(navigator.vibrate)navigator.vibrate(tasbih.count>=tasbih.target?[60,40,60]:18);
+  if(tasbih.count>=tasbih.target){tasbih.rounds++;toast(t("toastTargetDone"));}
+  renderTasbih();
+});
+$("resetBtn").addEventListener("click",function(){
+  tasbih.count=0;tasbih.rounds=0;renderTasbih();toast(t("toastReset"));});
+$("undoBtn").addEventListener("click",function(){
+  if(tasbih.count>0)tasbih.count--;renderTasbih();});
+
+/* ---------- guide ---------- */
+var WUDU=[
+ {en:["Niyyah & Bismillah","Make the intention for wudu in your heart and begin by saying 'Bismillah'."],
+  ur:["نیت اور بسم اللہ","دل میں وضو کی نیت کریں اور ”بسم اللہ“ پڑھ کر شروع کریں۔"]},
+ {en:["Wash the hands","Wash both hands up to the wrists 3 times, passing water between the fingers."],
+  ur:["ہاتھ دھوئیں","دونوں ہاتھ کلائیوں تک 3 مرتبہ دھوئیں، انگلیوں کے درمیان خلال کریں۔"]},
+ {en:["Rinse mouth & nose","Take water into the mouth and rinse, then sniff water into the nose and clean it — 3 times."],
+  ur:["کلی اور ناک","منہ میں پانی لے کر کلی کریں اور ناک میں پانی چڑھا کر صاف کریں — 3 مرتبہ۔"]},
+ {en:["Wash the face","Wash the whole face from the hairline to the chin and from ear to ear, 3 times."],
+  ur:["چہرہ دھوئیں","پورا چہرہ پیشانی کے بالوں سے ٹھوڑی تک اور ایک کان سے دوسرے کان تک 3 مرتبہ دھوئیں۔"]},
+ {en:["Wash the arms","Wash the right arm then the left, from the fingers up to and including the elbows, 3 times."],
+  ur:["بازو دھوئیں","پہلے دایاں پھر بایاں بازو، انگلیوں سے کہنیوں سمیت، 3 مرتبہ دھوئیں۔"]},
+ {en:["Wipe the head","With wet hands, wipe the whole head once, then wipe the ears."],
+  ur:["سر کا مسح","گیلے ہاتھوں سے پورے سر کا ایک مرتبہ مسح کریں، پھر کانوں کا مسح کریں۔"]},
+ {en:["Wash the feet","Wash the right foot then the left, up to and including the ankles, 3 times. Pass water between the toes."],
+  ur:["پاؤں دھوئیں","پہلے دایاں پھر بایاں پاؤں، ٹخنوں سمیت، 3 مرتبہ دھوئیں۔ انگلیوں کا خلال کریں۔"]},
+ {en:["Recite the dua","After wudu, recite the Shahada (the dua below). The eight gates of Jannah are opened — Sahih Muslim 234."],
+  ur:["دعا پڑھیں","وضو کے بعد شہادت پڑھیں (نیچے دی گئی دعا)۔ جنت کے 8 دروازے کھل جاتے ہیں — صحیح مسلم 234۔"]}
+];
+var SALAH=[
+ {en:["Takbeer-e-Tahreema","Stand facing the Qibla, raise both hands to the ears / shoulders and say 'Allahu Akbar'. Then fold your hands."],
+  ur:["تکبیرِ تحریمہ","قبلہ رخ کھڑے ہو کر دونوں ہاتھ کانوں / کندھوں تک اٹھائیں اور ”اللہ اکبر“ کہیں۔ پھر ہاتھ باندھ لیں۔"],
+  ar:"اللَّهُ أَكْبَرُ"},
+ {en:["Sana and Surah Al-Fatihah","Recite Sana, then after A'udhu billah and Bismillah recite Surah Al-Fatihah. Then recite another surah or a few verses of the Quran."],
+  ur:["ثنا اور سورۃ الفاتحہ","ثنا پڑھیں، پھر اعوذ باللہ اور بسم اللہ کے بعد سورۃ الفاتحہ پڑھیں۔ اس کے بعد قرآن کی کوئی سورت یا چند آیات پڑھیں۔"],
+  ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ"},
+ {en:["Ruku (bowing)","Say 'Allahu Akbar' and bow, keeping your back straight, and recite 3 times:"],
+  ur:["رکوع","”اللہ اکبر“ کہہ کر رکوع میں جائیں، پیٹھ سیدھی رکھیں اور 3 مرتبہ پڑھیں:"],
+  ar:"سُبْحَانَ رَبِّيَ الْعَظِيمِ"},
+ {en:["Qawmah (standing)","Stand up saying 'Sami Allahu liman hamidah', then say:"],
+  ur:["قومہ","”سمع اللہ لمن حمدہ“ کہتے ہوئے کھڑے ہوں، پھر کہیں:"],
+  ar:"رَبَّنَا وَلَكَ الْحَمْدُ"},
+ {en:["Sajdah (prostration)","Say 'Allahu Akbar' and prostrate — forehead, nose, both hands, knees and feet on the ground. Recite 3 times:"],
+  ur:["سجدہ","”اللہ اکبر“ کہہ کر سجدے میں جائیں — پیشانی، ناک، دونوں ہاتھ، گھٹنے اور پاؤں زمین پر۔ 3 مرتبہ پڑھیں:"],
+  ar:"سُبْحَانَ رَبِّيَ الْأَعْلَىٰ"},
+ {en:["Jalsa (between the two sajdahs)","Say 'Allahu Akbar', sit up and recite:"],
+  ur:["جلسہ (دو سجدوں کے درمیان)","”اللہ اکبر“ کہہ کر بیٹھ جائیں اور پڑھیں:"],
+  ar:"رَبِّ اغْفِرْ لِي"},
+ {en:["Second sajdah","Then say 'Allahu Akbar' and perform the second sajdah, reciting the same tasbih. One rak'ah is complete."],
+  ur:["دوسرا سجدہ","پھر ”اللہ اکبر“ کہہ کر دوسرا سجدہ کریں اور وہی تسبیح پڑھیں۔ ایک رکعت مکمل ہو گئی۔"],
+  ar:"سُبْحَانَ رَبِّيَ الْأَعْلَىٰ"},
+ {en:["Tashahhud (qa'dah)","After every 2 rak'ahs, sit and recite Attahiyyat. In the final qa'dah, recite Durood-e-Ibrahimi and dua."],
+  ur:["تشہد (قعدہ)","ہر 2 رکعت کے بعد بیٹھ کر التحیات پڑھیں۔ آخری قعدہ میں درودِ ابراہیمی اور دعا پڑھیں۔"],
+  ar:"التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ"},
+ {en:["Salam","Turn your face first to the right, then to the left, saying:"],
+  ur:["سلام","پہلے دائیں طرف منہ پھیر کر، پھر بائیں طرف، کہیں:"],
+  ar:"السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ"}
+];
+function renderSteps(id,steps){
+  var ol=$(id);ol.textContent="";
+  steps.forEach(function(s,i){
+    var li=document.createElement("li");li.className="step";
+    var num=document.createElement("span");num.className="step-num";num.textContent=i+1;
+    var body=document.createElement("div");
+    var txt=loc(s.en,s.ur);
+    var h=document.createElement("h3");h.textContent=txt[0];
+    var p=document.createElement("p");p.textContent=txt[1];
+    body.appendChild(h);body.appendChild(p);
+    if(s.ar){var ar=document.createElement("p");ar.className="arabic";
+      ar.textContent=s.ar;body.appendChild(ar);}
+    li.appendChild(num);li.appendChild(body);ol.appendChild(li);
+  });
+}
+document.querySelectorAll("#guideSeg .chip").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#guideSeg .chip").forEach(function(x){
+      x.setAttribute("aria-pressed",x===b?"true":"false");});
+    document.querySelectorAll(".guide-panel").forEach(function(p){
+      p.classList.toggle("active",p.id==="guide-"+b.getAttribute("data-guide"));});
+  });
+});
+
+/* adhkar */
+var ADHKAR={
+ morning:[
+  {en:["Ayat al-Kursi","Quran 2:255 — for Allah's protection"],
+   ur:["آیت الکرسی","قرآن 2:255 — اللہ کی حفاظت کے لیے"],count:"×1"},
+  {en:["Surah Al-Ikhlas, Al-Falaq, An-Nas","Each 3 times — protection from everything"],
+   ur:["سورۃ الاخلاص، الفلق، الناس","ہر ایک 3 مرتبہ — ہر چیز سے حفاظت"],count:"×3"},
+  {en:["Allahumma Bika Asbahna","The morning dua (in the Duas section)"],
+   ur:["اللہم بک اصبحنا","صبح کی دعا (دعاؤں کے سیکشن میں ہے)"],count:"×1"},
+  {en:["Raditu Billahi Rabba","Allah is my Lord, Islam my religion, Muhammad ﷺ my Prophet"],
+   ur:["رضیت باللہ ربا","اللہ رب، اسلام دین، محمد ﷺ نبی"],count:"×3"},
+  {en:["SubhanAllahi Wa Bihamdihi","Sins are forgiven, even if like the foam of the sea"],
+   ur:["سبحان اللہ و بحمدہ","گناہ معاف ہوتے ہیں، سمندر کی جھاگ جتنے بھی ہوں"],count:"×100"},
+  {en:["La Ilaha Illallah Wahdahu La Sharika Lah","Lahu al-mulku wa lahu al-hamd, wa huwa ala kulli shay'in qadeer"],
+   ur:["لا الہ الا اللہ وحدہ لا شریک لہ","لہ الملک و لہ الحمد، و ہو علی کل شئی قدیر"],count:"×10"},
+  {en:["Astaghfirullah Wa Atubu Ilayh","Repentance and seeking forgiveness"],
+   ur:["استغفر اللہ و اتوب الیہ","توبہ اور استغفار"],count:"×100"},
+  {en:["Allahumma Inni As'aluka Ilman Nafi'an","Beneficial knowledge, halal rizq, accepted deeds"],
+   ur:["اللہم انی اسالک علما نافعا","نفع بخش علم، حلال رزق، قبول عمل"],count:"×1"}
+ ],
+ evening:[
+  {en:["Ayat al-Kursi","Quran 2:255 — protection through the night"],
+   ur:["آیت الکرسی","قرآن 2:255 — رات بھر حفاظت"],count:"×1"},
+  {en:["Surah Al-Ikhlas, Al-Falaq, An-Nas","Each 3 times — protection from everything"],
+   ur:["سورۃ الاخلاص، الفلق، الناس","ہر ایک 3 مرتبہ — ہر چیز سے حفاظت"],count:"×3"},
+  {en:["Allahumma Bika Amsayna","The evening dua (in the Duas section)"],
+   ur:["اللہم بک امسینا","شام کی دعا (دعاؤں کے سیکشن میں ہے)"],count:"×1"},
+  {en:["Raditu Billahi Rabba","Allah is my Lord, Islam my religion, Muhammad ﷺ my Prophet"],
+   ur:["رضیت باللہ ربا","اللہ رب، اسلام دین، محمد ﷺ نبی"],count:"×3"},
+  {en:["A'udhu Bikalimatillahit-Tammati Min Sharri Ma Khalaq","Nothing will harm you"],
+   ur:["اعوذ بکلمات اللہ التامات من شر ما خلق","کسی چیز کا نقصان نہیں ہوگا"],count:"×3"},
+  {en:["SubhanAllahi Wa Bihamdihi","Sins are forgiven"],
+   ur:["سبحان اللہ و بحمدہ","گناہ معاف ہوتے ہیں"],count:"×100"},
+  {en:["La Ilaha Illallah Wahdahu La Sharika Lah","Lahu al-mulku wa lahu al-hamd, wa huwa ala kulli shay'in qadeer"],
+   ur:["لا الہ الا اللہ وحدہ لا شریک لہ","لہ الملک و لہ الحمد، و ہو علی کل شئی قدیر"],count:"×10"},
+  {en:["Astaghfirullah Wa Atubu Ilayh","Repentance and seeking forgiveness"],
+   ur:["استغفر اللہ و اتوب الیہ","توبہ اور استغفار"],count:"×100"}
+ ]
+};
+var adhkarMode="morning";
+var adhkarDone={morning:{},evening:{}};
+function renderAdhkar(){
+  var box=$("adhkarList");box.textContent="";
+  var items=ADHKAR[adhkarMode],doneCount=0;
+  items.forEach(function(it,i){
+    var done=!!adhkarDone[adhkarMode][i];if(done)doneCount++;
+    var txt=loc(it.en,it.ur);
+    var b=document.createElement("button");b.className="adhkar-item"+(done?" done":"");
+    b.setAttribute("aria-pressed",done?"true":"false");
+    var bx=document.createElement("span");bx.className="box";bx.textContent=done?"✓":"";
+    var mid=document.createElement("span");
+    var tt=document.createElement("span");tt.className="a-title";tt.textContent=txt[0];
+    var s=document.createElement("span");s.className="a-sub";s.style.display="block";s.textContent=txt[1];
+    mid.appendChild(tt);mid.appendChild(s);
+    var c=document.createElement("span");c.className="a-count";c.textContent=it.count;
+    b.appendChild(bx);b.appendChild(mid);b.appendChild(c);
+    b.addEventListener("click",function(){
+      adhkarDone[adhkarMode][i]=!adhkarDone[adhkarMode][i];
+      if(navigator.vibrate)navigator.vibrate(15);
+      renderAdhkar();});
+    box.appendChild(b);
+  });
+  $("adhkarProgress").textContent=t("adhkarProgress",{
+    mode:loc(adhkarMode==="morning"?"🌅 Morning":"🌙 Evening",
+             adhkarMode==="morning"?"🌅 صبح کے":"🌙 شام کے"),
+    done:doneCount,total:items.length,
+    tail:doneCount===items.length?t("adhkarAllDone"):t("adhkarTapHint")
+  });
+}
+document.querySelectorAll("#adhkarToggle .chip").forEach(function(b){
+  b.addEventListener("click",function(){adhkarMode=b.getAttribute("data-adhkar");
+    document.querySelectorAll("#adhkarToggle .chip").forEach(function(x){
+      x.setAttribute("aria-pressed",x===b?"true":"false");});
+    renderAdhkar();});
+});
+$("adhkarReset").addEventListener("click",function(){
+  adhkarDone[adhkarMode]={};renderAdhkar();toast(t("toastAdhkarReset"));});
+
+/* 99 names: [English name, English meaning, Urdu name, Urdu meaning] */
+var NAMES=[
+["Ar-Rahman","The Most Merciful","الرحمن","سب سے زیادہ رحم کرنے والا"],
+["Ar-Rahim","The Most Compassionate","الرحیم","نہایت مہربان"],
+["Al-Malik","The King","الملک","بادشاہ"],
+["Al-Quddus","The Most Holy","القدوس","نہایت پاک"],
+["As-Salam","The Source of Peace","السلام","سلامتی دینے والا"],
+["Al-Mu'min","The Giver of Faith","المؤمن","امن و ایمان دینے والا"],
+["Al-Muhaymin","The Guardian","المہیمن","نگہبان"],
+["Al-Aziz","The Almighty","العزیز","غالب، عزت والا"],
+["Al-Jabbar","The Compeller","الجبار","زبردست، بگڑے کام بنانے والا"],
+["Al-Mutakabbir","The Supreme","المتکبر","بڑائی والا"],
+["Al-Khaliq","The Creator","الخالق","پیدا کرنے والا"],
+["Al-Bari","The Originator","الباری","وجود بخشنے والا"],
+["Al-Musawwir","The Fashioner","المصور","صورت بنانے والا"],
+["Al-Ghaffar","The Great Forgiver","الغفار","بہت بخشنے والا"],
+["Al-Qahhar","The Subduer","القہار","سب پر غالب"],
+["Al-Wahhab","The Supreme Bestower","الوہاب","بہت عطا کرنے والا"],
+["Ar-Razzaq","The Provider","الرزاق","رزق دینے والا"],
+["Al-Fattah","The Opener","الفتاح","کھولنے والا، فیصلہ کرنے والا"],
+["Al-Alim","The All-Knowing","العلیم","سب کچھ جاننے والا"],
+["Al-Qabid","The Withholder","القابض","روکنے والا"],
+["Al-Basit","The Extender","الباسط","کشادگی دینے والا"],
+["Al-Khafid","The Abaser","الخافض","پست کرنے والا"],
+["Ar-Rafi","The Exalter","الرافع","بلند کرنے والا"],
+["Al-Mu'izz","The Honourer","المعز","عزت دینے والا"],
+["Al-Mudhill","The Humiliator","المذل","ذلت دینے والا"],
+["As-Sami","The All-Hearing","السمیع","سب کچھ سننے والا"],
+["Al-Basir","The All-Seeing","البصیر","سب کچھ دیکھنے والا"],
+["Al-Hakam","The Impartial Judge","الحکم","فیصلہ کرنے والا"],
+["Al-Adl","The Utterly Just","العدل","انصاف کرنے والا"],
+["Al-Latif","The Subtle One","اللطیف","باریک بین، مہربان"],
+["Al-Khabir","The All-Aware","الخبیر","پوری خبر رکھنے والا"],
+["Al-Halim","The Most Forbearing","الحلیم","بردبار"],
+["Al-Azim","The Magnificent","العظیم","عظمت والا"],
+["Al-Ghafoor","The All-Forgiving","الغفور","بہت معاف کرنے والا"],
+["Ash-Shakur","The Most Appreciative","الشکور","قدر دان"],
+["Al-Aliyy","The Most High","العلی","سب سے بلند"],
+["Al-Kabir","The Most Great","الکبیر","سب سے بڑا"],
+["Al-Hafiz","The Preserver","الحفیظ","حفاظت کرنے والا"],
+["Al-Muqit","The Sustainer","المقیت","روزی پہنچانے والا"],
+["Al-Hasib","The Reckoner","الحسیب","حساب لینے والا"],
+["Al-Jalil","The Majestic","الجلیل","جلال والا"],
+["Al-Karim","The Most Generous","الکریم","بہت کرم کرنے والا"],
+["Ar-Raqib","The Watchful","الرقیب","نگران"],
+["Al-Mujib","The Responsive","المجیب","دعا قبول کرنے والا"],
+["Al-Wasi","The All-Encompassing","الواسع","وسعت والا"],
+["Al-Hakim","The All-Wise","الحکیم","حکمت والا"],
+["Al-Wadud","The Most Loving","الودود","بہت محبت کرنے والا"],
+["Al-Majid","The Most Glorious","المجید","بزرگی والا"],
+["Al-Ba'ith","The Resurrector","الباعث","اٹھانے والا"],
+["Ash-Shahid","The Witness","الشہید","گواہ، حاضر"],
+["Al-Haqq","The Absolute Truth","الحق","سچا، برحق"],
+["Al-Wakil","The Trustee","الوکیل","کارساز"],
+["Al-Qawiyy","The All-Strong","القوی","طاقتور"],
+["Al-Matin","The Firm","المتین","مضبوط"],
+["Al-Waliyy","The Protecting Friend","الولی","حمایتی دوست"],
+["Al-Hamid","The Praiseworthy","الحمید","تعریف کے لائق"],
+["Al-Muhsi","The Appraiser","المحصی","شمار کرنے والا"],
+["Al-Mubdi","The Originator","المبدی","ابتدا کرنے والا"],
+["Al-Mu'id","The Restorer","المعید","دوبارہ پیدا کرنے والا"],
+["Al-Muhyi","The Giver of Life","المحیی","زندگی دینے والا"],
+["Al-Mumit","The Bringer of Death","الممیت","موت دینے والا"],
+["Al-Hayy","The Ever-Living","الحی","ہمیشہ زندہ"],
+["Al-Qayyum","The Sustainer of All","القیوم","سب کو سنبھالنے والا"],
+["Al-Wajid","The Perceiver","الواجد","پانے والا"],
+["Al-Maajid","The Illustrious","الماجد","بزرگی والا"],
+["Al-Wahid","The One","الواحد","اکیلا"],
+["Al-Ahad","The Unique","الاحد","یکتا"],
+["As-Samad","The Eternal Refuge","الصمد","بے نیاز، سب کا سہارا"],
+["Al-Qadir","The Capable","القادر","قدرت والا"],
+["Al-Muqtadir","The Powerful","المقتدر","پوری قدرت والا"],
+["Al-Muqaddim","The Expediter","المقدم","آگے کرنے والا"],
+["Al-Mu'akhkhir","The Delayer","المؤخر","پیچھے کرنے والا"],
+["Al-Awwal","The First","الاول","سب سے پہلا"],
+["Al-Akhir","The Last","الآخر","سب سے آخری"],
+["Az-Zahir","The Manifest","الظاہر","ظاہر"],
+["Al-Batin","The Hidden","الباطن","پوشیدہ"],
+["Al-Wali","The Governor","الوالی","حاکم، متولی"],
+["Al-Muta'ali","The Most Exalted","المتعالی","سب سے بلند و برتر"],
+["Al-Barr","The Source of Goodness","البر","احسان کرنے والا"],
+["At-Tawwab","The Acceptor of Repentance","التواب","توبہ قبول کرنے والا"],
+["Al-Muntaqim","The Avenger","المنتقم","بدلہ لینے والا"],
+["Al-Afuww","The Pardoner","العفو","معاف کرنے والا"],
+["Ar-Ra'uf","The Most Kind","الرؤوف","نہایت شفیق"],
+["Malik-ul-Mulk","Master of the Kingdom","مالک الملک","بادشاہی کا مالک"],
+["Dhul-Jalali wal-Ikram","Lord of Majesty and Honour","ذوالجلال والاکرام","جلال و عزت والا"],
+["Al-Muqsit","The Equitable","المقسط","انصاف کرنے والا"],
+["Al-Jami","The Gatherer","الجامع","جمع کرنے والا"],
+["Al-Ghaniyy","The Self-Sufficient","الغنی","بے نیاز"],
+["Al-Mughni","The Enricher","المغنی","بے نیاز کرنے والا"],
+["Al-Mani","The Withholder","المانع","روکنے والا"],
+["Ad-Darr","The Distresser","الضار","نقصان پہنچانے والا"],
+["An-Nafi","The Propitious","النافع","نفع دینے والا"],
+["An-Nur","The Light","النور","روشنی"],
+["Al-Hadi","The Guide","الہادی","ہدایت دینے والا"],
+["Al-Badi","The Incomparable Originator","البدیع","بے مثال پیدا کرنے والا"],
+["Al-Baqi","The Everlasting","الباقی","ہمیشہ رہنے والا"],
+["Al-Warith","The Inheritor","الوارث","وارث"],
+["Ar-Rashid","The Guide to Right Path","الرشید","صحیح راستہ دکھانے والا"],
+["As-Sabur","The Most Patient","الصبور","بہت صبر والا"]
+];
+function renderNames(){
+  var q=$("nameSearch").value.trim().toLowerCase();
+  var grid=$("namesGrid");grid.textContent="";
+  NAMES.forEach(function(n,i){
+    if(q&&n.join(" ").toLowerCase().indexOf(q)===-1)return;
+    var c=document.createElement("div");c.className="name-card";
+    var num=document.createElement("div");num.className="n-num";
+    num.textContent=t("nameNo",{n:i+1});
+    var nm=document.createElement("div");nm.className="n-name";
+    nm.textContent=loc(n[0],n[2]);
+    var mn=document.createElement("div");mn.className="n-mean";
+    mn.textContent=loc(n[1],n[3]);
+    c.appendChild(num);c.appendChild(nm);c.appendChild(mn);grid.appendChild(c);
+  });
+}
+$("nameSearch").addEventListener("input",renderNames);
+
+
+/* render our own static templates (<strong>, <br> only) without HTML parsing */
+function setRichText(el,template){
+  el.textContent="";
+  var parts=template.split(/(<strong>|<\/strong>|<br>)/);
+  var target=el;
+  parts.forEach(function(part){
+    if(part==="<strong>"){
+      var st=document.createElement("strong");el.appendChild(st);target=st;
+    }else if(part==="</strong>"){
+      target=el;
+    }else if(part==="<br>"){
+      el.appendChild(document.createElement("br"));target=el;
+    }else if(part){
+      target.appendChild(document.createTextNode(part));
+    }
+  });
+}
+
+/* ---------- apply language ---------- */
+function applyLang(){
+  document.documentElement.lang=lang==="ur"?"ur":"en";
+  document.documentElement.dir=lang==="ur"?"rtl":"ltr";
+  document.title=lang==="ur"?"ڈیلی ہدایہ":"Daily Hidayah";
+  $("langEn").setAttribute("aria-pressed",lang==="en"?"true":"false");
+  $("langUr").setAttribute("aria-pressed",lang==="ur"?"true":"false");
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    el.textContent=t(el.getAttribute("data-i18n"));});
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+    setRichText(el,t(el.getAttribute("data-i18n-html")));});
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    el.placeholder=t(el.getAttribute("data-i18n-ph"));});
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+    el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria")));});
+  $("wuduDuaSource").textContent=t("reference")+srcLoc("Sahih Muslim 234");
+  renderDates();
+  renderReminder();
+  renderDailyDua();
+  renderCats();
+  renderDuas();
+  renderPresets();
+  /* re-render status with localized label where relevant */
+  if(statusState.key==="statusLoaded"&&prayerData){
+    statusState.vars={label:prayerLabel(),
+      tz:prayerData.timezone?t("statusTz",{tz:prayerData.timezone}):""};
+  }
+  if(statusState.key==="statusLoading"&&prayerData){
+    statusState.vars={label:prayerLabel()};
+  }
+  renderStatus();
+  renderPrayers();
+  updateCountdown();
+  renderDhikrChips();
+  renderTargetChips();
+  renderTasbih();
+  renderSteps("wuduSteps",WUDU);
+  renderSteps("salahSteps",SALAH);
+  renderAdhkar();
+  renderNames();
+}
+function setLang(next){
+  lang=next;
+  try{window.localStorage.setItem("dh-lang",lang);}catch(e){}
+  applyLang();
+}
+$("langEn").addEventListener("click",function(){setLang("en");});
+$("langUr").addEventListener("click",function(){setLang("ur");});
+
+/* ---------- init ---------- */
+applyLang();
+/* default city so Home shows a next prayer right away */
+$("cityInput").value="Makkah";$("countryInput").value="Saudi Arabia";
+loadByCity("Makkah","Saudi Arabia",PRESETS[0]);
+})();
+</script>
+</body>
+</html>
