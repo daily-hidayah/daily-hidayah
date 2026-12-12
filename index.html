@@ -261,6 +261,10 @@
   .translation-lang-field select{width:100%}
   .translation-note{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
   html[dir="rtl"] .translation-note{line-height:1.95}
+  .translation-note.warn{color:var(--ink);font-weight:600;background:var(--gold-soft);
+    border:1px solid var(--gold);border-radius:12px;padding:10px 12px}
+  .translation-legend{margin:8px 0 0;font-size:13px;color:var(--muted)}
+  html[dir="rtl"] .translation-legend{line-height:1.95}
   .ayah-panel{margin-top:16px}
   .ayah-panel[hidden]{display:none}
   .ayah-panel-head{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;gap:10px;
@@ -671,6 +675,7 @@
         <label for="translationLangSelect" data-i18n="translationLangLabel">Translation language</label>
         <select id="translationLangSelect"></select>
       </div>
+      <p class="translation-legend" data-i18n="translationLegend">🔊 = recorded human voice (always plays) • 📱 = phone/browser voice (plays only if that language's voice is installed on your phone)</p>
       <p class="translation-note" id="translationNote" role="status" aria-live="polite"></p>
     </div>
 
@@ -963,9 +968,12 @@ en:{
   translationLangLabel:"Translation language",
   translationOn:"ON", translationOff:"OFF",
   translationAlafasyNote:"In translation mode the Arabic tilawat is by Mishary Rashid Alafasy, ayah by ayah.",
-  translationHumanNote:"{lang} translation voice: recorded human audio.",
-  translationTtsNote:"{lang} translation voice: your device's voice reads the translation aloud.",
-  translationTtsUnavailable:"No {lang} voice was found on this device, so the translation is shown on screen with a short pause instead of voice. You can install the {lang} voice in your phone settings, or pick another language.",
+  translationLegend:"🔊 = recorded human voice (always plays) • 📱 = phone/browser voice (plays only if that language's voice is installed on your phone)",
+  translationHumanNote:"🔊 {lang}: recorded human voice — it will play after every ayah.",
+  translationTtsNote:"📱 {lang}: your phone/browser voice was found — it will read the translation aloud after every ayah.",
+  translationTtsChecking:"📱 {lang}: checking your phone/browser voices… if no {lang} voice is found, the written translation will still show under every ayah.",
+  translationTtsUnavailable:"⚠️ This phone/browser has no {lang} voice, so the {lang} translation cannot be spoken here — the written translation will show on screen under every ayah instead, with a short pause to read it. To hear it: pick a 🔊 language, install the {lang} voice in your phone settings (Text-to-speech), or try the Daily Hidayah Android app.",
+  translationOffNote:"Translation is OFF — pick a language above and it turns ON, then tap any surah.",
   translationPickSurah:"Translation is ON — now tap any surah below to start, ayah by ayah.",
   loadingTranslation:"Loading ayahs and translation…",
   translationError:"Ayahs and translation could not load. Check your internet and try again.",
@@ -1084,9 +1092,12 @@ ur:{
   translationLangLabel:"ترجمے کی زبان",
   translationOn:"آن", translationOff:"بند",
   translationAlafasyNote:"ترجمے والے موڈ میں عربی تلاوت مشاری راشد العفاسی کی ہے، آیت بہ آیت۔",
-  translationHumanNote:"{lang} ترجمے کی آواز: ریکارڈ شدہ انسانی آواز۔",
-  translationTtsNote:"{lang} ترجمے کی آواز: آپ کے فون کی آواز ترجمہ پڑھ کر سنائے گی۔",
-  translationTtsUnavailable:"اس فون میں {lang} کی آواز نہیں ملی، اس لیے ترجمہ آواز کے بجائے اسکرین پر دکھایا جائے گا اور تھوڑا وقفہ ہوگا۔ فون کی سیٹنگز میں {lang} کی آواز انسٹال کر سکتے ہیں، یا کوئی اور زبان منتخب کر لیں۔",
+  translationLegend:"🔊 = ریکارڈ شدہ انسانی آواز (ہمیشہ چلے گی) • 📱 = فون/براؤزر کی آواز (صرف تب چلے گی جب فون میں اس زبان کی آواز انسٹال ہو)",
+  translationHumanNote:"🔊 {lang}: ریکارڈ شدہ انسانی آواز — ہر آیت کے بعد چلے گی۔",
+  translationTtsNote:"📱 {lang}: آپ کے فون/براؤزر کی آواز مل گئی ہے — ہر آیت کے بعد ترجمہ پڑھ کر سنائے گی۔",
+  translationTtsChecking:"📱 {lang}: فون/براؤزر کی آوازیں چیک ہو رہی ہیں… اگر {lang} کی آواز نہ ملی تو لکھا ہوا ترجمہ پھر بھی ہر آیت کے نیچے دکھے گا۔",
+  translationTtsUnavailable:"⚠️ اس فون/براؤزر میں {lang} کی آواز نہیں ہے، اس لیے یہاں {lang} ترجمہ آواز میں نہیں چل سکتا — لکھا ہوا ترجمہ ہر آیت کے نیچے اسکرین پر دکھے گا اور پڑھنے کے لیے تھوڑا وقفہ ہوگا۔ آواز سننے کے لیے: 🔊 والی زبان منتخب کریں، فون کی سیٹنگز (Text-to-speech) میں {lang} کی آواز انسٹال کریں، یا Daily Hidayah Android ایپ آزمائیں۔",
+  translationOffNote:"ترجمہ بند ہے — اوپر کوئی زبان منتخب کریں، ترجمہ خود آن ہو جائے گا، پھر کوئی سورت دبائیں۔",
   translationPickSurah:"ترجمہ آن ہے — اب نیچے کوئی بھی سورت دبائیں، آیت بہ آیت شروع ہو جائے گی۔",
   loadingTranslation:"آیات اور ترجمہ لوڈ ہو رہے ہیں…",
   translationError:"آیات اور ترجمہ لوڈ نہیں ہو سکے۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔",
@@ -2128,6 +2139,7 @@ var tr={surah:null,ayahs:[],index:0,phase:"idle",via:null,playing:false,
   chunks:[],chunkIndex:0,ttsUnavailable:false,audioFallback:false,
   switching:false,loadedEdition:null};
 var trCache={};
+var arabicCache={};
 var playerDismissed=false;
 var audio=$("quranAudio");
 var playerStatusKind="none"; /* none | loading | error */
@@ -2148,30 +2160,53 @@ function translationObj(){
   return TRANSLATIONS[0];
 }
 function translationName(obj){
-  return lang==="ur"?obj.ur:obj.label.replace(/\s*\(.*\)$/,"");
+  if(lang==="ur")return obj.ur;
+  var m=obj.label.match(/\(([^)]+)\)\s*$/);
+  return m?m[1]:obj.label;
 }
 function isPlayingNow(){
   return quran.translationOn?tr.playing:!audio.paused;
 }
+/* Device voices load asynchronously on most phones/browsers: cache them,
+   refresh on voiceschanged, and retry a few times after page load so the
+   📱 (phone-voice) languages are judged on the real voice list. */
+var ttsVoicesCache=[];
+function refreshTtsVoices(){
+  if(!("speechSynthesis" in window))return ttsVoicesCache;
+  try{
+    var v=window.speechSynthesis.getVoices()||[];
+    if(v.length)ttsVoicesCache=v;
+  }catch(e){}
+  return ttsVoicesCache;
+}
 function ttsVoiceFor(obj){
   if(!("speechSynthesis" in window))return null;
-  var voices=[];
-  try{voices=window.speechSynthesis.getVoices()||[];}catch(e){return null;}
-  var want=obj.bcp.toLowerCase(),primary=want.split("-")[0],fallback=null;
+  var voices=refreshTtsVoices();
+  var want=obj.bcp.toLowerCase(),primary=want.split("-")[0];
+  var best=null,bestScore=-1;
   for(var i=0;i<voices.length;i++){
-    var vl=(voices[i].lang||"").toLowerCase().replace("_","-");
-    if(vl===want)return voices[i];
-    if(!fallback&&vl.split("-")[0]===primary)fallback=voices[i];
+    var vl=(voices[i].lang||"").toLowerCase().replace(/_/g,"-");
+    if(vl.split("-")[0]!==primary)continue;
+    var score=1; /* same language, any region */
+    if(vl===want)score=3; /* exact locale, e.g. hi-IN */
+    else if(vl.indexOf(primary+"-")===0)score=2;
+    if(voices[i].localService)score+=0.5; /* on-device: faster, offline */
+    if(voices[i].default)score+=0.25;
+    if(score>bestScore){bestScore=score;best=voices[i];}
   }
-  return fallback;
+  return best;
 }
 function ttsKnownUnavailable(obj){
-  if(obj.audio)return false;
+  if(obj.audio&&!tr.audioFallback)return false;
   if(!("speechSynthesis" in window))return true;
-  var voices=[];
-  try{voices=window.speechSynthesis.getVoices()||[];}catch(e){return true;}
+  var voices=refreshTtsVoices();
   if(!voices.length)return false; /* voices may still be loading */
   return !ttsVoiceFor(obj);
+}
+function ttsVoicesStillLoading(obj){
+  if(obj.audio&&!tr.audioFallback)return false;
+  if(!("speechSynthesis" in window))return false;
+  return !refreshTtsVoices().length;
 }
 function cleanText(s){
   return String(s||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
@@ -2183,27 +2218,32 @@ function renderTranslationControls(){
   $("translationState").textContent=
     t(quran.translationOn?"translationOn":"translationOff");
   var sel=$("translationLangSelect");
-  if(sel.options.length!==TRANSLATIONS.length){
+  if(sel.getAttribute("data-built")!=="1"){
     sel.textContent="";
     TRANSLATIONS.forEach(function(x){
       var o=document.createElement("option");o.value=x.id;
-      o.textContent=x.label;sel.appendChild(o);
+      /* 🔊 recorded human voice (always plays) / 📱 phone voice */
+      o.textContent=(x.audio?"🔊 ":"📱 ")+x.label;
+      sel.appendChild(o);
     });
+    sel.setAttribute("data-built","1");
   }
   sel.value=quran.translationLang;
   var note=$("translationNote");
-  if(!quran.translationOn){
-    note.textContent="";
-  }else{
-    var voiceNote;
-    if(obj.audio&&!tr.audioFallback)
-      voiceNote=t("translationHumanNote",{lang:translationName(obj)});
-    else if(tr.ttsUnavailable||ttsKnownUnavailable(obj))
-      voiceNote=t("translationTtsUnavailable",{lang:translationName(obj)});
-    else
-      voiceNote=t("translationTtsNote",{lang:translationName(obj)});
-    note.textContent=t("translationAlafasyNote")+" "+voiceNote;
-  }
+  var voiceNote,warn=false;
+  if(obj.audio&&!tr.audioFallback)
+    voiceNote=t("translationHumanNote",{lang:translationName(obj)});
+  else if(tr.ttsUnavailable||ttsKnownUnavailable(obj)){
+    voiceNote=t("translationTtsUnavailable",{lang:translationName(obj)});
+    warn=true;
+  }else if(ttsVoicesStillLoading(obj))
+    voiceNote=t("translationTtsChecking",{lang:translationName(obj)});
+  else
+    voiceNote=t("translationTtsNote",{lang:translationName(obj)});
+  note.classList.toggle("warn",warn);
+  note.textContent=quran.translationOn?
+    t("translationAlafasyNote")+" "+voiceNote:
+    t("translationOffNote")+" "+voiceNote;
   $("ayahPanel").hidden=!quran.translationOn;
 }
 function renderAyahHeader(){
@@ -2314,9 +2354,14 @@ function trStopAudio(){
   audio.removeAttribute("src");
   try{audio.load();}catch(e){}
 }
+function trClearTtsTimers(){
+  if(tr.ttsResumeTimer){clearInterval(tr.ttsResumeTimer);tr.ttsResumeTimer=null;}
+  if(tr.ttsWatchdog){clearTimeout(tr.ttsWatchdog);tr.ttsWatchdog=null;}
+}
 function trCancelVoice(){
   tr.playToken++;
   if(tr.timer){clearTimeout(tr.timer);tr.timer=null;}
+  trClearTtsTimers();
   if("speechSynthesis" in window){
     try{window.speechSynthesis.cancel();}catch(e){}
   }
@@ -2368,13 +2413,29 @@ function speakNextChunk(token){
   if(token!==tr.playToken||!tr.playing||!quran.translationOn)return;
   if(tr.chunkIndex>=tr.chunks.length){advanceAfterAyah();return;}
   var obj=translationObj();
-  var utter=new SpeechSynthesisUtterance(tr.chunks[tr.chunkIndex]);
+  var chunk=tr.chunks[tr.chunkIndex];
+  var utter=new SpeechSynthesisUtterance(chunk);
   utter.lang=obj.bcp;
   var voice=ttsVoiceFor(obj);
-  if(voice)utter.voice=voice;
+  if(voice){
+    utter.voice=voice;
+    if(voice.lang)utter.lang=voice.lang;
+  }
   utter.rate=0.95;
+  utter.volume=1;
+  var startedAt=Date.now();
   utter.onend=function(){
     if(token!==tr.playToken)return;
+    trClearTtsTimers();
+    /* A long chunk "ending" almost instantly means the browser had no
+       voice for this language and silently skipped the text: say so
+       plainly instead of looking broken. */
+    if(!voice&&chunk.length>40&&Date.now()-startedAt<500){
+      tr.ttsUnavailable=true;
+      renderTranslationControls();
+      scheduleAdvance(readingPauseMs(tr.ayahs[tr.index]));
+      return;
+    }
     tr.chunkIndex++;
     speakNextChunk(token);
   };
@@ -2382,23 +2443,54 @@ function speakNextChunk(token){
     if(token!==tr.playToken)return;
     if(ev&&(ev.error==="canceled"||ev.error==="interrupted"))return;
     /* device voice failed: show the text briefly, then move on */
+    trClearTtsTimers();
     tr.ttsUnavailable=true;
     renderTranslationControls();
-    scheduleAdvance(1600);
+    scheduleAdvance(readingPauseMs(tr.ayahs[tr.index]));
   };
+  trClearTtsTimers();
+  /* Chrome sometimes stalls speechSynthesis mid-utterance; a periodic
+     resume() keeps it going. The watchdog guarantees playback never
+     hangs forever if the browser never fires onend/onerror. */
+  tr.ttsResumeTimer=setInterval(function(){
+    if(token!==tr.playToken){trClearTtsTimers();return;}
+    try{
+      if(window.speechSynthesis.paused)window.speechSynthesis.resume();
+    }catch(e){}
+  },5000);
+  tr.ttsWatchdog=setTimeout(function(){
+    if(token!==tr.playToken||!tr.playing)return;
+    trClearTtsTimers();
+    try{window.speechSynthesis.cancel();}catch(e){}
+    tr.chunkIndex++;
+    speakNextChunk(token);
+  },Math.max(25000,chunk.length*450));
+  try{window.speechSynthesis.resume();}catch(e){}
   window.speechSynthesis.speak(utter);
+}
+/* No voice for this language: hold the written translation on screen
+   long enough to read it (the note above the list explains why). */
+function readingPauseMs(ay){
+  var len=ay&&ay.translation?ay.translation.length:60;
+  return Math.min(9000,Math.max(2800,len*55));
 }
 function speakTranslation(resume){
   var obj=translationObj();
   var ay=tr.ayahs[tr.index];
   tr.phase="translation";tr.playing=true;
   var voice=ttsVoiceFor(obj);
-  if(!("speechSynthesis" in window)||!voice){
+  var voicesLoaded=refreshTtsVoices().length>0;
+  if(!("speechSynthesis" in window)||(!voice&&voicesLoaded)){
+    /* voice list is known and this language is not in it: don't fake it
+       with a wrong-language voice — show the text + the clear note */
     tr.via="pause";tr.ttsUnavailable=true;
     renderTranslationUI(false);renderPlayer();updateSurahRows();
-    scheduleAdvance(3000);
+    scheduleAdvance(readingPauseMs(ay));
     return;
   }
+  /* If the voice list has not loaded yet, still try speaking with the
+     utterance lang set: some browsers pick the right voice themselves.
+     speakNextChunk detects a silent skip and falls back honestly. */
   tr.via="tts";tr.ttsUnavailable=false;
   if(!resume||!tr.chunks.length){
     tr.chunks=(tr.preparedFor===ay.global&&tr.preparedChunks&&
@@ -2533,6 +2625,7 @@ function fetchJson(url){
 function loadTranslationSurah(n,startIndex,autoplay){
   var su=surahObj(n);if(!su)return;
   var obj=translationObj();
+  var prevSurah=tr.surah;
   trCancelVoice();
   trStopAudio();
   quran.surah=n;tr.surah=n;
@@ -2554,20 +2647,33 @@ function loadTranslationSurah(n,startIndex,autoplay){
     else updateAyahHighlight(true);
     return;
   }
-  tr.ayahs=[];tr.loading=true;
+  /* Language switch on the same surah: keep the ayahs on screen while
+     the new translation loads, so the text visibly switches in place
+     instead of the list blanking out. */
+  var keepAyahs=(prevSurah===n&&tr.ayahs.length&&
+    tr.ayahs.length===(su[3]||tr.ayahs.length))?tr.ayahs:null;
+  if(!keepAyahs)tr.ayahs=[];
+  tr.loading=true;
   playerStatusKind="loading";
   renderAyahList();
   renderTranslationControls();renderPlayer();updateSurahRows();
   var page=$("page-quran");
-  if(page&&page.classList.contains("active"))
+  if(page&&page.classList.contains("active")&&!keepAyahs)
     $("ayahPanel").scrollIntoView({block:"start",behavior:"smooth"});
   var token=++tr.loadToken;
+  var arabicPromise=arabicCache[n]?Promise.resolve(arabicCache[n]):
+    fetchJson("https://api.alquran.cloud/v1/surah/"+n+"/quran-uthmani")
+      .then(function(res){
+        var a=res&&res.data&&res.data.ayahs;
+        if(a&&a.length)arabicCache[n]=a;
+        return a;
+      });
   Promise.all([
-    fetchJson("https://api.alquran.cloud/v1/surah/"+n+"/quran-uthmani"),
+    arabicPromise,
     fetchJson("https://api.alquran.cloud/v1/surah/"+n+"/"+obj.edition)
   ]).then(function(results){
     if(token!==tr.loadToken||!quran.translationOn||tr.surah!==n)return;
-    var arAyahs=results[0]&&results[0].data&&results[0].data.ayahs;
+    var arAyahs=results[0];
     var trAyahs=results[1]&&results[1].data&&results[1].data.ayahs;
     if(!arAyahs||!trAyahs||!arAyahs.length||
        arAyahs.length!==trAyahs.length)
@@ -2898,19 +3004,44 @@ $("translationLangSelect").addEventListener("change",function(){
   quran.translationLang=this.value;
   quran.translationLangExplicit=true;
   tr.ttsUnavailable=false;tr.audioFallback=false;
+  refreshTtsVoices();
   try{window.localStorage.setItem("dh-translation-lang",
     quran.translationLang);}catch(e){}
-  if(quran.translationOn&&tr.surah!==null){
+  /* Picking a language means "I want tarjuma in this language": turn
+     translation ON if it was OFF, and switch immediately — even
+     mid-surah, the current ayah reloads with the new translation text
+     and the next spoken segment is in the newly picked language. */
+  if(!quran.translationOn){
+    quran.translationOn=true;
+    try{window.localStorage.setItem("dh-translation-on","1");}catch(e){}
+    if(quran.surah!==null){
+      loadTranslationSurah(quran.surah,0,!audio.paused);
+    }else{
+      renderTranslationUI(false);renderPlayer();updateSurahRows();
+    }
+  }else if(tr.surah!==null){
     loadTranslationSurah(tr.surah,tr.index,tr.playing);
   }else{
     renderTranslationControls();renderPlayer();
   }
 });
-if("speechSynthesis" in window&&
-   window.speechSynthesis.addEventListener){
-  window.speechSynthesis.addEventListener("voiceschanged",function(){
-    renderTranslationControls();
+if("speechSynthesis" in window){
+  refreshTtsVoices();
+  /* voices often arrive late (Android Chrome especially): retry, then
+     refresh the note so 📱 languages show their real status */
+  [300,1000,2500].forEach(function(ms){
+    setTimeout(function(){
+      if(refreshTtsVoices().length)renderTranslationControls();
+    },ms);
   });
+  if(window.speechSynthesis.addEventListener){
+    window.speechSynthesis.addEventListener("voiceschanged",function(){
+      refreshTtsVoices();
+      if(tr.ttsUnavailable&&ttsVoiceFor(translationObj()))
+        tr.ttsUnavailable=false;
+      renderTranslationControls();
+    });
+  }
 }
 var autoNextToggle=$("autoNextToggle");
 autoNextToggle.checked=quran.autoNext;
